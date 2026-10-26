@@ -33,17 +33,17 @@ La Tabla~\ref{tab:necesidades} resume las preferencias operativas y las restricc
 \toprule
 \textbf{Parámetro evaluado} & \textbf{Preferencia o tendencia mayoritaria} & \textbf{Frecuencia} \\
 \midrule
-Modalidad de operación & Equipo portátil o de capacidad dual. & 5 de 6 operadores (83.3\,\%) \\
+Modalidad de operación & Equipo portátil o de capacidad dual. & 5 de 6 operadores (83,3\,\%) \\
 \addlinespace
 Tiempos muertos actuales & Paradas inaceptables de 1 a 4 días. & 6 de 6 operadores (100\,\%) \\
 \addlinespace
-Beneficio esperado & Reducción de fatiga y rapidez de entrega. & 4 de 6 operadores (66.6\,\%) \\
+Beneficio esperado & Reducción de fatiga y rapidez de entrega. & 4 de 6 operadores (66,7\,\%) \\
 \addlinespace
-Diámetro interior habitual & Rango de trabajo entre 30 y 150\,mm. & 6 de 8 técnicos (75.0\,\%) \\
+Diámetro interior habitual & Rango de trabajo entre 30 y 150\,mm. & 6 de 8 técnicos (75,0\,\%) \\
 \addlinespace
-Suministro eléctrico & Uso de red 220\,V (monofásico o generador). & 7 de 8 técnicos (87.5\,\%) \\
+Suministro eléctrico & Uso de red 220\,V (monofásico o generador). & 7 de 8 técnicos (87,5\,\%) \\
 \addlinespace
-Proceso de soldadura & Empleo de GTAW (TIG) como principal. & 5 de 8 técnicos (62.5\,\%) \\
+Proceso de soldadura & Empleo de GTAW (TIG) como principal. & 5 de 8 técnicos (62,5\,\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -90,8 +90,8 @@ Tiempo de preparación, alineación y acople & $< 30$ & min & Criterio de diseñ
 % POR REVISAR: la Tabla de necesidades dice 7 de 8 (87,5 %) usan 220 V; aquí dice 6 de 8. Unificar con los datos de la encuesta.
 Alimentación eléctrica compatible & 220 / 380 & V & P8: 6 de 8 técnicos; 2 de 8 usan generador portátil \\
 Proceso de soldadura compatible & GTAW (GMAW opcional) & -- & P7: GTAW en 5 de 8, GMAW en 2 de 8 \\
-Velocidad de avance lineal paramétrica & 1 -- 5 & mm/rev & Criterio de diseño \\
-Velocidad de giro de la barra en mandrinado & 10 -- 190 & rpm & Ec. de $n$ (Sección~7), Ø30--150\,mm \\
+Paso de avance en recargue & 1 -- 5 & mm/rev & CLIMAX BW3000: 1,0--5,6\,mm \cite{busqext-ClimaxBW3000} \\
+Velocidad de giro de la barra en mandrinado & 10 -- 190 & rpm & Ec.~\eqref{eq:velocidad-giro}, Ø30--150\,mm \\
 Velocidad de giro de la barra en recargue & 0,3 -- 3,2 & rpm & Velocidad de soldeo 150--300\,mm/min \\
 \bottomrule
 \end{tabular}

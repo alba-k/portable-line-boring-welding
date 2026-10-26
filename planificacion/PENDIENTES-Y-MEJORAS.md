@@ -8,13 +8,13 @@ Actualizado: 26-10-2026 · Claude. Complementa `PLAN-RECUPERACION.md` (fechas) y
 |---|---|---|---|
 | 00 Resumen | Borrador completo | Completar las 4 cifras `[XX]` (masa, FS, flecha, módulo impreso) | Claude, al tener resultados |
 | 01 Introducción | Pulida (otro hilo) | Revisión final al cerrar CAD/FEA | Claude |
-| 02 Antecedentes | Pulida (otro hilo) | Confirmar el dato de AWS D14 (`% POR CONFIRMAR`) | Ustedes |
+| 02 Antecedentes | Pulida (otro hilo) | AWS D14 ya verificado (26-10): D14.0:2024 reemplaza a D14.1/D14.3/D14.4 y su "repair" es reparar defectos de soldadura, así que se mantiene como "referencia de calidad". Cambiar `intro-AWSD14.3-2019` por `busqext-AWSD14.0-2024` y "barreno" por "alojamiento" | Hilo de pulido |
 | 03 Problemática | Lista | — | — |
 | 04 Objetivos | Lista | — | — |
 | 05 Necesidades | Lista salvo un dato | **Voltaje: 7 de 8 o 6 de 8** (las dos tablas no coinciden). Revisen la encuesta original | Ustedes |
 | 06 Descomposición funcional | Sin cambios | Nada obligatorio | — |
-| 07 Búsqueda externa | Mejorada | **Rango de Maucotools Ø45–600 mm** no está en su web: confirmen con el catálogo o lo quito | Ustedes |
-| 08 Búsqueda interna | Mejorada | Nada obligatorio | — |
+| 07 Búsqueda externa | Reforzada (26-10, v2): patentes, 7 equipos con datos, trabajos académicos, foro técnico, normas | Nada obligatorio. El rango Ø45–600 de Maucotools se reemplazó por los datos verificados del LBM250 | — |
+| 08 Búsqueda interna | Rehecha (26-10): 30 alternativas argumentadas | **Generar las 30 ilustraciones con Gemini** usando `propuestas/08/PROMPTS-GEMINI.md` y guardarlas como `alt-sN-M.png` | Ustedes |
 | 09 Exploración | Corregida (P1: 5) | Opcional: croquis a mano alzada de los conceptos A–D | Ustedes o Claude |
 | 10 Filtrado | Mejorado (P1: 7) | — | — |
 | 11 Evaluación | Corregida (P1: 5) | Revisar las importancias de durabilidad y manufactura (3/5), que son criterio de diseño | Ustedes |
@@ -31,7 +31,7 @@ Actualizado: 26-10-2026 · Claude. Complementa `PLAN-RECUPERACION.md` (fechas) y
 3. Tomar las **capturas** con fondo blanco y nombrarlas como las figuras de la Sección 12 (`modulo-a.png`, `modulo-b.png`, etc.) dentro de `12-diseno-cad/recursos/`. Yo las inserto.
 4. Confirmar con el docente **qué módulo imprimir** (propongo el D, avance axial).
 5. Correr **FEA-1 y FEA-2** según `diseno-detalle/CASOS-DE-CARGA.md` §5 y pasarme las imágenes y los valores.
-6. Responder los tres datos de la encuesta y del catálogo (voltaje, Maucotools, AWS D14).
+6. Responder el dato de voltaje de la encuesta (Maucotools y AWS D14 ya quedaron resueltos el 26-10).
 
 ## 3. Sugerencias técnicas (con su justificación)
 
@@ -51,3 +51,19 @@ Actualizado: 26-10-2026 · Claude. Complementa `PLAN-RECUPERACION.md` (fechas) y
 - **Tiempo de modelado:** 4 módulos en 7 días para 2 personas. Si se atrasa, prioricen B (barra, collar, portacuchilla) y A (soportes), porque son las piezas del FEA.
 - **Colector rotativo:** no es común en el mercado local; para el informe basta con modelarlo como componente comercial.
 - **Referencias nuevas** (Kalpakjian 2014, Budynas 2019 y las normas ISO): sus datos bibliográficos son correctos según mi conocimiento, pero no las verifiqué en línea esta vez. Conviene agregarlas a `fuentes-utilizadas/README.md`.
+
+## 5. Revisión completa del informe (26-10-2026, hilo "Revisar el informe completo y reforzar búsqueda externa")
+
+Hallazgos que requieren una decisión o un dato de ustedes, en orden de importancia:
+
+| # | Hallazgo | Propuesta | Decide |
+|---|---|---|---|
+| 1 | **TIG frente a MIG en el recargue.** La encuesta dice GTAW (5 de 8) y el módulo E usa antorcha TIG, pero todos los equipos comerciales de recargue (CLIMAX BW3000, York 830, Sir Meccanica, Maucotools) y el estudio de Torims usan MIG con alambre continuo. Con TIG hace falta un **alimentador de alambre frío** que hoy no figura en el módulo E ni en el BOM. | Opción A: mantener TIG y agregar alimentador de alambre frío (más piezas y control). Opción B: adoptar GMAW como proceso principal y TIG como opcional (coherente con el mercado; la encuesta lo justifica como "GMAW opcional"). Recomiendo **B**. | Ustedes |
+| 2 | **Espesor máximo de recargue sin especificar.** Técnicos de reparación recomiendan no recargar más de 6,4 mm en el radio (foro citado en 07). | Agregar la especificación "espesor de recargue ≤ 6 mm por lado" a la Tabla de especificaciones. | Ustedes |
+| 3 | Voltaje: 6 de 8 o 7 de 8 técnicos (Secciones 05 y 15). | Revisar la encuesta original. | Ustedes |
+| 4 | La Sección 14 dice "Los planos completos se incluyen en el Anexo", pero el informe no tiene anexo. | Agregar `\appendix` con los PDF de los planos cuando existan. | Claude, cuando estén los planos |
+| 5 | Terminología mixta: título y carpeta dicen "mandriladora/mandrilado"; el texto dice "mandrinado/mandrinar". | Elegir un término (sugiero "mandrinado", el más usado en el texto y en los catálogos en español) y unificar. | Ustedes |
+| 6 | El problema decía que los equipos importados son "de alto costo", sin una cifra que lo respalde. | Se cambió a "de fabricación extranjera" con los costos de importación de los antecedentes. Si quieren la cifra, pidan una cotización a Aemaq & Coppola (distribuidor de Maucotools) o a CLIMAX. | Ustedes (opcional) |
+| 7 | Los artículos de Torims *et al.* (2011) traen valores medidos de rugosidad y tolerancia, pero el PDF completo no fue accesible desde aquí. | Si lo consiguen con el DOI 10.4028/www.scientific.net/AMM.87.113, se pueden agregar sus cifras a la Sección 07 y a la discusión de resultados. | Ustedes |
+| 8 | Las tablas de las secciones 09 y 10 se salen del margen entre 15 y 27 pt; la figura de la combinación general (09) tiene texto pequeño. | Reducir la letra de las tablas y girar la figura a horizontal o regenerarla con letra más grande. | Claude |
+| 9 | Validación con expertos. No hay otra IA ni expertos disponibles en este entorno. | Enviar la Tabla de especificaciones y la Tabla 3 de la Sección 07 a 2 o 3 de los técnicos encuestados para que confirmen los valores; esa respuesta se puede citar como validación. | Ustedes |

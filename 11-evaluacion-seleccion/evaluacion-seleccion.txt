@@ -20,7 +20,7 @@ Facilidad de manejo & Reducir paradas de 1 a 4 días (6 de 6 operadores, 100\,\%
 \addlinespace
 Durabilidad & Operación en campo con vibración y calor del arco; requisito de diseño, sin pregunta directa en la encuesta. & 3 & 15\,\% \\
 \addlinespace
-Facilidad de manufactura & Fabricación local frente a equipos importados de alto costo (Sección~7); requisito de diseño. & 3 & 15\,\% \\
+Facilidad de manufactura & Fabricación local frente a equipos importados (Sección~\ref{sec:busqueda-externa}); requisito de diseño. & 3 & 15\,\% \\
 \midrule
 \textbf{Total} & & 20 & 100\,\% \\
 \bottomrule

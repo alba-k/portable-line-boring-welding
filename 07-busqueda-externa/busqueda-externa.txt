@@ -1,115 +1,117 @@
 \section{Búsqueda externa de soluciones}
-La búsqueda externa de soluciones se desarrolla tomando como pauta metodológica la descomposición funcional del sistema \cite{busqext-Pahl2007, intro-Ulrich2020}, explorando alternativas tecnológicas para cada subbloque operativo: acople y centrado, transformación motriz, gestión diferenciada de herramientas, recargue por soldadura y enclavamientos de control.
+\label{sec:busqueda-externa}
+% Versión 2 (26-10-2026, Claude): fuentes nuevas verificadas en línea el 26-10-2026 (ver MEJORAS.md).
+La búsqueda externa de soluciones se desarrolla tomando como pauta metodológica la descomposición funcional del sistema \cite{busqext-Pahl2007, intro-Ulrich2013}. Para cada subfunción se revisaron cinco tipos de fuentes: patentes, equipos comerciales, trabajos académicos, normas técnicas y recomendaciones publicadas por técnicos de reparación. Todas las fuentes se consultaron en línea entre el 25 y el 26 de octubre de 2026.
 
-\subsection{Estructura funcional de referencia y análisis de patentes}
-Se analizó la secuencia técnica global que satisface el flujo de la caja negra: \textit{posicionamiento/centrado $\rightarrow$ desbaste inicial $\rightarrow$ cambio de herramienta $\rightarrow$ recargue por soldadura $\rightarrow$ cambio de herramienta $\rightarrow$ mandrinado de acabado}.
+\subsection{Secuencia de reparación de referencia}
+Las patentes y los fabricantes coinciden en una misma secuencia de trabajo, que el sistema debe ejecutar sin desmontar la barra:
+\begin{enumerate}[nosep]
+    \item centrado de la barra respecto al eje teórico de los alojamientos;
+    \item mandrinado de limpieza hasta obtener una superficie cilíndrica;
+    \item cambio de la cuchilla por la antorcha y recargue por soldadura en hélice;
+    \item cambio de la antorcha por la cuchilla y mandrinado de desbaste y acabado hasta la cota nominal;
+    \item medición a temperatura estabilizada y prueba de montaje del pasador.
+\end{enumerate}
+Esta secuencia aparece en la patente US~7\,020\,942~B2 \cite{busqext-US7020942}, en la guía técnica de Maucotools \cite{busqext-MaucotoolsGuia} y en los estudios de Torims \textit{et al.} sobre la renovación in situ de los alojamientos del cucharón de retroexcavadoras \cite{busqext-Torims2011JISP, busqext-Torims2011AMM}.
+
+\subsection{Análisis de patentes}
 \begin{itemize}
-    \item \textbf{Patente US 7\,020\,942 B2 (Siracusa, Sir Meccanica):} Describe una máquina portátil de mandrinado y soldadura, con el procedimiento de acondicionamiento previo del barreno por corte mecánico, depósito de una capa de soldadura (\textit{weld overlay}) y mecanizado final a la tolerancia nominal (Figura~\ref{fig:patente-us7020942}) \cite{busqext-US7020942}.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.85\textwidth]{07-busqueda-externa/recursos/patente-US7020942.png}
-        \caption{Máquina portátil de mandrinado y soldadura de la patente US 7\,020\,942 B2 \cite{busqext-US7020942}.}
-        \label{fig:patente-us7020942}
-    \end{figure}
-
-    \item \textbf{Patente US 6\,447\,220 B1 (Ricci y Gardzinski):} Registra una máquina portátil de mandrinado y refrentado dotada de servomotor de velocidad variable, avance axial por husillo roscado y bridas de montaje con mecanismo oscilante (\textit{swivel}) para alineación coaxial exacta con el centro del barreno \cite{busqext-US6447220}.
-    \item \textbf{Patente US 6\,295\,707 B1 (Siracusa, Sir Meccanica):} Plantea una configuración simplificada con dos motores independientes (rotación y traslación) para independizar cinemáticamente la velocidad de corte respecto al paso de avance \cite{busqext-US6295707}.
-    \item \textbf{Desarrollos de Maucotools (C40 y serie LBM Dual System):} Introducen el concepto de cuerpo separable en dos módulos independientes (unidad de avance o soldadura y cuerpo motriz), el centrado de la barra sin puntos de soldadura previos y acoples para el aporte de soldadura radial y frontal \cite{busqext-MaucotoolsLBM, busqext-MaucotoolsVideo}.
+    \item \textbf{US~4\,932\,814 (York, 1990):} máquina portátil de mandrinado lineal con dos accionamientos independientes: un motor eléctrico reversible de velocidad variable hace girar la barra y un segundo motor, mediante un husillo roscado, desplaza el conjunto a lo largo de dos guías paralelas. La barra se apoya en dos collares que se sueldan temporalmente a la pieza y que no están unidos al bastidor; topes regulables y un final de carrera detienen el avance. Según el documento, una sola persona puede transportar, montar y operar el equipo \cite{busqext-US4932814}.
+    \item \textbf{US~6\,295\,707~B1 (Siracusa, Sir Meccanica, 2001):} configuración simplificada con dos motores independientes, uno para la rotación y otro para la traslación, de modo que la velocidad de corte no depende del paso de avance \cite{busqext-US6295707}.
+    \item \textbf{US~6\,447\,220~B1 (Ricci y Gardzinski, 2002):} máquina portátil de mandrinado y refrentado con servomotor de velocidad variable, avance axial por husillo y bridas de montaje con mecanismo oscilante (\textit{swivel}) que permiten alinear la barra con el eje del alojamiento \cite{busqext-US6447220}.
+    \item \textbf{US~7\,020\,942~B2 (Siracusa, Sir Meccanica, 2006):} máquina portátil que mandrina y recarga con el mismo montaje: mecanizado previo del alojamiento, depósito de una capa de soldadura (\textit{weld overlay}) y mecanizado final a la cota nominal (Figura~\ref{fig:patente-us7020942}) \cite{busqext-US7020942}.
+    \item \textbf{US~8\,304\,680~B2 (Cambrey, 2012):} máquina portátil de recargue de alojamientos con antorcha giratoria de alimentación continua de alambre y avance helicoidal \cite{busqext-US8304680}.
 \end{itemize}
 
-\subsection{Posicionamiento y centrado (subfunción: acoplar y dirigir el eje)}
-Mapeado directo con la subfunción de \textit{acoplar la pieza con la máquina} y \textit{dirigir la energía rotacional/lineal sobre el eje del alojamiento}.
-\begin{itemize}
-    \item \textbf{Alternativas tecnológicas:} Soportes esféricos con tolerancia de desalineación angular de hasta $5^\circ$, conos de autocentrado, varillas de alineación coaxial \cite{busqext-US8304680}, chumaceras de pared con rótula y kits de centrado interno rápido mediante tornillos de desplazamiento radial sin requerir cordones de soldadura provisionales \cite{busqext-MaucotoolsLBM}.
-    \item \textbf{Parámetros y normas:} Coaxialidad rigurosa respecto al eje teórico y tolerancia del diámetro final ajustada a la norma \textbf{UNE-EN ISO 286-1} \cite{busqext-UNE-ISO286-1}. El sistema debe incluir un enclavamiento físico/lógico que impida el arranque si el centrado no es válido.
-\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{07-busqueda-externa/recursos/patente-US7020942.png}
+    \caption{Máquina portátil de mandrinado y soldadura de la patente US~7\,020\,942~B2. Fuente: \cite{busqext-US7020942}.}
+    \label{fig:patente-us7020942}
+\end{figure}
 
-\subsection{Rotación, avance y mecanizado (subfunción: transmisión y control motriz)}
-Mapeado con las subfunciones de \textit{transformación de energía eléctrica a rotacional}, \textit{transmisión de energía cinética} y \textit{control de velocidad/alcance}.
-\begin{itemize}
-    \item \textbf{Alternativas de accionamiento:} Reductores de tornillo sinfín-corona (ofrecen alta reducción y torque compacto en volumen reducido), motorreductores eléctricos regulados por variador de frecuencia (VFD) alimentado a $220\text{ V}$ monofásicos, y motores paso a paso o servomotores acoplados a husillos de potencia con rosca trapecial ACME \cite{busqext-US6295707, busqext-US6447220}.
-    \item \textbf{Cálculo de parámetros:} La velocidad de giro $n$ (en rpm) se calcula a partir de la velocidad de corte $V_c$ (en m/min) y del diámetro $D$ (en mm) como:
-    \begin{equation}
-        n = \frac{1000 \cdot V_c}{\pi \cdot D}
-    \end{equation}
-    Para mantener la velocidad de corte $V_c$ constante en el rango de $\varnothing 30$ a $150\text{ mm}$, el accionamiento debe cubrir una relación de velocidades de $5:1$ \cite{busqext-Alarcon2021}. El avance debe conmutar entre el régimen de mandrinado ($0 - 0{,}46\text{ mm/rev}$) y el de recargue ($1 - 5\text{ mm/rev}$) \cite{busqext-ClimaxBB5000}.
-    \item \textbf{Normativa aplicable:} Seguridad del equipo eléctrico según \textbf{UNE-EN 60204-1} \cite{busqext-UNE-60204-1} y parada de emergencia según \textbf{UNE-EN ISO 13850} \cite{busqext-UNE-ISO13850}.
-\end{itemize}
-\subsection{Sujeción de herramientas (subfunción: sujeción de herramientas)}
-Mapeado con la \textit{sujeción de herramientas}: alta resistencia mecánica y absorción de torque y vibraciones para el portaherramientas de corte, y alineación y precisión geométrica estables para la antorcha de soldadura.
-\begin{itemize} 
-\item \textbf{Alternativas tecnológicas:} 
-En herramientas de corte, destacan las barras portaherramientas con orificios radiales y prisioneros opresores \cite{busqext-US6447220}, el acople por Cono Morse 3 (MT3) con lengüeta de arrastre de cambio rápido \cite{busqext-MaucotoolsLBM} y los cabezales con ajuste micrométrico radial \cite{busqext-ClimaxBB5000}. En herramientas de aporte (antorcha), destacan el soporte de collar esférico de rápida fijación \cite{busqext-ClimaxBB5000, busqext-ClimaxBW3000}, las abrazaderas articuladas de dos ejes con bloqueo mecánico y los bloques de montaje con aislamiento dieléctrico y térmico. 
-\item \textbf{Parámetros y normas:} Garantizar la rigidez torsional y resistencia mecánica ante fuerzas de corte para evitar el fenómeno de vibración (\textit{chatter}), asegurando la precisión dimensional del barreno bajo la norma \textbf{ISO 286-1} \cite{busqext-ISO286-1}. Asegurar la estabilidad geométrica y repetibilidad ($\le \pm 0.1\text{ mm}$) en la orientación del arco eléctrico y del gas protector. Se requiere además prevención del arranque imprevisto durante el montaje conforme a \textbf{UNE-EN ISO 14118} \cite{busqext-UNE-ISO14118}, aislamiento y seguridad eléctrica de fuentes y antorchas según las normas \textbf{UNE-EN IEC 60974-1} y \textbf{UNE-EN IEC 60974-7} \cite{busqext-UNE-60974-1, busqext-UNE-60974-7}, y un tiempo máximo de acople $< 30\,\text{min}$. 
-\end{itemize}
+La patente de York es el antecedente más cercano al concepto seleccionado en este trabajo, porque combina la fijación por collares soldados de forma temporal con accionamientos separados para la rotación y el avance.
 
-\subsection{Recargue por soldadura (subfunción: transportar e inyectar material)}
-Mapeado con \textit{transportar material para soldadura} y \textit{sujetar herramienta de aporte}.
-\begin{itemize}
-    \item \textbf{Alternativas tecnológicas:} Antorchas giratorias continuas para procesos GMAW/MIG (avance continuo o por pasos helicoidales) \cite{busqext-US8304680} y adaptación de antorchas GTAW/TIG con colectores rotativos (\textit{slip rings}) para el paso de corriente y gas protector sin torsión de mangueras \cite{busqext-ClimaxBoreWelding}.
-    \item \textbf{Criterios térmicos y de aporte:} El aporte térmico neto se rige por:
-    \begin{equation}
-        H = \frac{\eta \cdot U \cdot I}{v}
-    \end{equation}
-    donde $\eta$ es el rendimiento térmico del proceso, $U$ la tensión, $I$ la corriente y $v$ la velocidad de avance tangencial \cite{antec-Kou2020, busqext-ASM6A-2011}. Debido a que la velocidad tangencial varía con el radio, el control debe ajustar las RPM de giro de forma inversamente proporcional al diámetro para garantizar un cordón uniforme.
-    \item \textbf{Normativa de soldadura y seguridad:} Clasificación de consumibles según \textbf{AWS A5.18} \cite{busqext-AWSA5.18-2025} y \textbf{AWS A5.28} \cite{busqext-AWSA5.28-2020}. Requisitos de diseño e inspección de juntas bajo \textbf{AWS D14.0/D14.0M:2024} \cite{busqext-AWSD14.0-2024}. Extracción de humos y seguridad laboral conforme a \textbf{NTP 494} \cite{busqext-NTP494} y \textbf{NTP 7} \cite{busqext-NTP7}.
-\end{itemize}
-
-\subsection{Control, enclavamientos y seguridad}
-Mapeado con las señales de regulación, comandos del operador y señales de proceso.
-\begin{itemize}
-    \item \textbf{Alternativas tecnológicas:} Automatización secuencial mediante microcontrolador/PLC, finales de carrera electromecánicos/inductivos para delimitar el recorrido longitudinal, y consolas de comando remoto por cable ($>120\text{ cm}$) para alejar al operario de la radiación UV y los humos metálicos \cite{busqext-MaucotoolsLBM, busqext-ClimaxBW3000}.
-    \item \textbf{Normativa de seguridad y salud:} Evaluación integral de riesgos mecánicos bajo \textbf{UNE-EN ISO 12100} \cite{busqext-UNE-ISO12100} y cumplimiento del \textbf{Decreto Ley N.\textdegree{}~16998} (Ley General de Higiene, Seguridad Ocupacional y Bienestar) \cite{busqext-DL16998}.
-\end{itemize}
-
-\subsection{Análisis de referencias comerciales (\textit{benchmarking})}
-Se analizan los principales equipos comerciales internacionales que integran las subfunciones requeridas (Tabla~\ref{tab:benchmarking_comercial}).
+\subsection{Equipos comerciales (\textit{benchmarking})}
+La Tabla~\ref{tab:benchmarking_comercial} resume los datos técnicos publicados por los fabricantes. Se incluyen equipos de mandrinado, unidades de recargue que se acoplan a la barra y equipos que integran ambas funciones.
 
 \begin{table}[H]
     \centering
-    \small
-    \caption{Equipos comerciales de referencia para mandrinado y recargue de barrenos.}
+    \footnotesize
+    \caption{Equipos comerciales de referencia para el mandrinado y el recargue de alojamientos, frente al diseño propuesto. Fuente: catálogos y páginas de los fabricantes.}
     \label{tab:benchmarking_comercial}
-    \begin{tabular}{p{3.2cm} p{2.2cm} p{3.8cm} p{5.2cm}}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X @{}}
         \toprule
-        \textbf{Equipo / Modelo} & 
-        \textbf{Origen} & 
-        \textbf{Rango de Trabajo} & 
-        \textbf{Rasgos Tecnológicos de Interés} \\
+        \textbf{Equipo} & \textbf{Rango de diámetros} & \textbf{Barra} & \textbf{Accionamiento} & \textbf{Rasgos de interés} \\
         \midrule
-        \textbf{CLIMAX BB5000} \cite{busqext-ClimaxBB5000} & EE. UU. & $\varnothing 34{,}9\text{ a }609{,}6\text{ mm}$ & Avance reversible mecánico ($0\text{ a }0{,}46\text{ mm/rev}$); montaje en $<30\text{ min}$; alta rigidez estructural \cite{busqext-ClimaxBB5000-120V}. \\
-        \textbf{CLIMAX BW3000} \cite{busqext-ClimaxBW3000} & EE. UU. & Carrera $152{,}4 / 304{,}8\text{ mm}$ & Cabezal de recargue automático por pasos; acople concéntrico con la barra mandrinadora BB5000 \cite{busqext-ClimaxTop10-BW3000}. \\
-        \textbf{Sir Meccanica serie Ws} \cite{busqext-SirMeccanicaWS} & Italia & $\varnothing 22\text{ a }1700\text{ mm}$ (8 modelos) & Mecanizado y recargue interno/externo con un único centrado; transmisión en línea \cite{busqext-SirMeccanicaCatalogo}. \\
-        % POR CONFIRMAR: el rango Ø45–600 mm de Maucotools no aparece en la web; verificar en su catálogo.
-        \textbf{Maucotools C40 / LBM Dual System} \cite{busqext-MaucotoolsLBM} & Italia & $\varnothing 45\text{ a }600\text{ mm}$ & Sistema modular desacoplable; centrado rápido sin soldadura previa; comando remoto por cable. \\ \bottomrule
-    \end{tabular}
+        CLIMAX BB3000 (EE.\,UU.) \cite{busqext-ClimaxBB3000} & Ø38,1--127\,mm & Ø31,8\,mm & 0,74\,kW; 52--185\,rpm; avance 0--0,46\,mm/rev & Soportes con rótula (hasta 5° de desalineación) y placas soldables; montaje típico de dos alojamientos en unos 27\,min; unidad motriz de 15,9\,kg. \\
+        \addlinespace
+        CLIMAX BB5000 (EE.\,UU.) \cite{busqext-ClimaxBB5000} & Ø34,9--609,6\,mm & -- & Avance mecánico reversible 0--0,46\,mm/rev & Interfaz para acoplar el cabezal de recargue BW3000 \cite{busqext-ClimaxBB5000-120V}. \\
+        \addlinespace
+        CLIMAX BW3000 (EE.\,UU.) \cite{busqext-ClimaxBW3000} & Antorcha: Ø12,7--1371,6\,mm & Se acopla a la barra & Paso 1,0--5,6\,mm; carrera 152,4 o 304,8\,mm & Alambre de 0,58--1,14\,mm; collar esférico de conexión a la barra; base no magnética para uso independiente \cite{busqext-ClimaxTop10-BW3000}. \\
+        \addlinespace
+        York 4-14ET (Canadá) \cite{busqext-YorkMT} & 1,5--16\,in (Ø38--406\,mm) & -- & Avance de velocidad variable con traslación rápida & Fabricante del equipo de la patente US~4\,932\,814. \\
+        \addlinespace
+        York 830 Smart Weld (Canadá) \cite{busqext-YorkMT} & 1,5--30\,in (Ø38--762\,mm) & Se acopla a la barra & Cálculo automático de la velocidad de soldeo & Proceso MIG con los cables dentro de la manguera; se monta en la mayoría de las barras portátiles. \\
+        \addlinespace
+        Sir Meccanica WS1 Plus (Italia) \cite{busqext-SirMeccanicaWS1Plus} & Mandrinado Ø22--180\,mm; recargue Ø25--250\,mm & Ø35\,mm (kit de Ø20) & Dos motores; 110--230\,V & Mandrina y recarga con un solo centrado; avance axial ilimitado; unidad motriz de 20\,kg \cite{busqext-SirMeccanicaWS, busqext-SirMeccanicaCatalogo}. \\
+        \addlinespace
+        Maucotools LBM250 Dual System (Italia) \cite{busqext-MaucotoolsLBM, busqext-MaucotoolsGuia, busqext-MaucotoolsVideo} & Mandrinado Ø42--250\,mm; recargue interior Ø32--250\,mm & Ø20 y Ø40\,mm & 1,8\,kW; 54--126 y 180--423\,rpm & Módulos de rotación y de avance de unos 17\,kg cada uno; clase H7 en obra; montaje de unos 14\,min en un caso documentado. \\
+        \midrule
+        \textbf{Diseño propuesto} & Ø30--150\,mm & Ø35\,mm (familia Ø25) & 0,75\,kW; 10--193\,rpm (mandrinado) y 0,3--3,2\,rpm (recargue) & Fijación por patines soldables; módulos de hasta 15\,kg; máquina montada de hasta 35\,kg (Sección~\ref{sec:cad}). \\
+        \bottomrule
+    \end{tabularx}
 \end{table}
 
-\subsection{Síntesis de requisitos y brechas}
-La Tabla \ref{tab:sintesis_normas} consolida las normas técnicas, variables operativas y criterios de ingeniería asociados a cada bloque funcional.
+De la comparación se desprende que el rango de diámetros, el diámetro de la barra y la potencia del diseño propuesto se encuentran dentro de los valores de los equipos comerciales de tamaño similar (CLIMAX BB3000, Sir Meccanica WS1 Plus y Maucotools LBM250), y que la masa por módulo especificada es comparable con la de sus unidades motrices (15,9 a 20\,kg). Los equipos de recargue comerciales emplean el proceso MIG con alimentación continua de alambre, mientras que la encuesta de este trabajo indica que el proceso más usado en los talleres locales es GTAW (Tabla~\ref{tab:necesidades}).
 
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Consolidado de normas, parámetros y criterios por bloque funcional.}
-    \label{tab:sintesis_normas}
-    \begin{tabular}{p{3.2cm} p{3.8cm} p{3.5cm} p{4.2cm}}
-        \toprule
-        \textbf{Bloque funcional} & \textbf{Norma} & \textbf{Parámetro clave} & \textbf{Criterio o tolerancia objetivo} \\ \midrule
-        \textbf{Posicionamiento y centrado} & UNE-EN ISO 286-1 \cite{busqext-UNE-ISO286-1} & Coaxialidad y centrado entre ojos & Enclavamiento de centrado válido antes de habilitar giro; distancia entre ojos $100 - 600\text{ mm}$. \\
-        \textbf{Mecanizado (desbaste y acabado)} & UNE-EN 60204-1 \cite{busqext-UNE-60204-1} \newline UNE-EN ISO 13850 \cite{busqext-UNE-ISO13850} & Régimen de RPM y avance de corte & $n = \frac{1000 \cdot V_c}{\pi \cdot D}$; relación de transmisión 5:1; botón de parada de emergencia activo. \\
-        \textbf{Cambio de herramienta} & UNE-EN ISO 14118 \cite{busqext-UNE-ISO14118} \newline UNE-EN IEC 60974-1/7 \cite{busqext-UNE-60974-1, busqext-UNE-60974-7} & Aislamiento de potencia y rigidez & Interrupción de energía motriz/arco; tiempo de reemplazo $<30\text{ min}$ con alineación repetible. \\
-        \textbf{Recargue por soldadura} & AWS D14.0/D14.0M:2024 \cite{busqext-AWSD14.0-2024} \newline AWS A5.18 / A5.28 \cite{busqext-AWSA5.18-2025, busqext-AWSA5.28-2020} & Aporte térmico $H = \frac{\eta UI}{v}$ y paso & RPM inversamente proporcionales al radio; avance de $1\text{ a }5\text{ mm/rev}$; control de humos \cite{busqext-NTP494}. \\
-        \textbf{Control y seguridad} & UNE-EN ISO 12100 \cite{busqext-UNE-ISO12100} \newline Decreto Ley 16998 \cite{busqext-DL16998} & Enclavamientos y seguridad del operario & Consola remota; paro automático en fin de carrera; matriz de riesgos conforme a norma. \\ \bottomrule
-    \end{tabular}
-\end{table}
+\subsection{Trabajos académicos}
+\begin{itemize}
+    \item \textbf{Torims \textit{et al.} (Universidad Técnica de Riga, 2011)} estudiaron la renovación in situ de los alojamientos del cucharón de retroexcavadoras con equipos móviles montados directamente sobre la pieza. El método toma los ejes de los alojamientos como referencia, elimina por torneado el material deteriorado, deposita material nuevo por soldadura MIG/MAG y mecaniza la superficie a la cota nominal. Los autores establecen que la calidad de la reparación debe ser equivalente a la del producto nuevo, con rugosidad, forma y tolerancias según los requisitos del fabricante, y analizan la influencia de los parámetros de mecanizado en la integridad superficial \cite{busqext-Torims2011JISP, busqext-Torims2011AMM}.
+    \item \textbf{Marusich y Druzhinin (2022)} desarrollaron el diseño de una mandrinadora móvil para el mecanizado de superficies interiores \cite{intro-Marusich2022}.
+    \item \textbf{Frozza (UTFPR, Brasil, 2023)} diseñó y construyó una mandrinadora portátil con barra de acero trefilado de Ø40\,mm, motorreductor de tornillo sinfín de relación 1:40 y motor de 3\,kW, y avance longitudinal por tornillo de paso fino con tuerca partida para eliminar el juego \cite{busqext-Frozza2023}.
+    \item \textbf{Trabajos de grado en la región:} Camputiz y Morales (EPN, Ecuador, 2008) construyeron un dispositivo para mandrinar en sitio los alojamientos del eje portabalancín de camas bajas \cite{intro-Camputiz2008}; Ríos \textit{et al.} (Pascual Bravo, Colombia, 2013) dimensionaron una mandrinadora portátil para la reparación de maquinaria pesada a partir de la fuerza y la velocidad de corte \cite{busqext-Rios2013}; Fonseca y Salazar (USTA, Colombia, 2016) diseñaron y fabricaron una alesadora portátil horizontal con criterio de bajo costo \cite{busqext-Fonseca2016}; Hernández Chinea (Universidad de La Laguna, España, 2015) diseñó una mandrinadora portátil \cite{busqext-Hernandez2015}, y Saenz Serpa (Universidad Continental, Perú, 2024) construyó una barrenadora portátil para articulaciones de maquinaria pesada \cite{intro-Saenz2024}.
+\end{itemize}
+En los resúmenes consultados, ninguno de estos trabajos integra el recargue automatizado en el mismo equipo; todos se centran en el mandrinado. Esta brecha coincide con el alcance del presente trabajo.
+
+\subsection{Recomendaciones de técnicos de reparación}
+En foros especializados de maquinaria pesada, técnicos que realizan estas reparaciones comparten recomendaciones prácticas \cite{busqext-HEF-LineBore}. Se trata de experiencia de campo no revisada por pares, por lo que se usa solo como criterio complementario de diseño:
+\begin{itemize}
+    \item Mandrinar el alojamiento antes de soldar, para alejar la zona de fusión de la superficie final y partir de una base limpia.
+    \item Dar la última pasada con una profundidad no mayor de 0,010\,in (0,25\,mm) con herramienta de metal duro y dejar el diámetro en el límite inferior de la tolerancia, para obtener un ajuste firme del buje.
+    \item No recargar más de 0,250\,in (6,4\,mm) en el radio; con un desgaste mayor, se recomienda reemplazar el ojo completo.
+    \item Un material de aporte demasiado duro dificulta el mecanizado posterior y provoca vibración (\textit{chatter}) en la barra y en la cuchilla.
+\end{itemize}
+La profundidad de pasada de acabado recomendada es coherente con el caso de carga de acabado adoptado en el análisis estructural ($a_p = 0{,}2$\,mm, Sección~\ref{sec:fea}).
+
+\subsection{Normas aplicables por subfunción}
+\begin{itemize}
+    \item \textbf{Acoplar la pieza y centrar la barra:} tolerancias dimensionales del alojamiento según UNE-EN ISO 286-1 \cite{busqext-UNE-ISO286-1} y tolerancia de coaxialidad entre alojamientos según ISO 1101 \cite{planos-ISO1101}.
+    \item \textbf{Transformar y transmitir energía:} equipo eléctrico de la máquina según UNE-EN 60204-1 \cite{busqext-UNE-60204-1} y parada de emergencia según UNE-EN ISO 13850 \cite{busqext-UNE-ISO13850}.
+    \item \textbf{Sujetar la herramienta:} prevención de la puesta en marcha intempestiva durante el cambio de cuchilla o de antorcha según UNE-EN ISO 14118 \cite{busqext-UNE-ISO14118}; fuentes y antorchas según UNE-EN IEC 60974-1 y 60974-7 \cite{busqext-UNE-60974-1, busqext-UNE-60974-7}.
+    \item \textbf{Transportar el material de soldadura:} consumibles según AWS A5.18 y A5.28 \cite{busqext-AWSA5.18-2025, busqext-AWSA5.28-2020}; calidad de las uniones soldadas en maquinaria y equipos según la especificación AWS D14.0/\allowbreak D14.0M:2024, que reúne y reemplaza a las especificaciones D14.1, D14.3 y D14.4 \cite{busqext-AWSD14.0-2024, busqext-AWS-D14Committee}; higiene y seguridad en soldadura según las NTP 494 y NTP 7 \cite{busqext-NTP494, busqext-NTP7}.
+    \item \textbf{Controlar velocidad y alcance:} evaluación y reducción del riesgo según UNE-EN ISO 12100 \cite{busqext-UNE-ISO12100} y Ley General de Higiene, Seguridad Ocupacional y Bienestar de Bolivia \cite{busqext-DL16998}.
+\end{itemize}
+
+\subsection{Parámetros técnicos obtenidos}
+\begin{itemize}
+    \item \textbf{Velocidad de giro en mandrinado.} Para una velocidad de corte $V_c$ (m/min) y un diámetro $D$ (mm), la velocidad de giro es
+    \begin{equation}
+        n = \frac{1000\, V_c}{\pi\, D}
+        \label{eq:velocidad-giro}
+    \end{equation}
+    Con $V_c$ constante, el rango de Ø30 a 150\,mm exige una relación de velocidades de 5:1 \cite{busqext-Alarcon2021}. Los equipos comerciales trabajan con avances de mandrinado de 0 a 0,46\,mm/rev \cite{busqext-ClimaxBB3000, busqext-ClimaxBB5000}.
+    \item \textbf{Paso de recargue.} El cabezal BW3000 deposita el cordón con un paso regulable de 1,0 a 5,6\,mm por vuelta \cite{busqext-ClimaxBW3000}, lo que respalda la especificación de 1 a 5\,mm/rev.
+    \item \textbf{Aporte térmico.} El aporte térmico se rige por la Ecuación~\eqref{eq:aporte-termico}. Como la velocidad tangencial del arco es proporcional al radio, la velocidad de giro en el recargue debe ajustarse de forma inversamente proporcional al diámetro para mantener constante el aporte térmico \cite{antec-Kou2020, busqext-ASM6A-2011}.
+\end{itemize}
 
 \subsection{Implicaciones para el diseño}
-La búsqueda externa deja cuatro lecciones que orientan el diseño de detalle:
+La búsqueda externa deja seis lecciones que orientan el diseño de detalle:
 \begin{itemize}
-    \item \textbf{Rotación y avance independientes.} Tanto la patente US~6\,295\,707~B1 como los equipos CLIMAX separan la rotación de la barra y el avance axial en dos accionamientos \cite{busqext-US6295707, busqext-ClimaxBB5000}. Esto permite fijar el paso del recargue (1 a 5\,mm/rev) con independencia de la velocidad de giro.
-    \item \textbf{Velocidades de giro muy distintas para cortar y para soldar.} El cabezal de recargue CLIMAX BW3000 es una unidad de baja velocidad que se acopla a la barra de mandrinar \cite{busqext-ClimaxBW3000}. Las dos operaciones exigen regímenes que difieren en dos órdenes de magnitud, por lo que el accionamiento debe contemplar una configuración específica para el recargue.
-    \item \textbf{Soportes autoalineables.} Las bridas con rótula o mecanismo oscilante compensan la desalineación entre los dos alojamientos \cite{busqext-US6447220}, lo que permite centrar la barra sin exigir un montaje perfecto.
-    \item \textbf{Paso de corriente y gas sin torsión de mangueras.} La antorcha gira con la barra, por lo que se requiere un colector rotativo para la corriente y el gas \cite{busqext-ClimaxBoreWelding}.
+    \item \textbf{Rotación y avance independientes.} Las patentes US~4\,932\,814 y US~6\,295\,707~B1 y los equipos CLIMAX separan la rotación de la barra y el avance axial en dos accionamientos \cite{busqext-US4932814, busqext-US6295707, busqext-ClimaxBB3000}. Esto permite fijar el paso del recargue con independencia de la velocidad de giro.
+    \item \textbf{Velocidades de giro muy distintas para cortar y para soldar.} El recargue se realiza con una unidad de baja velocidad acoplada a la barra (CLIMAX BW3000, York 830) \cite{busqext-ClimaxBW3000, busqext-YorkMT}. Las dos operaciones exigen regímenes que difieren en dos órdenes de magnitud, por lo que el accionamiento debe contemplar una configuración específica para el recargue.
+    \item \textbf{Soportes autoalineables fijados por soldadura temporal.} Los soportes con rótula admiten hasta 5° de desalineación \cite{busqext-ClimaxBB3000}, y tanto CLIMAX como la patente de York fijan los soportes con placas o collares punteados sobre la pieza \cite{busqext-US4932814}. Esta práctica respalda la fijación temporal por soldadura del concepto seleccionado.
+    \item \textbf{Paso de corriente y gas sin torsión de las mangueras.} La antorcha gira con la barra, por lo que se requiere un colector rotativo para la corriente y el gas \cite{busqext-ClimaxBoreWelding}.
+    \item \textbf{Barra principal y kit para alojamientos pequeños.} Los equipos de tamaño similar usan barras de Ø31,8 a Ø40\,mm y un kit de barra delgada (Ø20\,mm) para los diámetros menores \cite{busqext-ClimaxBB3000, busqext-SirMeccanicaWS1Plus, busqext-MaucotoolsGuia}, lo que coincide con la barra de Ø35\,mm y la familia de Ø25\,mm del diseño propuesto.
+    \item \textbf{Masa por módulo.} Las unidades motrices comerciales pesan de 15,9 a 20\,kg \cite{busqext-ClimaxBB3000, busqext-SirMeccanicaWS1Plus, busqext-MaucotoolsGuia}, por lo que la especificación de 15\,kg por módulo es exigente pero alcanzable.
 \end{itemize}

@@ -89,3 +89,23 @@ En `material-del-curso/` están las diapositivas de la asignatura que guiaron la
 ## Notas de verificación
 
 La carpeta `notas-de-verificacion/` guarda el informe de verificación de referencias (25 y 26-10-2026), las fuentes del cuaderno de NotebookLM que aún no se usan y la lista de enlaces anterior.
+
+## 6. Fuentes agregadas el 26-10-2026 (Sección 07, segunda versión)
+
+Todas verificadas en línea el 26-10-2026. Las de acceso libre se pueden descargar desde el enlace.
+
+| Clave | Autor | Año | Título | Sección | Enlace |
+|---|---|---|---|---|---|
+| `busqext-US4932814` | York, Ronald A. | 1990 | Portable line boring machine (US 4 932 814 A) | 07 | [enlace](https://patents.google.com/patent/US4932814A/en) |
+| `busqext-ClimaxBB3000` | CLIMAX | s. f. | CLIMAX BB3000 Line Boring Machine (hoja técnica, PDF libre) | 07 | [enlace](https://www.climaxportable.com/wp-content/uploads/2016/02/CLIMAX-BB3000-Line-Boring-Machine.pdf) |
+| `busqext-YorkMT` | Mining Technology | s. f. | York Portable Machine Tools (perfil de proveedor) | 07 | [enlace](https://www.mining-technology.com/contractors/drilling/yorkmachine/) |
+| `busqext-SirMeccanicaWS1Plus` | Sir Meccanica | s. f. | WS1 Plus | 07 | [enlace](https://sirmeccanica.com/w/ws1-plus) |
+| `busqext-MaucotoolsGuia` | Redazione Maucotools | 2026 | Line Boring: The Complete Guide, from Workshop to Job Site | 07 | [enlace](https://www.maucotools.com/en/blog/line-boring-complete-guide) |
+| `busqext-Torims2011AMM` | Torims, T. et al. | 2011 | Analysis of the Impact of In-Situ Repair Technology on the Surface Integrity of Excavator Bucket Bores (de pago) | 07 | [DOI](https://doi.org/10.4028/www.scientific.net/AMM.87.113) |
+| `busqext-Torims2011JISP` | Torims, T. et al. | 2011 | Analysis of In-Situ Renewal Technology for the Backhoe Bucket Bores | 07 | [enlace](https://ortus.rtu.lv/science/en/publications/10321) |
+| `busqext-Frozza2023` | Frozza, Moisés | 2023 | Projeto e desenvolvimento de uma mandriladora portátil (PDF libre) | 07 | [enlace](https://repositorio.utfpr.edu.br/jspui/bitstream/1/33711/1/projetodesenvolvimentomandriladoraportatil.pdf) |
+| `busqext-Rios2013` | Ríos Pérez, M. et al. | 2013 | Mandrinadora portátil (PDF libre) | 07 | [enlace](https://repositorio.pascualbravo.edu.co/handle/pascualbravo/455) |
+| `busqext-Fonseca2016` | Fonseca Sánchez, N. R. y Salazar Perilla, A. | 2016 | Diseño y fabricación de una máquina alesadora portátil (acceso cerrado) | 07 | [enlace](http://hdl.handle.net/11634/34407) |
+| `busqext-Hernandez2015` | Hernández Chinea, Edgar | 2015 | Diseño de una mandrinadora portátil (PDF libre) | 07 | [enlace](http://riull.ull.es/xmlui/handle/915/1195) |
+| `busqext-HEF-LineBore` | HeavyEquipmentForums.com | 2011–2018 | Why do some line bore repairs not last? (foro técnico) | 07 | [enlace](https://www.heavyequipmentforums.com/posts/853110/) |
+| `busqext-AWS-D14Committee` | American Welding Society | 2024 | Up Close with the AWS D14 Committee (D14.0 reemplaza a D14.1, D14.3 y D14.4) | 07 | [enlace](https://www.aws.org/magazines-and-media/welding-digest/wd-jul-24-up-close-with-the-aws-d14-committee) |

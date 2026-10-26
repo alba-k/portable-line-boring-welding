@@ -99,6 +99,33 @@ Base técnica nueva (carpetas aparte, no forman parte del PDF): `diseno-detalle/
 
 Compilación de prueba (copia en inglés/ieeetr en la VM): 53 páginas, sin errores ni referencias sin resolver.
 
+## Búsqueda interna rehecha con prompts de imagen (26-10-2026, a pedido de Yeison)
+
+- **Problema:** las figuras de las alternativas (`solucion-s1-1` … `solucion-s5`) eran imágenes generadas sin control: texto ilegible o inventado, numeración equivocada (S4.x en la figura de S3) y piezas que no corresponden a la aplicación.
+- **Cambio:** cada una de las 30 alternativas tiene ahora un párrafo técnico (principio de funcionamiento, cómo cumple el objetivo de la subfunción y sus limitaciones, coherentes con los descartes de la Sección 09) y su propia figura con leyenda numerada. Se agregó un párrafo de método al inicio y uno de contexto por subfunción (rangos de la Tabla de especificaciones).
+- **Figuras:** mientras no exista la imagen, el informe muestra un recuadro con el prompt para Gemini. Al guardar la imagen como `08-busqueda-interna/recursos/alt-sN-M.png` y recompilar, se inserta sola y el pie cambia a "ilustración generada con IA (Google Gemini)". Los prompts piden croquis técnico, fondo blanco, un color de acento y **ningún texto** (solo números en círculos); la leyenda de cada número va en el pie de figura, así se evita el texto deformado.
+- **Archivos:** `propuestas/08/PROMPTS-GEMINI.md` (los 30 prompts para copiar y pegar) y `propuestas/08/generar_08.py` (genera la sección y los prompts desde una sola fuente). Las imágenes `solucion-*.jpeg` ya no se usan; se pueden borrar.
+- Ajustes de redacción: "Operario llevando el alambre a mano" pasa a "Alimentación manual del alambre por un operario auxiliar". Se nombran mecanismos concretos (soplo magnético, curado, entrehierro, perturbaciones de la alta frecuencia TIG).
+- Compilación de prueba: 61 páginas (antes 53), sin errores. La sección 08 ocupa unas 15 páginas mientras tenga los recuadros; con imágenes a 0,62 del ancho queda en un tamaño similar.
+
+## Revisión completa y búsqueda externa reforzada (26-10-2026, a pedido de Yeison)
+
+- **Sección 08 en el PC:** la versión nueva (30 alternativas con prompts) estaba en `propuestas/08/`, pero en `08-busqueda-interna/` había quedado la versión anterior. Se copió la nueva; el informe pasa de 61 a 62 páginas.
+- **07 Búsqueda externa (versión 2):** reorganizada en secuencia de reparación de referencia, patentes, equipos comerciales, trabajos académicos, recomendaciones de técnicos, normas por subfunción, parámetros técnicos e implicaciones para el diseño. Fuentes nuevas verificadas en línea el 26-10-2026:
+  - Patente US 4 932 814 (York, 1990): rotación y avance con motores separados y collares soldados temporalmente; es el antecedente más cercano al concepto AD.
+  - CLIMAX BB3000 (hoja técnica): Ø38,1–127 mm, barra Ø31,8 mm, 0,74 kW, 52–185 rpm, rótulas con 5° de desalineación, montaje en unos 27 min, unidad motriz de 15,9 kg.
+  - CLIMAX BW3000 corregido con su página: paso 1,0–5,6 mm, carrera 152,4/304,8 mm, alambre 0,58–1,14 mm.
+  - York 4-14ET y York 830 Smart Weld (MIG); Sir Meccanica WS1 Plus (barra Ø35, kit Ø20, 20 kg); Maucotools LBM250 (reemplaza el rango Ø45–600 mm, que no se pudo verificar).
+  - Trabajos académicos: Torims et al. 2011 (dos artículos, renovación in situ de alojamientos del cucharón), Frozza 2023 (UTFPR), Ríos et al. 2013 (Pascual Bravo), Fonseca y Salazar 2016 (USTA), Hernández Chinea 2015 (ULL); se retoman Marusich 2022, Camputiz 2008 y Saenz 2024 de la Introducción.
+  - Foro HeavyEquipmentForums ("Why do some line bore repairs not last?"), citado como experiencia de campo no revisada por pares.
+  - AWS Welding Digest 2024: D14.0:2024 reúne y reemplaza a D14.1, D14.3 y D14.4.
+- La Tabla de *benchmarking* ahora compara 7 equipos con el diseño propuesto. Se quitaron la tabla de síntesis de normas (repetía la lista de normas) y la segunda ecuación del aporte térmico (ahora remite a la Ecuación de los Antecedentes). Se reemplazó "barreno" por "alojamiento".
+- **05 Necesidades:** porcentajes con coma decimal (83,3; 66,7; 75,0; 87,5; 62,5); "Velocidad de avance lineal paramétrica" pasa a "Paso de avance en recargue", con respaldo en el BW3000; el origen de la velocidad de giro remite a la Ecuación de la Sección 07.
+- **03 Problemática y 11 Evaluación:** se quitó "de alto costo" (no hay cifra que lo respalde) y las referencias a la Sección 7 ahora son automáticas.
+- **15 Conclusiones:** la conclusión 1 menciona York, las patentes y los trabajos académicos.
+- Compilación de prueba (copia en inglés/ieeetr): 62 páginas, sin errores ni citas sin resolver.
+- Hallazgos que requieren decisión: `planificacion/PENDIENTES-Y-MEJORAS.md`, sección 5.
+
 ## Historial de versiones del PDF
 
 Cada versión compilada se guarda en `versiones/` como `Mandriladora_vNN_AAAA-MM-DD.pdf`. Para generar una nueva, doble clic en `compilar-y-guardar-version.bat` (usa el MiKTeX de tu PC).

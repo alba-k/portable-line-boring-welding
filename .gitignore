@@ -1,3 +1,4 @@
+# Archivos auxiliares de LaTeX
 *.aux
 *.bbl
 *.blg
@@ -14,4 +15,8 @@
 *.crdownload
 Thumbs.db
 desktop.ini
-/Mandriladora.pdf
+# PDF compilado (las versiones numeradas en 1-paper/versiones/ sí se suben)
+/1-paper/Mandriladora.pdf
+# Material de clase del docente (derechos de autor) y sobrantes
+/4-clases-referencias/material-del-curso/
+/_to_delete/

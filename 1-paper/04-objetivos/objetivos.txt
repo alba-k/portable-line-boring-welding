@@ -1,0 +1,14 @@
+\section{Objetivos}
+
+\subsection*{Objetivo general}
+Diseñar un sistema portátil y semiautomatizado de recargue por soldadura y mandrinado para alojamientos de pasadores de maquinaria pesada, mediante modelado CAD y análisis CAE, con el fin de controlar la rotación y el avance de la herramienta y garantizar un recargue uniforme para el mandrinado final.
+
+\subsection*{Objetivos específicos}
+\begin{enumerate}
+    \item Establecer las especificaciones objetivo del sistema mediante la encuesta a soldadores y operadores, la búsqueda externa y las normas aplicables, para fijar los rangos de diseño de Ø30 a 150\,mm de diámetro y de 100 a 600\,mm entre centros.
+    \item Seleccionar el concepto de diseño mediante el método de cinco pasos y la evaluación ponderada, para definir la arquitectura de módulos del sistema.
+    \item Modelar las piezas, configuraciones y ensamble del sistema mediante CAD paramétrico, con materiales y componentes comerciales, para representar el recargue y el mandrinado con una masa montada de hasta 35\,kg y un módulo más pesado de hasta 15\,kg.
+    \item Verificar la placa portarrodamiento y la barra de mandrinar mediante análisis estático por elementos finitos contrastado con el cálculo analítico, para asegurar un factor de seguridad de al menos 2 y una flecha menor que la tolerancia IT7 del alojamiento.
+    \item Construir un prototipo impreso en 3D del tren de avance, para comprobar que el paso de avance de 1 a 5\,mm/rev sea uniforme y esté sincronizado con la rotación de la barra.
+    \item Elaborar los planos de piezas y del ensamble mediante las normas ISO de dibujo técnico, para documentar la fabricación del sistema.
+\end{enumerate}

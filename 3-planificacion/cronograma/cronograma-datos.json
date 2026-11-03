@@ -1,0 +1,1140 @@
+{
+  "fases": {
+    "f1": {
+      "nombre": "Reconstrucción del informe base",
+      "numero": 1
+    },
+    "f2": {
+      "nombre": "Definición del diseño detallado",
+      "numero": 2
+    },
+    "f3": {
+      "nombre": "Modelado CAD de piezas (SolidWorks)",
+      "numero": 3
+    },
+    "f4": {
+      "nombre": "Ensamblaje",
+      "numero": 4
+    },
+    "f5": {
+      "nombre": "Análisis de cargas (CAE)",
+      "numero": 5
+    },
+    "f6": {
+      "nombre": "Planos",
+      "numero": 6
+    },
+    "f7": {
+      "nombre": "Prototipo (prototipado rápido)",
+      "numero": 7
+    },
+    "f8": {
+      "nombre": "Informe final y entrega",
+      "numero": 8
+    }
+  },
+  "hitos": {
+    "h1": {
+      "fecha": "2026-10-16",
+      "nombre": "Presentación del cronograma impreso"
+    },
+    "h2": {
+      "fecha": "2026-11-04",
+      "nombre": "Hito de revisión con el docente (Lab 4)"
+    },
+    "h3": {
+      "fecha": "2026-11-20",
+      "nombre": "Entrega de la 2.ª parte (Lab 3)"
+    },
+    "h4": {
+      "fecha": "2026-11-27",
+      "nombre": "Habilitaciones (solo contingencia)"
+    }
+  },
+  "tareas": {
+    "t1-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 100,
+      "avanceClaude": 100,
+      "codigo": "1.1",
+      "fase": 1,
+      "fin": "2026-10-18",
+      "inicio": "2026-10-16",
+      "nombre": "Auditoría contra la rúbrica y la retroalimentación (73,4/100)",
+      "notaClaude": "Prueba: 3-planificacion/00-notas/PENDIENTES-Y-MEJORAS.md §1 (estado por sección frente a la rúbrica) y 3-planificacion/rubrica/estado.csv.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t1-2": {
+      "actualizado": "2026-11-02T17:33:00.000Z",
+      "avance": 100,
+      "avanceClaude": 100,
+      "codigo": "1.2",
+      "fase": 1,
+      "fin": "2026-10-19",
+      "inicio": "2026-10-17",
+      "nombre": "Actualizar problemática al nuevo alcance CAD/CAE (ya 10/10)",
+      "notaClaude": "Corregida el 02-11 y revisada con Mauri: un párrafo de 3 oraciones con citas Lancaster 1986 y Kou 2020; se quitó la pregunta de investigación (la rúbrica no la pide). P1: 10/10. Prueba: 1-paper/03-problema/problema.txt.",
+      "peso": 0,
+      "resp": "Mauri"
+    },
+    "t1-3": {
+      "actualizado": "2026-11-02T17:33:00.000Z",
+      "avance": 90,
+      "avanceClaude": 90,
+      "codigo": "1.3",
+      "fase": 1,
+      "fin": "2026-10-19",
+      "inicio": "2026-10-17",
+      "nombre": "Corregir objetivos (8/10) y redactar resumen",
+      "notaClaude": "Objetivos corregidos el 02-11 y revisados con Mauri (P1: 8/10). General: CAD + CAE, controla rotación y avance, recargue uniforme. 6 específicos por etapa: contextualización, diseño conceptual, diseño de detalle, análisis estructural, prototipado y documentación, con valores Ø30–150 mm, 100–600 mm, ≤35 kg / ≤15 kg, FS ≥ 2, flecha < IT7, avance 1–5 mm/rev. Falta: resumen con cifras [XX] (masa y FEA) al final. Prueba: 1-paper/04-objetivos/objetivos.txt.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t1-4": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 100,
+      "codigo": "1.4",
+      "fase": 1,
+      "fin": "2026-10-22",
+      "inicio": "2026-10-19",
+      "nombre": "Rehacer exploración sistemática (5/10, peso 18 %)",
+      "notaClaude": "Prueba: 1-paper/09-exploracion-sistematica/exploracion-sistematica.txt con sus 6 figuras en recursos/.",
+      "peso": 0,
+      "resp": "Mauri"
+    },
+    "t1-5": {
+      "actualizado": "2026-11-03T15:30:00.000Z",
+      "avance": 0,
+      "avanceClaude": 100,
+      "codigo": "1.5",
+      "fase": 1,
+      "fin": "2026-10-22",
+      "inicio": "2026-10-19",
+      "nombre": "Rehacer generación de conceptos (3/10) con esquemas",
+      "notaClaude": "Las 30 ilustraciones de la Sección 8 están listas (alt-s1-1 a alt-s5-6) en 1-paper/08-busqueda-interna/recursos/. Se rehicieron todas con esquemas de referencia (00-notas/propuestas/08/referencias-sN/) y prompts paso a paso para Gemini. En todas, la barra atraviesa el agujero de la oreja, hay un solo color de acento, los números del 1 al 5 aparecen una sola vez y no hay texto. S2.2 cambió a motorreductor monofásico. Vista previa compilada: 65 páginas, 0 errores. Criterio: 60 % texto + 40 % × 30/30 imágenes = 100 %.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t1-6": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 100,
+      "codigo": "1.6",
+      "fase": 1,
+      "fin": "2026-10-24",
+      "inicio": "2026-10-22",
+      "nombre": "Rehacer filtrado (7/10) y evaluación (5/10) de conceptos",
+      "notaClaude": "Prueba: 1-paper/10-filtrado-conceptos/filtrado-conceptos.txt (matriz de filtrado y recombinación) y 1-paper/11-evaluacion-seleccion/evaluacion-seleccion.txt (ponderación, matriz, sensibilidad y selección).",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t2-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 100,
+      "codigo": "2.1",
+      "fase": 2,
+      "fin": "2026-10-22",
+      "inicio": "2026-10-19",
+      "nombre": "Lista de piezas (BOM), materiales y componentes comerciales",
+      "notaClaude": "Prueba: 2-solidworks/00-notas/BOM.csv (45 ítems con material, cotas, masa, color y configuraciones).",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t2-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "2.2",
+      "fase": 2,
+      "fin": "2026-10-24",
+      "inicio": "2026-10-21",
+      "nombre": "Croquis maestro y esqueleto del ensamble",
+      "notaClaude": "Sin archivo de SolidWorks del croquis maestro (2-solidworks/ no tiene .SLDPRT ni .SLDASM). 2-solidworks/00-notas/ESPECIFICACION-MODULOS.md es preparación y no cuenta como croquis.",
+      "peso": 0,
+      "resp": "Mauri"
+    },
+    "t3-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.1",
+      "fase": 3,
+      "fin": "2026-10-28",
+      "inicio": "2026-10-22",
+      "nombre": "Módulo A: base y fijación soldada",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo A (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t3-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.2",
+      "fase": 3,
+      "fin": "2026-10-28",
+      "inicio": "2026-10-22",
+      "nombre": "Módulo B: brida rígida y pernos axiales",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo B (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "peso": 0,
+      "resp": "Mauri"
+    },
+    "t3-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.3",
+      "fase": 3,
+      "fin": "2026-11-01",
+      "inicio": "2026-10-26",
+      "nombre": "Módulo C: transmisión (motor AC, poleas, correa dentada)",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo C (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t3-4": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.4",
+      "fase": 3,
+      "fin": "2026-11-01",
+      "inicio": "2026-10-26",
+      "nombre": "Módulo D: portaherramienta y avance axial",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo D (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "peso": 0,
+      "resp": "Mauri"
+    },
+    "t3-5": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.5",
+      "fase": 3,
+      "fin": "2026-11-09",
+      "inicio": "2026-11-05",
+      "nombre": "Módulo E: cable-manguera, soportes y gabinete PLC/HMI",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Solo hay especificación preliminar del módulo E.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t3-6": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.6",
+      "fase": 3,
+      "fin": "2026-11-11",
+      "inicio": "2026-11-05",
+      "nombre": "Configuraciones paramétricas (100-600 mm, Ø30-150 mm)",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Las configuraciones están descritas en BOM.csv, pero no creadas.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t3-7": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "3.7",
+      "fase": 3,
+      "fin": "2026-11-12",
+      "inicio": "2026-11-09",
+      "nombre": "Materiales, colores y masa total (< 35 kg)",
+      "notaClaude": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Materiales, colores y presupuesto de masa definidos en ESPECIFICACION-MODULOS.md §4–5, pero no asignados ni verificados en un modelo.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t4-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "4.1",
+      "fase": 4,
+      "fin": "2026-11-04",
+      "inicio": "2026-10-31",
+      "nombre": "Ensamble preliminar con relaciones de posición",
+      "notaClaude": "Sin archivo: 2-solidworks/ensambles/ está vacía. Las relaciones de posición están escritas en ESPECIFICACION-MODULOS.md §6 (preparación).",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t4-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "4.2",
+      "fase": 4,
+      "fin": "2026-11-11",
+      "inicio": "2026-11-05",
+      "nombre": "Ensamble final y revisión de interferencias",
+      "peso": 0,
+      "resp": "Ambos",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t4-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "4.3",
+      "fase": 4,
+      "fin": "2026-11-14",
+      "inicio": "2026-11-10",
+      "nombre": "Vista explosionada y animación de movimiento",
+      "peso": 0,
+      "resp": "Mauri",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t5-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 90,
+      "codigo": "5.1",
+      "fase": 5,
+      "fin": "2026-10-31",
+      "inicio": "2026-10-26",
+      "nombre": "Casos de carga y sujeciones (peso, torque, reacción)",
+      "notaClaude": "Prueba: 2-solidworks/analisis-fea/CASOS-DE-CARGA.md §1–5 y casos_de_carga.py. Falta (§6): citar k_c y las proporciones F_r/F_c y F_a/F_c, y la masa real del motor y del reductor.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t5-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 0,
+      "codigo": "5.2",
+      "fase": 5,
+      "fin": "2026-11-13",
+      "inicio": "2026-11-05",
+      "nombre": "Análisis estático de piezas fundamentales (incl. pieza crítica)",
+      "notaClaude": "Sin estudios FEA en 2-solidworks/analisis-fea/. El plan de CASOS-DE-CARGA.md §5 es preparación.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t5-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "5.3",
+      "fase": 5,
+      "fin": "2026-11-16",
+      "inicio": "2026-11-12",
+      "nombre": "Pieza representativa e interpretación de resultados",
+      "peso": 0,
+      "resp": "Ambos",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t6-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "6.1",
+      "fase": 6,
+      "fin": "2026-10-31",
+      "inicio": "2026-10-28",
+      "nombre": "Carimbo personalizado y plantilla con normas",
+      "peso": 0,
+      "resp": "Mauri",
+      "avanceClaude": 0,
+      "notaClaude": "Sin plantilla de carimbo (.slddrt o .drwdot) en el proyecto."
+    },
+    "t6-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "6.2",
+      "fase": 6,
+      "fin": "2026-11-15",
+      "inicio": "2026-11-05",
+      "nombre": "Planos de piezas",
+      "peso": 0,
+      "resp": "Mauri",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde: 1-paper/planos/ está vacía."
+    },
+    "t6-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "6.3",
+      "fase": 6,
+      "fin": "2026-11-17",
+      "inicio": "2026-11-13",
+      "nombre": "Planos de ensamble y despiece",
+      "peso": 0,
+      "resp": "Ambos",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde: 1-paper/planos/ está vacía."
+    },
+    "t7-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 10,
+      "codigo": "7.1",
+      "fase": 7,
+      "fin": "2026-11-06",
+      "inicio": "2026-11-05",
+      "nombre": "Elegir el módulo a prototipar y confirmarlo con el docente",
+      "notaClaude": "Prueba: 3-planificacion/00-notas/PLAN-RECUPERACION.md propone imprimir el módulo D. Falta confirmarlo con el docente.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t7-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "7.2",
+      "fase": 7,
+      "fin": "2026-11-09",
+      "inicio": "2026-11-07",
+      "nombre": "Preparar piezas para impresión (tolerancias, orientación)",
+      "peso": 0,
+      "resp": "Julio",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t7-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "7.3",
+      "fase": 7,
+      "fin": "2026-11-14",
+      "inicio": "2026-11-09",
+      "nombre": "Impresión 3D del módulo",
+      "peso": 0,
+      "resp": "Julio",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t7-4": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "7.4",
+      "fase": 7,
+      "fin": "2026-11-18",
+      "inicio": "2026-11-14",
+      "nombre": "Montaje y ensayo de sincronización de movimientos",
+      "peso": 0,
+      "resp": "Ambos",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t8-1": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 40,
+      "codigo": "8.1",
+      "fase": 8,
+      "fin": "2026-11-16",
+      "inicio": "2026-11-05",
+      "nombre": "Redactar diseño detallado, CAD, CAE y planos",
+      "notaClaude": "Prueba: 1-paper/12-diseno-cad, 13-analisis-fea (5 [XX]) y 14-planos, en borrador: sin figuras, sin resultados FEA y sin planos anexos.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t8-2": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 50,
+      "codigo": "8.2",
+      "fase": 8,
+      "fin": "2026-11-18",
+      "inicio": "2026-11-15",
+      "nombre": "Conclusiones y recomendaciones alineadas a objetivos",
+      "notaClaude": "Prueba: 1-paper/15-conclusiones-recomendaciones/conclusiones-recomendaciones.txt con 4 cifras [XX] pendientes.",
+      "peso": 0,
+      "resp": "Ambos"
+    },
+    "t8-3": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "avanceClaude": 40,
+      "codigo": "8.3",
+      "fase": 8,
+      "fin": "2026-11-19",
+      "inicio": "2026-11-17",
+      "nombre": "Formato, bibliografía y revisión ortográfica",
+      "notaClaude": "Prueba: 1-paper/Mandriladora.log del 26-10 (MiKTeX): 63 páginas, sin errores; rutas verificadas tras la reorganización del 01-11. Falta la revisión ortográfica final y las decisiones de 1-paper/00-notas/sugerencias/05.",
+      "peso": 0,
+      "resp": "Julio"
+    },
+    "t8-4": {
+      "actualizado": "2026-10-26T02:45:00.000Z",
+      "avance": 0,
+      "codigo": "8.4",
+      "fase": 8,
+      "fin": "2026-11-19",
+      "inicio": "2026-11-18",
+      "nombre": "Revisión final contra la rúbrica y demostración",
+      "peso": 0,
+      "resp": "Ambos",
+      "avanceClaude": 0,
+      "notaClaude": "Sin archivo que lo respalde."
+    },
+    "t1-7": {
+      "codigo": "1.7",
+      "fase": 1,
+      "resp": "Ambos",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-02",
+      "peso": 0,
+      "nombre": "Pulir necesidades del cliente y especificaciones objetivo (Sección 5)",
+      "avance": 100,
+      "avanceClaude": 100,
+      "notaClaude": "Revisada con Mauri el 02-11. Datos del CSV de la encuesta (15 respuestas: 8 técnicos y 7 operadores; sección de operación con n = 6). 4 figuras pasan a 2 gráficos en gris (pgfplots). Tabla 1: 8 necesidades N1–N8 (se quitó la de desgaste severo). Tabla 2: 14 especificaciones ligadas a cada necesidad, con citas nuevas ISO 11228-1 (módulo ≤ 15 kg) y Mott 2018 (FS ≥ 2); alimentación 220 V monofásica; interfaz = porta-antorcha para antorcha comercial; proceso GMAW (alambre continuo). Estilo de tablas nuevo (encabezado gris y filas alternadas). Prueba: 1-paper/05-necesidades-especificaciones/.",
+      "actualizado": "2026-11-02T19:11:00.000Z"
+    },
+    "t1-8": {
+      "codigo": "1.8",
+      "fase": 1,
+      "resp": "Ambos",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-02",
+      "peso": 0,
+      "nombre": "Corregir descomposición funcional: caja negra y subfunciones (Sección 6)",
+      "avance": 100,
+      "avanceClaude": 100,
+      "notaClaude": "Revisada con Mauri el 02-11. Se aplicó la propuesta de 1-paper/00-notas/propuestas/06 con ajustes: caja negra con la función global 'Reacondicionar alojamiento desgastado' y flujos de material, energía y señal; la fuente de soldadura MIG es externa (alambre, gas y corriente entran al sistema). Diagrama de subfunciones S1–S5 (mismos nombres que las secciones 8 y 9) y procesos principales P con GMAW. Diagramas en TikZ en blanco y negro; se quitó la tabla de flujos repetida. Prueba: 1-paper/06-descomposicion-funcional/.",
+      "actualizado": "2026-11-02T20:15:00.000Z"
+    },
+    "t1-9": {
+      "codigo": "1.9",
+      "fase": 1,
+      "resp": "Ambos",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-02",
+      "peso": 0,
+      "nombre": "Revisar búsqueda externa (Sección 7)",
+      "avance": 100,
+      "avanceClaude": 100,
+      "notaClaude": "Revisada con Mauri el 02-11. Fecha de consulta general (entre finales de agosto e inicios de noviembre de 2026). La oración de la pasada de acabado ahora cita el caso C3 de la tabla de casos de carga y la fuente de la recomendación de 0,25 mm. Prueba: 1-paper/07-busqueda-externa/busqueda-externa.txt.",
+      "actualizado": "2026-11-02T20:15:00.000Z"
+    },
+    "t1-10": {
+      "codigo": "1.10",
+      "fase": 1,
+      "resp": "Mauri",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-03",
+      "peso": 0,
+      "nombre": "Ilustrar las 30 alternativas de la búsqueda interna (Sección 8)",
+      "avance": 100,
+      "avanceClaude": 100,
+      "notaClaude": "Revisadas con Mauri imagen por imagen el 02 y 03-11: S1 (sujetar a la oreja), S2 (girar la barra), S3 (avance axial), S4 (transportar material para soldadura) y S5 (controlar el proceso), 6 por subfunción. Pendiente menor: en S5.4 el texto aún menciona el encendido por alta frecuencia de la soldadura TIG; hay que ajustarlo a MIG. Prueba: 1-paper/08-busqueda-interna/recursos/.",
+      "actualizado": "2026-11-03T15:30:00.000Z"
+    }
+  },
+  "entregables": {
+    "e2-1": {
+      "hecho": false,
+      "hito": "h2",
+      "orden": 1,
+      "texto": "Correcciones de la 1.ª evaluación rehechas: exploración sistemática, conceptos, filtrado y evaluación."
+    },
+    "e2-2": {
+      "hecho": false,
+      "hito": "h2",
+      "orden": 2,
+      "texto": "Informe base reconstruido: problemática, objetivos, resumen y formato."
+    },
+    "e2-3": {
+      "hecho": false,
+      "hito": "h2",
+      "orden": 3,
+      "texto": "BOM definido y croquis totalmente definidos de los módulos A-D."
+    },
+    "e2-4": {
+      "hecho": false,
+      "hito": "h2",
+      "orden": 4,
+      "texto": "Ensamble preliminar con relaciones de posición."
+    },
+    "e3-1": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 1,
+      "texto": "Módulo E completo, configuraciones paramétricas, materiales y colores; masa total verificada."
+    },
+    "e3-2": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 2,
+      "texto": "Ensamble final, vista explosionada y movimiento de las piezas."
+    },
+    "e3-3": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 3,
+      "texto": "Análisis estático de las piezas fundamentales (incluida la pieza crítica) y de la más representativa, con cargas, sujeciones y resultados interpretados."
+    },
+    "e3-4": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 4,
+      "texto": "Planos de piezas y ensamble con carimbo personalizado."
+    },
+    "e3-5": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 5,
+      "texto": "Módulo a prototipar confirmado con el docente, impreso y ensayado (sincronización de movimientos)."
+    },
+    "e3-6": {
+      "hecho": false,
+      "hito": "h3",
+      "orden": 6,
+      "texto": "Informe completo con conclusiones que respondan los 6 objetivos y recomendaciones."
+    }
+  },
+  "historial": {
+    "c1-1-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Auditoría contra la rúbrica hecha (25-10).",
+      "tarea": "t1-1",
+      "tipo": "claude"
+    },
+    "c1-2-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Problemática reescrita al alcance CAD/CAE (sección 03).",
+      "tarea": "t1-2",
+      "tipo": "claude"
+    },
+    "c1-3-20261026": {
+      "autor": "",
+      "avance": 90,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Objetivos listos; resumen en borrador con 4 cifras [XX] por completar cuando haya FEA.",
+      "tarea": "t1-3",
+      "tipo": "claude"
+    },
+    "c1-4-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Exploración sistemática corregida (propuesta 09-11 aplicada).",
+      "tarea": "t1-4",
+      "tipo": "claude"
+    },
+    "c1-5-20261026": {
+      "autor": "",
+      "avance": 80,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Conceptos corregidos; faltan croquis a mano alzada de A–D (opcional).",
+      "tarea": "t1-5",
+      "tipo": "claude"
+    },
+    "c1-5-20261026b": {
+      "autor": "",
+      "avance": 90,
+      "fecha": "2026-10-26T04:45:00.000Z",
+      "nota": "Búsqueda interna rehecha con argumentos y prompts para Gemini; faltan las ilustraciones.",
+      "tarea": "t1-5",
+      "tipo": "claude"
+    },
+    "c1-6-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Filtrado y evaluación corregidos: criterios, pesos y sensibilidad (propuesta 09-11).",
+      "tarea": "t1-6",
+      "tipo": "claude"
+    },
+    "c2-1-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "BOM de 45 ítems por módulo (diseno-detalle/BOM.csv).",
+      "tarea": "t2-1",
+      "tipo": "claude"
+    },
+    "c2-2-20261026": {
+      "autor": "",
+      "avance": 50,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Cotas, interfaces y relaciones definidas en ESPECIFICACION-MODULOS.md; falta el croquis maestro en SolidWorks.",
+      "tarea": "t2-2",
+      "tipo": "claude"
+    },
+    "c3-1-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Especificación del módulo A lista; falta modelar.",
+      "tarea": "t3-1",
+      "tipo": "claude"
+    },
+    "c3-2-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Especificación del módulo B lista; falta modelar.",
+      "tarea": "t3-2",
+      "tipo": "claude"
+    },
+    "c3-3-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Especificación del módulo C lista; falta modelar.",
+      "tarea": "t3-3",
+      "tipo": "claude"
+    },
+    "c3-4-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Especificación del módulo D lista; falta modelar.",
+      "tarea": "t3-4",
+      "tipo": "claude"
+    },
+    "c3-5-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Especificación preliminar del módulo E; falta la final y el modelo.",
+      "tarea": "t3-5",
+      "tipo": "claude"
+    },
+    "c3-6-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Configuraciones definidas en el BOM; falta crearlas en SolidWorks.",
+      "tarea": "t3-6",
+      "tipo": "claude"
+    },
+    "c3-7-20261026": {
+      "autor": "",
+      "avance": 30,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Materiales, colores y presupuesto de masa definidos (34,8 kg con barra L800); falta asignarlos y verificar la masa en el modelo.",
+      "tarea": "t3-7",
+      "tipo": "claude"
+    },
+    "c4-1-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Relaciones de posición escritas (§6 de la especificación); falta el ensamble.",
+      "tarea": "t4-1",
+      "tipo": "claude"
+    },
+    "c5-1-20261026": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Casos de carga y sujeciones calculados (CASOS-DE-CARGA.md).",
+      "tarea": "t5-1",
+      "tipo": "claude"
+    },
+    "c5-2-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Plan de los estudios FEA con criterios de aceptación; falta correrlos.",
+      "tarea": "t5-2",
+      "tipo": "claude"
+    },
+    "c7-1-20261026": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Propuesta: imprimir el módulo D; falta confirmarlo con el docente.",
+      "tarea": "t7-1",
+      "tipo": "claude"
+    },
+    "c8-1-20261026": {
+      "autor": "",
+      "avance": 40,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Borradores de las secciones 12, 13 y 14; faltan capturas y resultados.",
+      "tarea": "t8-1",
+      "tipo": "claude"
+    },
+    "c8-2-20261026": {
+      "autor": "",
+      "avance": 50,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "Borradores de las conclusiones 1–5; faltan los [XX] de 3–5.",
+      "tarea": "t8-2",
+      "tipo": "claude"
+    },
+    "c8-3-20261026": {
+      "autor": "",
+      "avance": 20,
+      "fecha": "2026-10-26T04:10:00.000Z",
+      "nota": "El documento compila sin errores; falta revisión ortográfica final.",
+      "tarea": "t8-3",
+      "tipo": "claude"
+    },
+    "c8-3-20261026b": {
+      "autor": "",
+      "avance": 40,
+      "fecha": "2026-10-26T05:00:00.000Z",
+      "nota": "Revisión completa del informe y Sección 07 reforzada (patentes, 7 equipos, trabajos académicos, foro técnico, normas).",
+      "tarea": "t8-3",
+      "tipo": "claude"
+    },
+    "c1-1-20261101": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 3-planificacion/00-notas/PENDIENTES-Y-MEJORAS.md §1 (estado por sección frente a la rúbrica) y 3-planificacion/rubrica/estado.csv.",
+      "tarea": "t1-1",
+      "tipo": "claude"
+    },
+    "c1-2-20261101": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/03-problema/problema.txt, completo y sin marcas pendientes.",
+      "tarea": "t1-2",
+      "tipo": "claude"
+    },
+    "c1-3-20261101": {
+      "autor": "",
+      "avance": 90,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/04-objetivos/objetivos.txt completo; 1-paper/00-resumen/resumen.txt en borrador con 2 cifras [XX] (masa y FEA).",
+      "tarea": "t1-3",
+      "tipo": "claude"
+    },
+    "c1-4-20261101": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/09-exploracion-sistematica/exploracion-sistematica.txt con sus 6 figuras en recursos/.",
+      "tarea": "t1-4",
+      "tipo": "claude"
+    },
+    "c1-5-20261101": {
+      "autor": "",
+      "avance": 60,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/08-busqueda-interna/busqueda-interna.txt (30 alternativas con texto) y 1-paper/10-filtrado-conceptos/filtrado-conceptos.txt (Modelos A–D descritos). Faltan los esquemas: 0 de 30 imágenes alt-sN-M.png y Modelos A–D sin croquis. Criterio: texto 60 %, esquemas 40 %.",
+      "tarea": "t1-5",
+      "tipo": "claude"
+    },
+    "c1-6-20261101": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/10-filtrado-conceptos/filtrado-conceptos.txt (matriz de filtrado y recombinación) y 1-paper/11-evaluacion-seleccion/evaluacion-seleccion.txt (ponderación, matriz, sensibilidad y selección).",
+      "tarea": "t1-6",
+      "tipo": "claude"
+    },
+    "c2-1-20261101": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 2-solidworks/00-notas/BOM.csv (45 ítems con material, cotas, masa, color y configuraciones).",
+      "tarea": "t2-1",
+      "tipo": "claude"
+    },
+    "c2-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks del croquis maestro (2-solidworks/ no tiene .SLDPRT ni .SLDASM). 2-solidworks/00-notas/ESPECIFICACION-MODULOS.md es preparación y no cuenta como croquis.",
+      "tarea": "t2-2",
+      "tipo": "claude"
+    },
+    "c3-1-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo A (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "tarea": "t3-1",
+      "tipo": "claude"
+    },
+    "c3-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo B (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "tarea": "t3-2",
+      "tipo": "claude"
+    },
+    "c3-3-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo C (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "tarea": "t3-3",
+      "tipo": "claude"
+    },
+    "c3-4-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. La especificación del módulo D (ESPECIFICACION-MODULOS.md §3) es preparación, no modelo.",
+      "tarea": "t3-4",
+      "tipo": "claude"
+    },
+    "c3-5-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Solo hay especificación preliminar del módulo E.",
+      "tarea": "t3-5",
+      "tipo": "claude"
+    },
+    "c3-6-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Las configuraciones están descritas en BOM.csv, pero no creadas.",
+      "tarea": "t3-6",
+      "tipo": "claude"
+    },
+    "c3-7-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo de SolidWorks: 2-solidworks/piezas/ está vacía. Materiales, colores y presupuesto de masa definidos en ESPECIFICACION-MODULOS.md §4–5, pero no asignados ni verificados en un modelo.",
+      "tarea": "t3-7",
+      "tipo": "claude"
+    },
+    "c4-1-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo: 2-solidworks/ensambles/ está vacía. Las relaciones de posición están escritas en ESPECIFICACION-MODULOS.md §6 (preparación).",
+      "tarea": "t4-1",
+      "tipo": "claude"
+    },
+    "c4-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t4-2",
+      "tipo": "claude"
+    },
+    "c4-3-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t4-3",
+      "tipo": "claude"
+    },
+    "c5-1-20261101": {
+      "autor": "",
+      "avance": 90,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 2-solidworks/analisis-fea/CASOS-DE-CARGA.md §1–5 y casos_de_carga.py. Falta (§6): citar k_c y las proporciones F_r/F_c y F_a/F_c, y la masa real del motor y del reductor.",
+      "tarea": "t5-1",
+      "tipo": "claude"
+    },
+    "c5-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin estudios FEA en 2-solidworks/analisis-fea/. El plan de CASOS-DE-CARGA.md §5 es preparación.",
+      "tarea": "t5-2",
+      "tipo": "claude"
+    },
+    "c5-3-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t5-3",
+      "tipo": "claude"
+    },
+    "c6-1-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin plantilla de carimbo (.slddrt o .drwdot) en el proyecto.",
+      "tarea": "t6-1",
+      "tipo": "claude"
+    },
+    "c6-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde: 1-paper/planos/ está vacía.",
+      "tarea": "t6-2",
+      "tipo": "claude"
+    },
+    "c6-3-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde: 1-paper/planos/ está vacía.",
+      "tarea": "t6-3",
+      "tipo": "claude"
+    },
+    "c7-1-20261101": {
+      "autor": "",
+      "avance": 10,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 3-planificacion/00-notas/PLAN-RECUPERACION.md propone imprimir el módulo D. Falta confirmarlo con el docente.",
+      "tarea": "t7-1",
+      "tipo": "claude"
+    },
+    "c7-2-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t7-2",
+      "tipo": "claude"
+    },
+    "c7-3-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t7-3",
+      "tipo": "claude"
+    },
+    "c7-4-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t7-4",
+      "tipo": "claude"
+    },
+    "c8-1-20261101": {
+      "autor": "",
+      "avance": 40,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/12-diseno-cad, 13-analisis-fea (5 [XX]) y 14-planos, en borrador: sin figuras, sin resultados FEA y sin planos anexos.",
+      "tarea": "t8-1",
+      "tipo": "claude"
+    },
+    "c8-2-20261101": {
+      "autor": "",
+      "avance": 50,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/15-conclusiones-recomendaciones/conclusiones-recomendaciones.txt con 4 cifras [XX] pendientes.",
+      "tarea": "t8-2",
+      "tipo": "claude"
+    },
+    "c8-3-20261101": {
+      "autor": "",
+      "avance": 40,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Prueba: 1-paper/Mandriladora.log del 26-10 (MiKTeX): 63 páginas, sin errores; rutas verificadas tras la reorganización del 01-11. Falta la revisión ortográfica final y las decisiones de 1-paper/00-notas/sugerencias/05.",
+      "tarea": "t8-3",
+      "tipo": "claude"
+    },
+    "c8-4-20261101": {
+      "autor": "",
+      "avance": 0,
+      "fecha": "2026-11-01T12:30:00.000Z",
+      "nota": "Sin archivo que lo respalde.",
+      "tarea": "t8-4",
+      "tipo": "claude"
+    },
+    "c1-5-20261101c": {
+      "autor": "",
+      "avance": 65,
+      "fecha": "2026-11-02T02:10:00.000Z",
+      "nota": "4 de 30 ilustraciones guardadas (alt-s1-1, s1-2, s1-4, s1-5). En s1-1, s1-2 y s1-5 la barra no pasa por el agujero de la oreja: rehacer.",
+      "tarea": "t1-5",
+      "tipo": "claude"
+    },
+    "c1-2-20261102": {
+      "autor": "",
+      "avance": 100,
+      "fecha": "2026-11-02T17:10:00.000Z",
+      "nota": "Problemática reducida a un párrafo con citas (Lancaster, Kou); sin pregunta de investigación. Confirmado por Mauri.",
+      "tarea": "t1-2",
+      "tipo": "claude"
+    },
+    "c1-3-20261102": {
+      "autor": "",
+      "avance": 90,
+      "fecha": "2026-11-02T17:10:00.000Z",
+      "nota": "Objetivos rehechos (qué + cómo + para qué): general + 6 específicos con valores. Confirmado por Mauri. Pendiente: resumen [XX] y decisión sobre el objetivo 5.",
+      "tarea": "t1-3",
+      "tipo": "claude"
+    },
+    "r1-2-20261102": {
+      "tarea": "t1-2",
+      "avance": 100,
+      "tipo": "revision",
+      "nota": "Revisado con Mauri el 02-11",
+      "fecha": "2026-11-02T17:33:00.000Z",
+      "autor": ""
+    },
+    "r1-3-20261102": {
+      "tarea": "t1-3",
+      "avance": 90,
+      "tipo": "revision",
+      "nota": "Revisado con Mauri el 02-11",
+      "fecha": "2026-11-02T17:33:00.000Z",
+      "autor": ""
+    },
+    "c1-7-20261102": {
+      "tarea": "t1-7",
+      "avance": 100,
+      "tipo": "claude",
+      "nota": "Sección 5 compactada y respaldada con los datos de la encuesta",
+      "fecha": "2026-11-02T19:11:00.000Z",
+      "autor": ""
+    },
+    "r1-7-20261102": {
+      "tarea": "t1-7",
+      "avance": 100,
+      "tipo": "revision",
+      "nota": "Revisado con Mauri el 02-11",
+      "fecha": "2026-11-02T19:11:00.000Z",
+      "autor": ""
+    },
+    "c1-8-20261102": {
+      "tarea": "t1-8",
+      "avance": 100,
+      "tipo": "claude",
+      "nota": "Sección corregida y compilada sin errores",
+      "fecha": "2026-11-02T20:15:00.000Z",
+      "autor": ""
+    },
+    "r1-8-20261102": {
+      "tarea": "t1-8",
+      "avance": 100,
+      "tipo": "revision",
+      "nota": "Revisado con Mauri el 02-11",
+      "fecha": "2026-11-02T20:15:00.000Z",
+      "autor": ""
+    },
+    "c1-9-20261102": {
+      "tarea": "t1-9",
+      "avance": 100,
+      "tipo": "claude",
+      "nota": "Sección corregida y compilada sin errores",
+      "fecha": "2026-11-02T20:15:00.000Z",
+      "autor": ""
+    },
+    "r1-9-20261102": {
+      "tarea": "t1-9",
+      "avance": 100,
+      "tipo": "revision",
+      "nota": "Revisado con Mauri el 02-11",
+      "fecha": "2026-11-02T20:15:00.000Z",
+      "autor": ""
+    },
+    "c1-5-20261103": {
+      "tarea": "t1-5",
+      "avance": 100,
+      "tipo": "claude",
+      "nota": "30/30 ilustraciones listas; criterio 60 % + 40 % × 30/30 = 100 %.",
+      "fecha": "2026-11-03T15:30:00.000Z",
+      "autor": ""
+    },
+    "c1-10-20261103": {
+      "tarea": "t1-10",
+      "avance": 100,
+      "tipo": "claude",
+      "nota": "2026-11-03 · Sección 8: 30/30 ilustraciones de la búsqueda interna listas e insertadas en el informe.",
+      "fecha": "2026-11-03T15:30:00.000Z",
+      "autor": ""
+    }
+  }
+}

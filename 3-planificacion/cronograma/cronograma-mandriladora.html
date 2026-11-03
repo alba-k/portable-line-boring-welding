@@ -1,0 +1,670 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cronograma Mandriladora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: hoja de cronograma de ingeniería. Resumen arriba, curva plan vs. real por semana, y la lista de actividades con su barra de Gantt. */
+:root {
+  --bg: #f6f6fa;
+  --panel: #ffffff;
+  --ink: #1d1b33;
+  --muted: #62607a;
+  --line: #dcdbe8;
+  --track: #ecebf4;
+  --class-day: #efe9fb;
+  --head: #1f1d3d;
+  --head-ink: #ffffff;
+  --mauri: #7b3fe4;
+  --julio: #148fa8;
+  --ambos: #66708a;
+  --hito: #d0662a;
+  --plan: #9a98b3;
+  --ok: #1f8a4c;
+  --ok-bg: #e3f4ea;
+  --warn: #b26a00;
+  --warn-bg: #fdf0d9;
+  --bad: #c0362c;
+  --bad-bg: #fbe5e3;
+  --ahead: #2563c9;
+  --ahead-bg: #e3ecfb;
+  --font-display: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14131f; --panel: #1c1b2b; --ink: #ebeaf6; --muted: #a3a1bd; --line: #33314a; --track: #262438; --class-day: #2a2440;
+    --head: #2c2950; --head-ink: #ffffff; --mauri: #a57bf5; --julio: #3fbcd4; --ambos: #9aa3ba; --hito: #f08a4b; --plan: #77748f;
+    --ok: #5fcf8c; --ok-bg: #173325; --warn: #f0b04a; --warn-bg: #3a2c12; --bad: #f2786d; --bad-bg: #3d1c1a; --ahead: #7aa8f5; --ahead-bg: #1a2a46;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14131f; --panel: #1c1b2b; --ink: #ebeaf6; --muted: #a3a1bd; --line: #33314a; --track: #262438; --class-day: #2a2440;
+  --head: #2c2950; --head-ink: #ffffff; --mauri: #a57bf5; --julio: #3fbcd4; --ambos: #9aa3ba; --hito: #f08a4b; --plan: #77748f;
+  --ok: #5fcf8c; --ok-bg: #173325; --warn: #f0b04a; --warn-bg: #3a2c12; --bad: #f2786d; --bad-bg: #3d1c1a; --ahead: #7aa8f5; --ahead-bg: #1a2a46;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(22px, 3.2vw, 30px); letter-spacing: 0.02em; text-transform: uppercase; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.meta { color: var(--muted); font-size: 13px; font-family: var(--font-display); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* resumen */
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { display: grid; gap: 4px; align-content: start; }
+.stat .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.stat .value { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.stat .hint { font-size: 13px; color: var(--muted); }
+.bar { height: 8px; background: var(--track); border-radius: 4px; position: relative; overflow: hidden; }
+.bar > i { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 4px; }
+.bar > b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--hito); }
+@media (max-width: 760px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-ok { color: var(--ok); background: var(--ok-bg); }
+.s-ahead { color: var(--ahead); background: var(--ahead-bg); }
+.s-bad { color: var(--bad); background: var(--bad-bg); }
+.s-wait { color: var(--muted); background: var(--track); }
+.s-done { color: var(--ok); background: var(--ok-bg); }
+.s-warn { color: var(--warn); background: var(--warn-bg); }
+
+/* gráfico semanal */
+.charts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+svg text { fill: var(--muted); font-family: var(--font-display); font-size: 11px; }
+.phases { display: grid; gap: 10px; }
+.phase-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 13px; }
+.phase-row .bar { grid-column: 1 / -1; }
+
+/* controles */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--ink); font: 500 13px var(--font-body); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--head); color: var(--head-ink); }
+label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .task:focus-visible { outline: 2px solid var(--mauri); outline-offset: 2px; }
+
+/* lista + gantt */
+.sheet { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.grid { min-width: 1120px; }
+.gh, .task, .phase, .milestone { display: grid; grid-template-columns: 44px minmax(0, 1fr) 56px 92px 168px 132px 360px; align-items: center; gap: 0 10px; padding: 6px 12px; }
+.gh { background: var(--head); color: var(--head-ink); font: 600 11px var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; position: sticky; top: 0; z-index: 2; }
+.phase { background: var(--class-day); font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.milestone { color: var(--hito); font-weight: 600; font-size: 13px; background: color-mix(in srgb, var(--hito) 8%, var(--panel)); }
+.task { border-top: 1px solid var(--line); font-size: 13.5px; cursor: pointer; }
+.task:hover { background: color-mix(in srgb, var(--track) 55%, var(--panel)); }
+.task[aria-expanded="true"] { background: var(--track); }
+.code { font-family: var(--font-display); color: var(--muted); font-size: 12px; }
+.name { min-width: 0; overflow-wrap: anywhere; }
+.who { font-weight: 600; font-size: 12px; }
+.who.Mauri { color: var(--mauri); } .who.Julio { color: var(--julio); } .who.Ambos { color: var(--ambos); }
+.dates { font-family: var(--font-display); font-size: 12px; color: var(--muted); }
+.pct { font-family: var(--font-display); font-weight: 600; text-align: right; }
+.track { position: relative; height: 22px; }
+.track .days { position: absolute; inset: 0; display: grid; }
+.track .days span { border-left: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.track .days span.cls { background: var(--class-day); }
+.track .gbar { position: absolute; top: 5px; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--c) 30%, var(--panel)); overflow: hidden; }
+.track .gbar i { position: absolute; inset: 0 auto 0 0; background: var(--c); }
+.track .today { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--bad); z-index: 1; }
+.track .dia { position: absolute; top: 4px; width: 12px; height: 12px; background: var(--hito); transform: translateX(-6px) rotate(45deg); }
+.gh .scale { position: relative; height: 30px; }
+.gh .scale span { position: absolute; top: 0; font-size: 10px; white-space: nowrap; }
+.gh .scale span.wk { top: 14px; color: color-mix(in srgb, var(--head-ink) 70%, transparent); }
+
+.pct-cell { display: inline-flex; align-items: center; gap: 6px; }
+.claude-pct { font: 600 12px var(--font-display); border: 1px dashed var(--julio); color: var(--julio); background: transparent; border-radius: 5px; padding: 3px 6px; cursor: pointer; white-space: nowrap; }
+.claude-pct.same { border-style: solid; border-color: var(--line); color: var(--muted); cursor: default; }
+.claude-pct.pending { background: color-mix(in srgb, var(--julio) 12%, var(--panel)); }
+.pending-dot { color: var(--julio); }
+.pct-in { width: 58px; padding: 3px 6px; font: 600 13px var(--font-display); text-align: right; border-width: 2px; }
+.pct-in.light-green { border-color: var(--ok); }
+.pct-in.light-yellow { border-color: var(--warn); }
+.pct-in.light-red { border-color: var(--bad); }
+.pct-in.light-grey { border-color: var(--line); }
+.pct-sign { font-family: var(--font-display); font-size: 12px; color: var(--muted); }
+.tick { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: var(--panel); font-weight: 700; font-size: 13px; }
+.task.done .name { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ok) 60%, transparent); }
+.task.done .pct-in { background: var(--ok-bg); }
+.phase.done { background: var(--ok-bg); color: var(--ok); }
+.light-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.light-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+
+/* semanas */
+.weeks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 860px) { .weeks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.week { border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 4px; background: var(--panel); border-top: 4px solid var(--c, var(--line)); }
+.week .wk-name { font: 700 12px var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.week .wk-dates { font: 12px var(--font-display); color: var(--muted); }
+.week .wk-val { font: 700 20px var(--font-display); display: flex; align-items: center; gap: 6px; }
+.week .wk-note { font-size: 12px; color: var(--muted); }
+.week.now { box-shadow: 0 0 0 2px var(--mauri) inset; }
+
+/* entregables */
+.deliv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .deliv { grid-template-columns: minmax(0, 1fr); } }
+.deliv ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.deliv li label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; cursor: pointer; }
+.deliv li input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ok); }
+.deliv li.hecho span { color: var(--muted); text-decoration: line-through; }
+.deliv h3 { font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+
+/* editor */
+.editor { border-top: 1px solid var(--line); background: var(--track); padding: 14px 12px 16px 66px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .editor { padding-left: 12px; grid-template-columns: minmax(0, 1fr); } }
+.editor h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.field { display: grid; gap: 4px; font-size: 13px; }
+.field span { color: var(--muted); font-size: 12px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.row > .field { flex: 1 1 120px; min-width: 0; }
+input, select, textarea { font: 14px var(--font-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; width: 100%; }
+input[type="range"] { padding: 0; accent-color: var(--mauri); }
+textarea { min-height: 54px; resize: vertical; }
+.btn { font: 600 13px var(--font-body); border-radius: 5px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--head); background: var(--head); color: var(--head-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.hist { display: grid; gap: 6px; font-size: 13px; max-height: 210px; overflow: auto; }
+.hist div { display: grid; grid-template-columns: 84px 46px minmax(0, 1fr); gap: 8px; }
+.hist .when { font-family: var(--font-display); font-size: 12px; color: var(--muted); }
+.big-pct { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+.note { font-size: 13px; color: var(--muted); }
+.banner { padding: 10px 14px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.toast { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--head); color: var(--head-ink); padding: 10px 14px; border-radius: 6px; font-size: 14px; z-index: 20; }
+.empty { padding: 28px 16px; text-align: center; color: var(--muted); }
+.add { display: grid; gap: 10px; }
+details summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+@media (prefers-reduced-motion: no-preference) { .bar > i, .track .gbar i { transition: width 0.4s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Cronograma de proyecto</h1>
+    <p class="sub">Diseño CAD/CAE de un sistema semiautomatizado para recargue de soldadura en alojamientos de pasadores</p>
+    <p class="meta">IMT-211 CAD, CAE y Prototipado Rápido · II-2026 · Alba Rodríguez, Mauri Yeison · Sandi Vargas, Julio Constantino</p>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="summary" aria-label="Resumen">
+    <div class="panel stat">
+      <span class="label">Avance revisado</span>
+      <span class="value num" id="sReal">—</span>
+      <div class="bar" aria-hidden="true"><i id="sRealBar" style="width:0%"></i><b id="sPlanMark" style="left:0%"></b></div>
+      <span class="hint" id="sClaude">Confirmado por Yeison · promedio ponderado</span>
+    </div>
+    <div class="panel stat">
+      <span class="label">Esperado a hoy</span>
+      <span class="value num" id="sPlan">—</span>
+      <span class="hint" id="sToday">—</span>
+    </div>
+    <div class="panel stat">
+      <span class="label">Estado general</span>
+      <span id="sState"><span class="chip s-wait">Sin datos</span></span>
+      <span class="hint" id="sDiff">—</span>
+    </div>
+    <div class="panel stat">
+      <span class="label">Próximo hito</span>
+      <span class="value num" id="sNext">—</span>
+      <span class="hint" id="sNextName">—</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Semanas">
+    <div class="chart-head"><h2>Semanas</h2><span class="meta">actividades que vencen en cada semana</span></div>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section class="charts">
+    <div class="panel">
+      <div class="chart-head">
+        <h2>Avance por semana</h2>
+        <div class="legend"><span><i style="background:var(--plan)"></i>Planificado</span><span><i style="background:var(--mauri)"></i>Real</span><span><i style="background:var(--hito);height:10px;width:10px;transform:rotate(45deg)"></i>Hito</span></div>
+      </div>
+      <svg id="chart" viewBox="0 0 640 230" width="100%" role="img" aria-label="Curva de avance planificado y real por semana"></svg>
+    </div>
+    <div class="panel">
+      <div class="chart-head"><h2>Por fase</h2><span class="meta">real · esperado</span></div>
+      <div class="phases" id="phases"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Entregables por hito">
+    <div class="chart-head"><h2>Entregables por hito</h2><span class="meta">marca cada entregable cuando esté listo</span></div>
+    <div class="deliv" id="deliv"><p class="note">Cargando entregables…</p></div>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Responsable" id="whoFilter">
+        <button type="button" data-who="" aria-pressed="true">Todos</button>
+        <button type="button" data-who="Mauri" aria-pressed="false">Mauri</button>
+        <button type="button" data-who="Julio" aria-pressed="false">Julio</button>
+        <button type="button" data-who="Ambos" aria-pressed="false">Ambos</button>
+      </div>
+      <label class="check"><input type="checkbox" id="onlyLate" style="width:auto"> Solo amarillo y rojo</label>
+      <div class="light-legend" style="margin-left:auto"><span style="--c:var(--ok)">Completada, al día o adelantada</span><span style="--c:var(--warn)">Faltan 2 días o menos, o atrasada</span><span style="--c:var(--bad)">Vence hoy o vencida</span><span style="--c:var(--line)">Por iniciar</span></div>
+    </div>
+    <div class="sheet"><div class="grid" id="grid"></div></div>
+  </section>
+
+  <section class="panel">
+    <details id="addBox">
+      <summary>Agregar actividad</summary>
+      <form id="addForm" class="add" style="margin-top:12px">
+        <div class="row">
+          <label class="field" style="flex:0 1 90px"><span>Código</span><input id="aCode" required placeholder="3.8"></label>
+          <label class="field" style="flex:3 1 240px"><span>Actividad</span><input id="aName" required></label>
+          <label class="field"><span>Responsable</span><select id="aWho"><option>Mauri</option><option>Julio</option><option selected>Ambos</option></select></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Inicio</span><input id="aStart" type="date" required></label>
+          <label class="field"><span>Fin</span><input id="aEnd" type="date" required></label>
+          <label class="field"><span>Peso (vacío = días)</span><input id="aWeight" type="number" min="0" step="0.5"></label>
+          <button class="btn" type="submit">Agregar</button>
+        </div>
+      </form>
+    </details>
+  </section>
+
+  <p class="note">Cada actividad tiene dos valores: <strong>C</strong> es lo que Claude reporta como hecho (con borde punteado y ● cuando está pendiente de revisión; un clic lo confirma) y el campo de al lado es el % que tú revisaste y confirmaste, que es el que manda en el semáforo, las semanas y los checks. Escribe el % revisado directamente (se guarda al salir del campo o con Enter) o toca la actividad para mover el control, dejar una nota y ver el historial. El avance general es el promedio de las actividades ponderado por su peso (por defecto, su duración en días). Lo esperado a hoy supone un avance lineal entre el inicio y el fin de cada actividad. Una actividad va adelantada o atrasada cuando se aleja más de 10 puntos de lo esperado; el amarillo también se enciende cuando faltan 2 días o menos para su fecha fin y el rojo cuando vence hoy o ya venció sin llegar al 100 %. Columnas lila: días de clase (miércoles y viernes).</p>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const START = d("2026-10-12"), END = d("2026-11-29");
+const SPAN = (END - START) / 864e5 + 1;
+const MARGIN = 10;
+const COLORS = { Mauri: "var(--mauri)", Julio: "var(--julio)", Ambos: "var(--ambos)" };
+let db = null, me = null, userCap = null;
+let tasks = [], phases = [], milestones = [], history = [], deliverables = [];
+let open = null, whoFilter = "", onlyLate = false;
+const $ = (id) => document.getElementById(id);
+
+function d(s) { const [y, m, dd] = s.split("-").map(Number); return new Date(y, m - 1, dd); }
+function iso(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+function fmt(s) { const x = d(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0"); }
+function today() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function days(t) { return Math.round((d(t.fin) - d(t.inicio)) / 864e5) + 1; }
+function weight(t) { return t.peso > 0 ? Number(t.peso) : days(t); }
+function expectedAt(t, at) {
+  const a = d(t.inicio), b = new Date(d(t.fin).getTime() + 864e5);
+  const x = new Date(at.getTime() + 864e5); // fin del día consultado
+  if (x <= a) return 0; if (x >= b) return 100;
+  return Math.round(100 * (x - a) / (b - a));
+}
+// Semáforo: verde = completada, adelantada o al día; amarillo = faltan 2 días o menos, o va atrasada frente al plan;
+// rojo = vence hoy o ya venció sin estar al 100 %; gris = todavía no empieza.
+function status(t, now) {
+  const av = Number(t.avance) || 0, esp = expectedAt(t, now);
+  const left = Math.round((d(t.fin) - now) / 864e5);
+  if (av >= 100) return ["✓ Completada", "s-done", "green"];
+  if (left < 0) return ["Vencida hace " + -left + (left === -1 ? " día" : " días"), "s-bad", "red"];
+  if (left === 0) return ["Vence hoy", "s-bad", "red"];
+  if (left <= 2) return ["Faltan " + left + (left === 1 ? " día" : " días"), "s-warn", "yellow"];
+  if (now < d(t.inicio) && av === 0) return ["Por iniciar", "s-wait", "grey"];
+  if (av <= esp - MARGIN) return ["Atrasada", "s-warn", "yellow"];
+  if (av >= esp + MARGIN) return ["Adelantada", "s-ok", "green"];
+  return ["Al día", "s-ok", "green"];
+}
+// "avance" es el % revisado y confirmado por Yeison (manda en el semáforo); "avanceClaude" es lo que Claude reporta como hecho.
+async function saveProgress(t, v, nota) {
+  v = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+  const stamp = new Date().toISOString();
+  await db.doc("tareas/" + t.id).update({ avance: v, actualizado: stamp });
+  await db.collection("historial").add({ tarea: t.id, avance: v, tipo: "revision", nota: nota || "", fecha: stamp, autor: me || "" });
+  return v;
+}
+function pctStr(n) { return (Math.round(n * 10) / 10).toLocaleString("es-BO") + " %"; }
+function agg(list, at, valueOf) {
+  let w = 0, r = 0, e = 0;
+  for (const t of list) { const k = weight(t); w += k; r += k * valueOf(t); e += k * expectedAt(t, at); }
+  return w ? { real: r / w, plan: e / w } : { real: 0, plan: 0 };
+}
+function cmpCode(a, b) { const pa = a.codigo.split(".").map(Number), pb = b.codigo.split(".").map(Number); return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0); }
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 2600); }
+function banner(msg) { $("banner").textContent = msg; $("banner").hidden = !msg; }
+
+/* ---------- render ---------- */
+function render() {
+  renderSummary(); renderWeeks(); renderChart(); renderPhases(); renderDeliv(); renderGrid();
+}
+function renderWeeks() {
+  const box = $("weeks"); box.replaceChildren();
+  if (!tasks.length) { box.append(el("p", { class: "note" }, "Las semanas aparecen cuando el cronograma termina de cargar.")); return; }
+  const now = today();
+  let n = 0;
+  for (let w = new Date(START); w <= END; w = new Date(w.getTime() + 7 * 864e5)) {
+    n++;
+    const e = new Date(w.getTime() + 6 * 864e5);
+    const list = tasks.filter((t) => d(t.fin) >= w && d(t.fin) <= e);
+    if (!list.length) continue;
+    let ws = 0, wv = 0; for (const t of list) { ws += weight(t); wv += weight(t) * (Number(t.avance) || 0); }
+    const pct = wv / ws, doneN = list.filter((t) => (Number(t.avance) || 0) >= 100).length;
+    const lights = list.map((t) => status(t, now)[2]);
+    let c, val;
+    if (doneN === list.length) { c = "var(--ok)"; val = [el("span", { class: "tick" }, "✓"), "Completada"]; }
+    else { c = lights.includes("red") ? "var(--bad)" : lights.includes("yellow") ? "var(--warn)" : lights.every((x) => x === "grey") ? "var(--line)" : "var(--ok)"; val = [Math.round(pct) + " %"]; }
+    box.append(el("div", { class: "week" + (now >= w && now <= e ? " now" : ""), style: "--c:" + c },
+      el("span", { class: "wk-name" }, "Semana " + n + (now >= w && now <= e ? " · actual" : "")),
+      el("span", { class: "wk-dates" }, fmt(iso(w)) + " – " + fmt(iso(e))),
+      el("span", { class: "wk-val num" }, ...val),
+      el("span", { class: "wk-note" }, doneN + " de " + list.length + " actividades al 100 %")));
+  }
+}
+function renderDeliv() {
+  const box = $("deliv"); box.replaceChildren();
+  const groups = milestones.filter((m) => deliverables.some((x) => x.hito === m.id));
+  if (!groups.length) { box.append(el("p", { class: "note" }, db ? "Sin entregables cargados." : "Cargando entregables…")); return; }
+  const now = today();
+  for (const m of groups) {
+    const items = deliverables.filter((x) => x.hito === m.id).sort((a, b) => a.orden - b.orden);
+    const done = items.filter((x) => x.hecho).length, left = Math.round((d(m.fecha) - now) / 864e5);
+    const all = done === items.length;
+    const chip = all ? el("span", { class: "chip s-done" }, "✓ Completo") : left < 0 ? el("span", { class: "chip s-bad" }, "Vencido") : left <= 2 ? el("span", { class: "chip s-bad" }, left === 0 ? "Es hoy" : "Faltan " + left + (left === 1 ? " día" : " días")) : el("span", { class: "chip " + (left <= 7 ? "s-warn" : "s-ok") }, "Faltan " + left + " días");
+    const ul = el("ul", {});
+    for (const it of items) {
+      const cb = el("input", { type: "checkbox", id: "dl-" + it.id });
+      cb.checked = !!it.hecho;
+      cb.addEventListener("change", async () => {
+        if (!db) { cb.checked = !cb.checked; toast("Inicia sesión en claude.ai para editar."); return; }
+        try { await db.doc("entregables/" + it.id).update({ hecho: cb.checked, fecha: new Date().toISOString(), autor: me || "" }); }
+        catch (e) { cb.checked = !cb.checked; toast(errMsg(e)); }
+      });
+      ul.append(el("li", { class: it.hecho ? "hecho" : "" }, el("label", { for: "dl-" + it.id }, cb, el("span", {}, it.texto))));
+    }
+    box.append(el("div", { class: "panel", style: "border-top:4px solid " + (all ? "var(--ok)" : "var(--hito)") },
+      el("h3", {}, el("span", {}, m.nombre + " · " + fmt(m.fecha)), chip),
+      el("div", { class: "bar", style: "margin-top:8px" }, el("i", { style: `width:${items.length ? 100 * done / items.length : 0}%;background:var(--ok)` })),
+      el("span", { class: "note" }, done + " de " + items.length + " entregables listos"), ul));
+  }
+}
+function renderSummary() {
+  const now = today();
+  $("sToday").textContent = "Hoy: " + now.toLocaleDateString("es-BO", { weekday: "long", day: "numeric", month: "long" });
+  if (!tasks.length) return;
+  const g = agg(tasks, now, (t) => Number(t.avance) || 0);
+  $("sReal").textContent = pctStr(g.real);
+  const gc = agg(tasks, now, (t) => Number(t.avanceClaude) || 0);
+  const pend = tasks.filter((t) => (Number(t.avanceClaude) || 0) > (Number(t.avance) || 0)).length;
+  $("sClaude").textContent = "Hecho según Claude: " + pctStr(gc.real) + (pend ? " · " + pend + " por revisar" : " · todo revisado");
+  $("sPlan").textContent = pctStr(g.plan);
+  $("sRealBar").style.width = g.real + "%";
+  $("sPlanMark").style.left = "calc(" + g.plan + "% - 1px)";
+  const diff = g.real - g.plan;
+  const lights = { red: 0, yellow: 0, green: 0 };
+  for (const t of tasks) { const s = status(t, now)[2]; if (s in lights) lights[s]++; }
+  let label, cls;
+  if (g.real >= 100) [label, cls] = ["✓ Proyecto completado", "s-done"];
+  else if (lights.red) [label, cls] = ["Crítico", "s-bad"];
+  else if (diff <= -MARGIN || lights.yellow) [label, cls] = [diff <= -MARGIN ? "Atrasados" : "Atención", "s-warn"];
+  else [label, cls] = [diff >= MARGIN ? "Adelantados" : "Al día", "s-ok"];
+  $("sState").replaceChildren(el("span", { class: "chip " + cls }, label));
+  $("sDiff").textContent = (diff >= 0 ? "+" : "") + (Math.round(diff * 10) / 10).toLocaleString("es-BO") + " puntos frente al plan · 🔴 " + lights.red + " · 🟡 " + lights.yellow + " · 🟢 " + lights.green;
+  const next = milestones.filter((m) => d(m.fecha) >= now).sort((a, b) => d(a.fecha) - d(b.fecha))[0];
+  if (next) {
+    const n = Math.round((d(next.fecha) - now) / 864e5);
+    $("sNext").textContent = n === 0 ? "Hoy" : n + (n === 1 ? " día" : " días");
+    $("sNextName").textContent = next.nombre + " · " + fmt(next.fecha);
+  } else { $("sNext").textContent = "—"; $("sNextName").textContent = "Sin hitos pendientes"; }
+}
+function valueAt(t, at) {
+  // último registro del historial hasta esa fecha; la semana actual usa el avance vigente
+  if (at >= today()) return Number(t.avance) || 0;
+  let v = 0, when = null;
+  for (const h of history) if (h.tarea === t.id && h.tipo !== "claude" && d(h.fecha.slice(0, 10)) <= at && (!when || h.fecha > when)) { v = Number(h.avance) || 0; when = h.fecha; }
+  return v;
+}
+function renderChart() {
+  const svg = $("chart"); svg.replaceChildren();
+  const W = 640, H = 230, L = 40, R = 14, T = 12, B = 34;
+  const ns = "http://www.w3.org/2000/svg";
+  const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const weeks = []; for (let x = new Date(2026, 9, 18); x <= END; x = new Date(x.getTime() + 7 * 864e5)) weeks.push(x);
+  const xs = (i) => L + (W - L - R) * i / (weeks.length - 1);
+  const ys = (v) => T + (H - T - B) * (1 - v / 100);
+  for (const v of [0, 25, 50, 75, 100]) {
+    svg.append(mk("line", { x1: L, x2: W - R, y1: ys(v), y2: ys(v), stroke: "var(--line)", "stroke-width": 1 }));
+    const tx = mk("text", { x: L - 6, y: ys(v) + 4, "text-anchor": "end" }); tx.textContent = v + "%"; svg.append(tx);
+  }
+  weeks.forEach((w, i) => { const tx = mk("text", { x: xs(i), y: H - 12, "text-anchor": "middle" }); tx.textContent = "sem " + (i + 1) + " · " + String(w.getDate()).padStart(2, "0") + "/" + String(w.getMonth() + 1).padStart(2, "0"); if (weeks.length > 6 && i % 1) tx.setAttribute("opacity", 0.8); svg.append(tx); });
+  // hitos
+  for (const m of milestones) {
+    const f = (d(m.fecha) - weeks[0]) / (weeks[weeks.length - 1] - weeks[0]); if (f < 0 || f > 1) continue;
+    const x = L + (W - L - R) * f;
+    svg.append(mk("line", { x1: x, x2: x, y1: T, y2: H - B, stroke: "var(--hito)", "stroke-dasharray": "3 3", "stroke-width": 1 }));
+    svg.append(mk("rect", { x: x - 4, y: T - 4, width: 8, height: 8, fill: "var(--hito)", transform: `rotate(45 ${x} ${T})` }));
+  }
+  if (!tasks.length) return;
+  const plan = weeks.map((w) => agg(tasks, w, () => 0).plan);
+  const now = today();
+  const real = weeks.filter((w, i) => i === 0 || weeks[i - 1] < now).map((w) => agg(tasks, w < now ? w : now, (t) => valueAt(t, w < now ? w : now)).real);
+  const path = (vals) => vals.map((v, i) => (i ? "L" : "M") + xs(i).toFixed(1) + " " + ys(v).toFixed(1)).join(" ");
+  svg.append(mk("path", { d: path(plan), fill: "none", stroke: "var(--plan)", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+  if (real.length) {
+    const area = path(real) + ` L${xs(real.length - 1).toFixed(1)} ${ys(0)} L${xs(0)} ${ys(0)} Z`;
+    svg.append(mk("path", { d: area, fill: "var(--mauri)", opacity: 0.12 }));
+    svg.append(mk("path", { d: path(real), fill: "none", stroke: "var(--mauri)", "stroke-width": 2.5 }));
+    const i = real.length - 1;
+    svg.append(mk("circle", { cx: xs(i), cy: ys(real[i]), r: 4.5, fill: "var(--mauri)" }));
+    const tx = mk("text", { x: xs(i) + 8, y: ys(real[i]) - 8, "font-weight": 700 }); tx.style.fill = "var(--ink)"; tx.textContent = Math.round(real[i]) + "%"; svg.append(tx);
+  }
+}
+function renderPhases() {
+  const box = $("phases"); box.replaceChildren();
+  const now = today();
+  for (const p of phases) {
+    const list = tasks.filter((t) => t.fase === p.numero); if (!list.length) continue;
+    const g = agg(list, now, (t) => Number(t.avance) || 0);
+    const ls = list.map((t) => status(t, now)[2]);
+    const light = g.real >= 100 ? "done" : ls.includes("red") ? "red" : ls.includes("yellow") ? "yellow" : ls.every((x) => x === "grey") ? "grey" : "green";
+    const color = { done: "ok", red: "bad", yellow: "warn", grey: "plan", green: "ok" }[light];
+    box.append(el("div", { class: "phase-row" },
+      el("span", { class: "name" }, (light === "done" ? "✓ " : "") + p.numero + ". " + p.nombre),
+      el("span", { class: "num", style: "font-family:var(--font-display);font-size:12px" }, Math.round(g.real) + "% · " + Math.round(g.plan) + "%"),
+      el("div", { class: "bar" }, el("i", { style: `width:${g.real}%;background:var(--${color})` }), el("b", { style: `left:calc(${g.plan}% - 1px)` }))));
+  }
+}
+function trackFor(content) {
+  const tr = el("div", { class: "track" });
+  const ds = el("div", { class: "days", style: `grid-template-columns:repeat(${SPAN},1fr)` });
+  for (let i = 0; i < SPAN; i++) { const x = new Date(START.getTime() + i * 864e5); ds.append(el("span", { class: [3, 5].includes(x.getDay()) ? "cls" : "" })); }
+  tr.append(ds);
+  const tf = (today() - START) / 864e5 / SPAN; if (tf >= 0 && tf <= 1) tr.append(el("div", { class: "today", style: `left:${(tf + 0.5 / SPAN) * 100}%` }));
+  if (content) tr.append(content);
+  return tr;
+}
+function renderGrid() {
+  const g = $("grid"); g.replaceChildren();
+  const scale = el("div", { class: "scale" });
+  for (let i = 0; i < SPAN; i += 7) { const x = new Date(START.getTime() + i * 864e5); const e = new Date(x.getTime() + 6 * 864e5);
+    scale.append(el("span", { style: `left:${i / SPAN * 100}%` }, fmt(iso(x)) + "–" + fmt(iso(e)))); }
+  g.append(el("div", { class: "gh" }, el("span", {}, "ID"), el("span", {}, "Actividad"), el("span", {}, "Resp."), el("span", {}, "Fechas"), el("span", { title: "Claude: lo que Claude reporta como hecho · Revisado: lo que confirmaste" }, "Claude · Revisado"), el("span", {}, "Estado"), scale));
+  if (!tasks.length) { g.append(el("div", { class: "empty" }, db ? "Todavía no hay actividades. Agrega la primera con el formulario de abajo." : "Cargando el cronograma…")); return; }
+  const now = today();
+  const ms = [...milestones];
+  const msRow = (m) => {
+    const f = (d(m.fecha) - START) / 864e5 / SPAN;
+    return el("div", { class: "milestone" }, el("span", {}, "◆"), el("span", { class: "name" }, m.nombre), el("span", {}), el("span", { class: "dates" }, fmt(m.fecha)), el("span", {}), el("span", {}),
+      trackFor(el("div", { class: "dia", style: `left:${(f + 0.5 / SPAN) * 100}%` })));
+  };
+  for (const p of phases) {
+    const list = tasks.filter((t) => t.fase === p.numero).sort(cmpCode);
+    const shown = list.filter((t) => (!whoFilter || t.resp === whoFilter) && (!onlyLate || ["red", "yellow"].includes(status(t, now)[2])));
+    // hitos que caen antes de que empiece esta fase
+    const first = list.length ? list.map((t) => d(t.inicio)).sort((a, b) => a - b)[0] : null;
+    while (ms.length && first && d(ms[0].fecha) <= first && !whoFilter && !onlyLate) g.append(msRow(ms.shift()));
+    if (!shown.length) continue;
+    const ga = agg(list, now, (t) => Number(t.avance) || 0);
+    const phaseDone = ga.real >= 100;
+    g.append(el("div", { class: "phase" + (phaseDone ? " done" : "") }, el("span", {}, phaseDone ? "✓" : String(p.numero)), el("span", {}, p.nombre), el("span", {}), el("span", {}), el("span", { class: "pct num" }, Math.round(ga.real) + "%"), el("span", {}, phaseDone ? el("span", { class: "chip s-done" }, "✓ Fase completa") : null), el("span", {})));
+    for (const t of shown) {
+      const av = Number(t.avance) || 0, esp = expectedAt(t, now), [label, cls, light] = status(t, now);
+      const a = (d(t.inicio) - START) / 864e5 / SPAN, w = days(t) / SPAN;
+      const inp = el("input", { type: "number", min: "0", max: "100", step: "5", value: String(av), id: "pct-" + t.id, class: "pct-in light-" + light, "aria-label": "Avance de " + t.codigo + " en %" });
+      const stop = (e) => e.stopPropagation();
+      inp.addEventListener("click", stop); inp.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") inp.blur(); });
+      inp.addEventListener("change", async () => {
+        if (!db) { toast("Inicia sesión en claude.ai para editar."); return; }
+        try { const v = await saveProgress(t, inp.value, ""); toast(t.codigo + " al " + v + " %" + (v >= 100 ? " ✓ completada" : "")); }
+        catch (e) { inp.value = String(av); toast(errMsg(e)); }
+      });
+      const row = el("div", { class: "task" + (av >= 100 ? " done" : ""), tabindex: "0", role: "button", "aria-expanded": String(open === t.id), onclick: () => toggle(t.id), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(t.id); } } },
+        el("span", { class: "code" }, av >= 100 ? el("span", { class: "tick", "aria-label": "Completada" }, "✓") : t.codigo),
+        el("span", { class: "name" }, t.nombre),
+        el("span", { class: "who " + t.resp }, t.resp),
+        el("span", { class: "dates" }, fmt(t.inicio) + "–" + fmt(t.fin)),
+        el("span", { class: "pct-cell" }, claudeBtn(t, av), inp, el("span", { class: "pct-sign" }, "%")),
+        el("span", {}, el("span", { class: "chip " + cls, title: "Esperado hoy: " + esp + " %" }, label)),
+        trackFor(el("div", { class: "gbar", style: `left:${a * 100}%;width:${w * 100}%;--c:${COLORS[t.resp] || "var(--ambos)"}` }, el("i", { style: `width:${av}%` }))));
+      g.append(row);
+      if (open === t.id) g.append(editor(t, esp));
+    }
+  }
+  if (!whoFilter && !onlyLate) while (ms.length) g.append(msRow(ms.shift()));
+}
+
+function claudeBtn(t, av) {
+  const c = Number(t.avanceClaude) || 0;
+  const pending = c > av;
+  const b = el("button", { type: "button", class: "claude-pct" + (pending ? " pending" : " same"), title: pending ? "Claude reporta " + c + " %. Clic para confirmarlo como revisado." : "Lo reportado por Claude ya está revisado." }, (pending ? "● " : "") + "C " + c + "%");
+  b.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    if (!pending) return;
+    if (!db) { toast("Inicia sesión en claude.ai para editar."); return; }
+    try { const v = await saveProgress(t, c, "Confirmado lo reportado por Claude"); toast(t.codigo + " revisado al " + v + " %" + (v >= 100 ? " ✓ completada" : "")); }
+    catch (err) { toast(errMsg(err)); }
+  });
+  return b;
+}
+
+/* ---------- editor ---------- */
+function toggle(id) { open = open === id ? null : id; renderGrid(); }
+function editor(t, esp) {
+  const id = t.id;
+  const range = el("input", { type: "range", min: "0", max: "100", step: "5", value: String(Number(t.avance) || 0), id: "eRange-" + id, "aria-label": "Avance" });
+  const big = el("span", { class: "big-pct num" }, (Number(t.avance) || 0) + "%");
+  range.addEventListener("input", () => (big.textContent = range.value + "%"));
+  const note = el("textarea", { id: "eNote-" + id, placeholder: "Qué se hizo esta semana (opcional)" });
+  const save = el("button", { class: "btn", type: "button" }, "Guardar avance");
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    try {
+      const v = await saveProgress(t, range.value, note.value.trim());
+      toast("Avance guardado: " + t.codigo + " al " + v + " %" + (v >= 100 ? " ✓ completada" : ""));
+    } catch (e) { toast(errMsg(e)); } finally { save.disabled = false; }
+  });
+  const hist = history.filter((h) => h.tarea === id).sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+  const histBox = el("div", { class: "hist" });
+  if (!hist.length) histBox.append(el("span", { class: "note" }, "Sin registros todavía."));
+  for (const h of hist) histBox.append(el("div", {}, el("span", { class: "when" }, fmt(h.fecha.slice(0, 10)) + " " + h.fecha.slice(11, 16)), el("strong", { class: "num", style: h.tipo === "claude" ? "color:var(--julio)" : "" }, (h.tipo === "claude" ? "C " : "") + h.avance + "%"), el("span", { "data-autor": h.tipo === "claude" ? "" : h.autor || "" }, (h.tipo === "claude" ? "Claude: " : "") + (h.nota || "—"))));
+  names(histBox);
+
+  const fStart = el("input", { type: "date", value: t.inicio, id: "eStart-" + id });
+  const fEnd = el("input", { type: "date", value: t.fin, id: "eEnd-" + id });
+  const fWho = el("select", { id: "eWho-" + id }, ["Mauri", "Julio", "Ambos"].map((w) => { const o = el("option", {}, w); if (w === t.resp) o.selected = true; return o; }));
+  const fWeight = el("input", { type: "number", min: "0", step: "0.5", value: t.peso > 0 ? String(t.peso) : "", placeholder: days(t) + " (días)", id: "eWeight-" + id });
+  const fName = el("input", { value: t.nombre, id: "eName-" + id });
+  const upd = el("button", { class: "btn ghost", type: "button" }, "Guardar cambios");
+  upd.addEventListener("click", async () => {
+    if (!fStart.value || !fEnd.value || fEnd.value < fStart.value) { toast("Revisa las fechas: el fin no puede ser anterior al inicio."); return; }
+    upd.disabled = true;
+    try { await db.doc("tareas/" + id).update({ nombre: fName.value.trim() || t.nombre, inicio: fStart.value, fin: fEnd.value, resp: fWho.value, peso: fWeight.value ? Number(fWeight.value) : 0 }); toast("Actividad actualizada"); }
+    catch (e) { toast(errMsg(e)); } finally { upd.disabled = false; }
+  });
+  const delArm = el("button", { class: "btn danger", type: "button" }, "Eliminar");
+  delArm.addEventListener("click", async () => {
+    if (delArm.dataset.armed !== "1") { delArm.dataset.armed = "1"; delArm.textContent = "Confirmar eliminación"; return; }
+    try { await db.doc("tareas/" + id).delete(); open = null; toast("Actividad eliminada"); } catch (e) { toast(errMsg(e)); }
+  });
+  return el("div", { class: "editor" },
+    el("div", {},
+      el("h3", {}, "Revisar avance · " + t.codigo),
+      el("p", { class: "note", style: "margin:0 0 8px;color:var(--julio)" }, "Claude reporta " + (Number(t.avanceClaude) || 0) + " % hecho" + (t.notaClaude ? ": " + t.notaClaude : ".")),
+      el("div", { class: "row", style: "align-items:center" }, big, el("span", { class: "note" }, "Revisado por ti · esperado hoy: " + esp + " %")),
+      range, el("label", { class: "field", style: "margin-top:8px" }, el("span", {}, "Nota de la semana"), note),
+      el("div", { class: "row", style: "margin-top:8px" }, save)),
+    el("div", {},
+      el("h3", {}, "Historial"), histBox,
+      el("details", { style: "margin-top:12px" }, el("summary", {}, "Editar actividad"),
+        el("div", { class: "add", style: "margin-top:10px" },
+          el("label", { class: "field" }, el("span", {}, "Actividad"), fName),
+          el("div", { class: "row" }, el("label", { class: "field" }, el("span", {}, "Inicio"), fStart), el("label", { class: "field" }, el("span", {}, "Fin"), fEnd)),
+          el("div", { class: "row" }, el("label", { class: "field" }, el("span", {}, "Responsable"), fWho), el("label", { class: "field" }, el("span", {}, "Peso"), fWeight)),
+          el("div", { class: "row" }, upd, delArm)))));
+}
+async function names(box) {
+  if (!userCap) return;
+  const nodes = [...box.querySelectorAll("[data-autor]")].filter((n) => n.dataset.autor);
+  const ids = [...new Set(nodes.map((n) => n.dataset.autor))]; if (!ids.length) return;
+  try {
+    const ps = await userCap.profiles(ids);
+    for (const n of nodes) { const nm = ps[n.dataset.autor]?.name || ""; if (nm) n.prepend(el("strong", {}, nm.split(" ")[0] + ": ")); }
+  } catch (e) {}
+}
+function errMsg(e) {
+  if (e && e.code === "not_granted") return "No tienes permiso para editar este cronograma. Pide acceso de edición al dueño.";
+  if (e && e.code === "unavailable") return "Sin conexión con el servidor. Intenta de nuevo en un momento.";
+  return "No se pudo guardar: " + (e && e.message ? e.message : "error desconocido");
+}
+
+/* ---------- controles ---------- */
+$("whoFilter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  whoFilter = b.dataset.who;
+  for (const x of $("whoFilter").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+  try { localStorage.setItem("crono-who", whoFilter); } catch (e) {}
+  renderGrid();
+});
+$("onlyLate").addEventListener("change", (e) => { onlyLate = e.target.checked; renderGrid(); });
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!db) { toast("Inicia sesión en claude.ai para editar el cronograma."); return; }
+  const code = $("aCode").value.trim(), fase = Number(code.split(".")[0]);
+  if (!phases.some((p) => p.numero === fase)) { toast("El código debe empezar con el número de una fase existente (1 a " + phases.length + ")."); return; }
+  if ($("aEnd").value < $("aStart").value) { toast("El fin no puede ser anterior al inicio."); return; }
+  try {
+    await db.doc("tareas/t" + code.replace(/\./g, "-")).set({ codigo: code, fase, nombre: $("aName").value.trim(), resp: $("aWho").value, inicio: $("aStart").value, fin: $("aEnd").value, peso: $("aWeight").value ? Number($("aWeight").value) : 0, avance: 0, actualizado: new Date().toISOString() });
+    e.target.reset(); toast("Actividad " + code + " agregada");
+  } catch (err) { toast(errMsg(err)); }
+});
+try { const w = localStorage.getItem("crono-who"); if (w) { whoFilter = w; for (const x of $("whoFilter").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x.dataset.who === w)); } } catch (e) {}
+render();
+
+/* ---------- datos ---------- */
+(async () => {
+  db = await window.claude?.use?.("db") ?? null;
+  if (!db) { banner("Inicia sesión en claude.ai para ver y actualizar el cronograma."); renderGrid(); return; }
+  userCap = await window.claude.use("user");
+  try { me = userCap ? await userCap.id() : null; } catch (e) { me = null; }
+  if (userCap && userCap.can && userCap.can("data.write") === false) banner("Puedes ver el cronograma, pero no editarlo. Pide acceso de edición al dueño.");
+  const onErr = (e) => banner("No se pudo leer el cronograma: " + (e.message || e.code));
+  db.collection("fases").onSnapshot((s) => { phases = s.docs.map((x) => ({ id: x.id, ...x.data() })).sort((a, b) => a.numero - b.numero); render(); }, onErr);
+  db.collection("hitos").onSnapshot((s) => { milestones = s.docs.map((x) => ({ id: x.id, ...x.data() })).sort((a, b) => d(a.fecha) - d(b.fecha)); render(); }, onErr);
+  db.collection("tareas").onSnapshot((s) => { tasks = s.docs.map((x) => ({ id: x.id, ...x.data() })).sort(cmpCode); render(); }, onErr);
+  db.collection("entregables").onSnapshot((s) => { deliverables = s.docs.map((x) => ({ id: x.id, ...x.data() })); render(); }, onErr);
+  db.collection("historial").onSnapshot((s) => { history = s.docs.map((x) => ({ id: x.id, ...x.data() })); render(); }, onErr);
+})();
+</script>
+
+</body></html>

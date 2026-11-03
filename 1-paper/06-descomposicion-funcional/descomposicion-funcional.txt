@@ -1,0 +1,143 @@
+\section{Descomposición funcional}
+\label{sec:descomposicion}
+Para explorar soluciones de manera estructurada y evitar la fijación prematura en un solo concepto, el problema se descompuso según el método de Ulrich y Eppinger \cite{intro-Ulrich2013}. Primero se representa el sistema como una caja negra que transforma flujos de material, energía y señal; después, esa función global se divide en subfunciones más simples, cada una expresada como verbo y sustantivo, sin suponer todavía una solución física.
+
+% Estilos comunes de los diagramas de la sección (convención de Ulrich y Eppinger:
+% material = línea gruesa, energía = línea delgada, señal = línea discontinua).
+\tikzset{
+  fun/.style={draw, rounded corners=2pt, fill=gray!6, text width=2.7cm, align=center,
+              minimum height=1.1cm, inner sep=3pt, font=\small, execute at begin node={\hyphenpenalty=10000}},
+  proc/.style={fun, fill=gray!28, draw=black, line width=0.9pt},
+  tag/.style={label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:#1}},
+  flujo/.style={font=\small, align=right, text width=3.0cm, inner sep=1pt, execute at begin node={\hyphenpenalty=10000}},
+  flujos/.style={font=\small, align=left, text width=3.3cm, inner sep=1pt, execute at begin node={\hyphenpenalty=10000}},
+  flujoan/.style={font=\normalsize, inner sep=1pt},
+  flujosan/.style={font=\normalsize, inner sep=1pt},
+  mat/.style={-{Latex[length=2.8mm,width=2.2mm]}, line width=1.6pt},
+  ene/.style={-{Latex[length=2.4mm]}, line width=0.6pt},
+  sen/.style={-{Latex[length=2.4mm]}, line width=0.6pt, dash pattern=on 3pt off 2pt},
+}
+
+\subsection{Diagrama de caja negra}
+La función global del sistema es \textit{reacondicionar el alojamiento desgastado}. Comprende dos procesos: el recargue por soldadura, que restituye el material perdido por desgaste y ovalización, y el mandrinado, que devuelve al alojamiento su diámetro, redondez y alineación (Figura~\ref{fig:caja_negra}).
+
+\begin{figure}[H]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[draw, line width=0.9pt, rounded corners=3pt, text width=4.6cm, minimum height=7.4cm,
+        align=center, font=\large, execute at begin node={\hyphenpenalty=10000}] (cn) at (0,0)
+        {\textbf{Reacondicionar alojamiento desgastado}\\[6pt]\normalsize(recargar por soldadura y mandrinar)};
+  % Entradas
+  \foreach \y/\txt/\est in {3.1/Alojamiento desgastado/mat, 2.2/Alambre y gas de protección (fuente MIG)/mat,
+                            0.9/Energía eléctrica de red (220\,V)/ene, 0.0/Corriente de soldadura (fuente MIG)/ene,
+                            -0.9/Fuerza del operador (montaje)/ene, -2.2/Consigna de velocidad de rotación/sen,
+                            -3.1/Consigna de avance y carrera/sen}
+    {\node[flujoan, anchor=east] at (-5.6,\y) {\txt};
+     \draw[\est] (-5.5,\y) -- (cn.west |- 0,\y);}
+  % Salidas
+  \foreach \y/\txt/\est in {3.1/Alojamiento reacondicionado/mat, 2.2/Viruta/mat, 1.3/Escoria y humos/mat,
+                            0.0/Calor/ene, -2.2/Habilitación del arco/sen, -3.1/Indicación de estado/sen}
+    {\draw[\est] (cn.east |- 0,\y) -- (5.5,\y);
+     \node[flujosan, anchor=west] at (5.6,\y) {\txt};}
+  % Leyenda
+  \begin{scope}[yshift=-4.6cm, font=\small]
+    \draw[mat] (-6.5,0) -- (-5.3,0) node[right] {Material};
+    \draw[ene] (-2.0,0) -- (-0.8,0) node[right] {Energía};
+    \draw[sen] (2.4,0) -- (3.6,0) node[right] {Señal};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Diagrama de caja negra del sistema con sus flujos de material, energía y señal. Fuente: Elaboración propia, según la convención de \cite{intro-Ulrich2013}.}
+\label{fig:caja_negra}
+\end{figure}
+
+La herramienta de corte y la antorcha no se consideran flujos, porque forman parte del sistema. La fuente de soldadura MIG es un equipo externo del taller (Tabla~\ref{tab:especificaciones}): el alambre, el gas y la corriente entran al sistema, y la habilitación del arco sale de él como señal.
+
+\subsection{Descomposición en subfunciones}
+La función global se dividió siguiendo cada flujo de la caja negra hasta su transformación final (Figura~\ref{fig:descomposicion_funcional}). Las subfunciones se agrupan en cinco bloques, S1 a S5, que corresponden a los árboles de clasificación de la Sección~\ref{sec:exploracion}; las dos subfunciones marcadas con P son los procesos principales.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  % ---------- Columnas ----------
+  \def\ca{3.6}\def\cb{6.9}\def\cc{10.2}\def\cd{13.5}\def\ce{16.8}\def\cbar{15.15}\def\xin{1.3}\def\xout{18.6}
+  % ---------- Subfunciones ----------
+  \node[fun, tag=S1]  (fijar)    at (\ca,0)     {Fijar soportes al alojamiento};
+  \node[fun, tag=S1]  (alinear)  at (\cb,0)     {Alinear barra con el eje del alojamiento};
+  \node[proc, tag=P]  (depos)    at (\cd,0)     {Depositar material de aporte};
+  \node[proc, tag=P]  (remov)    at (\ce,0)     {Remover material del alojamiento};
+  \node[fun, tag=S4]  (conducir) at (\cc,-2.4)  {Conducir alambre, gas y corriente a la antorcha};
+  \node[fun, tag=S3]  (antorcha) at (\cd,-2.4)  {Sujetar antorcha};
+  \node[fun, tag=S3]  (corte)    at (\ce,-2.4)  {Sujetar herramienta de corte};
+  \node[fun, tag=S5]  (regrot)   at (\ca,-4.6)  {Regular velocidad de rotación};
+  \node[fun, tag=S2]  (convrot)  at (\ca,-6.6)  {Convertir energía eléctrica en rotación};
+  \node[fun, tag=S2]  (transrot) at (\cb,-6.6)  {Transmitir rotación a la barra};
+  \node[fun, tag=S2]  (convav)   at (\ca,-8.9)  {Convertir energía eléctrica en traslación};
+  \node[fun, tag=S2]  (transav)  at (\cb,-8.9)  {Transmitir avance a la barra};
+  \node[fun, tag=S2, text width=3.0cm, minimum height=3.3cm] (barra) at (\cbar,-7.75) {Girar y avanzar la barra portaherramienta};
+  \node[fun, tag=S5]  (control)  at (\ca,-11.0)  {Controlar avance y carrera};
+  \node[fun, tag=S5]  (medir)    at (\cbar,-11.0) {Medir giro y posición de la barra};
+  % ---------- Flujo de material: pieza ----------
+  \node[flujo, anchor=east] at (\xin,0) {Alojamiento desgastado};
+  \draw[mat] (\xin+0.1,0) -- (fijar);
+  \draw[mat] (fijar) -- (alinear);
+  \draw[mat] (alinear) -- (depos);
+  \draw[mat] (depos) -- (remov);
+  \draw[mat] (remov) -- (\xout,0) node[flujos, anchor=west] {Alojamiento reacondicionado};
+  \draw[mat] (depos.north) |- (\xout,2.4) node[flujos, anchor=west] {Escoria, humos y calor};
+  \draw[mat] (remov.north) |- (\xout,1.4) node[flujos, anchor=west] {Viruta y calor};
+  \node[flujo, anchor=east] at (\xin,1.4) {Fuerza del operador};
+  \draw[ene] (\xin+0.1,1.4) -| (fijar.north);
+  % ---------- Soldadura ----------
+  \node[flujo, anchor=east] at (\xin,-1.7) {Alambre y gas de protección};
+  \node[flujo, anchor=east] at (\xin,-3.1) {Corriente de soldadura (fuente MIG)};
+  \draw[mat] (\xin+0.1,-1.7) -- (8.4,-1.7) |- ([yshift=0.25cm]conducir.west);
+  \draw[ene] (\xin+0.1,-3.1) -- (8.1,-3.1) |- ([yshift=-0.25cm]conducir.west);
+  \draw[mat] ([yshift=0.25cm]conducir.east) -- ([yshift=0.25cm]antorcha.west);
+  \draw[ene] ([yshift=-0.25cm]conducir.east) -- ([yshift=-0.25cm]antorcha.west);
+  \draw[mat] (antorcha) -- (depos);
+  \draw[ene] (corte) -- (remov);
+  % ---------- Energía de red ----------
+  \node[flujo, anchor=east] at (\xin,-7.75) {Energía eléctrica de red};
+  \draw[line width=0.6pt] (\xin+0.1,-7.75) -- (1.75,-7.75);
+  \draw[ene] (1.75,-7.75) |- (convrot.west);
+  \draw[ene] (1.75,-7.75) |- (convav.west);
+  \draw[ene] (convrot) -- (transrot);
+  \draw[ene] (transrot.east) -- (barra.west |- transrot.east);
+  \draw[ene] (convav) -- (transav);
+  \draw[ene] (transav.east) -- (barra.west |- transav.east);
+  \draw[ene] (barra.north) -- (\cbar,-3.95) -| (antorcha.south);
+  \draw[ene] (\cbar,-3.95) -| (corte.south);
+  % ---------- Señales ----------
+  \node[flujo, anchor=east] at (\xin,-4.6) {Consigna de velocidad de rotación};
+  \draw[sen] (\xin+0.1,-4.6) -- (regrot);
+  \draw[sen] (regrot) -- (convrot);
+  \node[flujo, anchor=east] at (\xin,-11.0) {Consigna de avance y carrera};
+  \draw[sen] (\xin+0.1,-11.0) -- (control);
+  \draw[sen] (control) -- (convav);
+  \draw[sen] (barra) -- (medir);
+  \draw[sen] (medir) -- (control);
+  \draw[sen] (control.south) |- (\xout,-12.5) node[flujos, anchor=west] {Habilitación del arco e indicación de estado};
+  % ---------- Leyenda ----------
+  \begin{scope}[yshift=-13.8cm, font=\small]
+    \draw[mat] (2.5,0) -- (3.7,0) node[right] {Material};
+    \draw[ene] (6.5,0) -- (7.7,0) node[right] {Energía};
+    \draw[sen] (10.5,0) -- (11.7,0) node[right] {Señal};
+    \node[proc, text width=0.4cm, minimum height=0.4cm] at (14.6,0) {};
+    \node[right] at (14.9,0) {P: proceso principal};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Descomposición funcional del sistema. S1: acoplar la pieza con la máquina; S2: transformar y transmitir energía; S3: sujetar herramienta; S4: transportar material para soldadura; S5: controlar velocidad y alcance; P: proceso principal. Fuente: Elaboración propia.}
+\label{fig:descomposicion_funcional}
+\end{figure}
+
+\textbf{Procesos principales (P).} \textit{Depositar material de aporte} y \textit{remover material del alojamiento} transforman la pieza y definen el propósito del sistema. Su principio está fijado por el problema (recargue GMAW con alambre continuo y mandrinado con herramienta de filo único), por lo que la Sección~\ref{sec:exploracion} explora solo las subfunciones de soporte S1 a S5.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{S1, acoplar la pieza con la máquina:} fijar los soportes al alojamiento y alinear la barra con su eje, con una unión rígida frente a las fuerzas de corte.
+    \item \textbf{S2, transformar y transmitir energía:} dos cadenas independientes, rotación y avance axial, permiten un avance por revolución distinto para el mandrinado y el recargue.
+    \item \textbf{S3, sujetar herramienta:} sujetar la herramienta de corte o la antorcha del equipo del taller (acople), manteniendo constante su distancia al alojamiento.
+    \item \textbf{S4, transportar material para soldadura:} conducir el alambre, el gas y la corriente de la fuente externa hasta la antorcha sin que el giro de la barra enrede las líneas.
+    \item \textbf{S5, controlar velocidad y alcance:} regular la rotación, el avance y la carrera; la medición del giro sincroniza el avance y habilita el arco solo con la barra en movimiento.
+\end{itemize}

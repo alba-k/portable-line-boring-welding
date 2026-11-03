@@ -1,0 +1,16 @@
+\section{Problemática}
+
+En los talleres locales, el recargue de alojamientos de pasadores se ejecuta de forma manual, y la velocidad de avance y la longitud del arco presentan variaciones a lo largo de cada pasada \cite{antec-Lancaster1986}. Esta variabilidad altera el aporte térmico y genera un espesor de recargue no uniforme y defectos de fusión \cite{antec-Kou2020}. En consecuencia, el mandrinado posterior debe remover el exceso de material en las zonas de mayor espesor, y la calidad de la reparación varía de un alojamiento a otro.
+
+\subsection{Público específico y beneficiarios}
+
+\subsubsection*{Beneficiarios directos}
+\begin{itemize}
+    \item \textbf{Operadores y soldadores técnicos (público operativo):} personal de taller que reduce la fatiga física y la exposición a la radiación del arco eléctrico, al sustituir el pulso manual por un sistema de avance automatizado.
+    \item \textbf{Talleres metalmecánicos de Santa Cruz (público comercial):} pequeñas y medianas empresas locales que aumentan su productividad, reducen los tiempos de entrega (\textit{lead time}) y estandarizan la calidad geométrica del recargue.
+\end{itemize}
+
+\subsubsection*{Beneficiarios indirectos}
+\begin{itemize}
+    \item \textbf{Empresas agroindustriales y de construcción (usuario final):} propietarios de maquinaria pesada que disminuyen los tiempos de inactividad (\textit{downtime}) de sus equipos y reducen costos al evitar la importación de repuestos nuevos.
+\end{itemize}

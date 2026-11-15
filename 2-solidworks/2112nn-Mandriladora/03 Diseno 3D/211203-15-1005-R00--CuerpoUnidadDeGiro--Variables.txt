@@ -1,0 +1,24 @@
+"T_ROD" = 25 'Ancho total del rodamiento de rodillos conicos 32014 (6014 = 20)
+"D_ROD_Int" = 70 'Diametro interior del rodamiento 32014
+"D_ROD_Ext" = 110 'Diametro exterior del rodamiento 32014
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"T_LAI" = 0.5 'Espesor nominal del paquete de lainas bajo cada tapa
+"L_EJH_Reten" = 20 'Longitud de la zona del reten en cada extremo
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten" 'Longitud de cada tramo de rodamiento (dos extremos)
+"L_EJH_Collar" = 8 'Ancho del collar de tope
+"L_EJH_TramoCor" = "B_COR" + "L_SEP" 'Longitud del asiento de corona y separador
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud total del eje hueco
+"L_TAP_Espiga" = 5 'Longitud de la espiga
+"D_TAP_CircTorn" = 132 'Diametro de la circunferencia de tornillos de la tapa
+"N_TAP_TornFijacion" = 6 'Cantidad de tornillos M5 de fijacion de la tapa portarrodamiento al cuerpo
+"N_CUE_TornTapa" = "N_TAP_TornFijacion" 'Cantidad de agujeros roscados M5 del cuerpo para la tapa (igual a la tapa)
+"D_CUE_CircTapa" = "D_TAP_CircTorn" 'Diametro del circulo de agujeros roscados del cuerpo para la tapa
+"L_CUE" = "L_EJH_Total" - 2 * ("L_EJH_Reten" - "L_TAP_Espiga") - 2 * "T_LAI" 'Longitud del cuerpo entre caras
+"M_COR" = 4 'Modulo de la corona para tornillo sinfin (ISO 54)
+"Z_COR" = 40 'Numero de dientes de la corona (i = 20 con sinfin de 2 entradas)
+"D_COR_Prim" = "M_COR" * "Z_COR" 'Diametro primitivo de la corona
+"D_COR_Ext" = "D_COR_Prim" + 2 * "M_COR" 'Diametro exterior de la corona en la garganta
+"D_SIN_Prim" = 10 * "M_COR" 'Diametro primitivo del sinfin (q = 10)
+"D_SIN_Ext" = "D_SIN_Prim" + 2 * "M_COR" 'Diametro exterior del sinfin
+"A_SIN_COR" = ("D_COR_Prim" + "D_SIN_Prim") / 2 'Distancia entre ejes corona - sinfin

@@ -19,4 +19,9 @@ desktop.ini
 /1-paper/Mandriladora.pdf
 # Material de clase del docente (derechos de autor) y sobrantes
 /4-clases-referencias/material-del-curso/
-/_to_delete/
+_to_delete/
+# Temporales y bloqueos de SolidWorks y Office (se crean al abrir un archivo)
+~$*
+_respaldo_*/
+# Video de referencia: pesa 173 MB y GitHub no acepta archivos de más de 100 MB
+/videoplayback.mp4

@@ -1,0 +1,41 @@
+"T_ROD" = 25 'Ancho total del rodamiento de rodillos conicos 32014 (6014 = 20)
+"D_ROD_Int" = 70 'Diametro interior del rodamiento 32014
+"D_COR_Agujero" = 75 'Diametro del agujero de la corona para tornillo sinfin
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"B_COR_Chavetero" = 20 'Ancho del chavetero de la corona y del eje (DIN 6885 20x12)
+"D_EJH_Agujero" = 50 'Diametro del agujero pasante del eje hueco; aloja el casquillo reductor o la barra D50 (H7)
+"D_EJH_AsientoRod" = "D_ROD_Int" 'Diametro del asiento de los rodamientos (k6)
+"D_EJH_Collar" = 84 'Diametro del collar de tope de la corona (lado rodamiento escalonado a D_EJH_ApoyoRod)
+"D_EJH_AsientoCor" = "D_COR_Agujero" 'Diametro del asiento de la corona (h6)
+"L_EJH_Reten" = 20 'Longitud de la zona del reten en cada extremo
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten" 'Longitud de cada tramo de rodamiento (dos extremos)
+"L_EJH_Collar" = 8 'Ancho del collar de tope
+"L_EJH_TramoCor" = "B_COR" + "L_SEP" 'Longitud del asiento de corona y separador
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud total del eje hueco
+"R_EJH_Pie" = 1 'Radio del pie de los resaltes
+"C_EJH_Entrada" = 1 'Chaflan de entrada a 45 grados
+"B_EJH_Chavetero" = 14 'Ancho del chavetero interno pasante (chaveta de guia DIN 6885 14x9)
+"H_EJH_Chavetero" = 3.8 'Profundidad del chavetero interno en el eje hueco (t2 segun DIN 6885)
+"B_EJH_ChavCor" = "B_COR_Chavetero" 'Ancho del chavetero de la corona (chaveta DIN 6885 20x12)
+"H_EJH_ChavCor" = 7.5 'Profundidad del chavetero de la corona en el eje (t1 segun DIN 6885)
+"L_EJH_ChavCor" = "B_COR" - 2 'Longitud del chavetero de la corona (chaveta forma B, 1 mm de margen por lado)
+"D_EJH_CircBrida" = "D_ROD_Int" / 2 + "D_EJH_Agujero" / 2 'Diametro del circulo de agujeros M5 para la brida del casquillo reductor
+"N_EJH_TornBrida" = "N_CAS_TornBrida" 'Cantidad de agujeros roscados M5 del eje hueco para la brida (igual al casquillo)
+"N_CAS_TornBrida" = 6 'Cantidad de tornillos M5 de la union brida del casquillo reductor - eje hueco
+"L_EJH_ChavArr" = "L_EJH_Total" 'Largo de la chaveta de arrastre fija en el agujero del eje hueco (DIN 6885 14x9, todo el largo)
+"H_EJH_ChavArr" = 9 'Alto de la chaveta de arrastre fija (DIN 6885 14x9); sobresale hacia adentro del agujero D50
+"C_ARR" = 0.4 'Chaflan a 45 grados de las aristas de la chaveta de arrastre (DIN 6885 14x9: 0.4 a 0.6)
+"D_ARR_Paso" = 5.5 'Agujero pasante del tornillo M5 en la chaveta de arrastre (catalogo DIN 6885 forma F)
+"D_ARR_Caja" = 10 'Diametro de la caja para la cabeza del tornillo DIN 7984 M5 (catalogo DIN 6885 forma F)
+"H_ARR_Caja" = 4.1 'Profundidad de la caja para la cabeza baja DIN 7984 M5 (k = 3.5; la cabeza queda 0.6 bajo la cara)
+"D_ARR_Extractor" = 5 'Rosca M5 pasante en la chaveta para el tornillo extractor
+"X_ARR_Torn1" = "L_EJH_TramoRod" + "L_EJH_Collar" / 2 'Tornillo 1 medido desde el extremo del lado del collar (centro del collar, pared 13.2)
+"X_ARR_Torn2" = "L_EJH_TramoRod" + "L_EJH_Collar" + 32 'Tornillo 2 en el asiento de la corona (propuesta, pared 8.7)
+"X_ARR_Extractor" = ("X_ARR_Torn1" + "X_ARR_Torn2") / 2 'Rosca del extractor, entre los dos tornillos
+"D_ARR_TaladroEje" = 4.2 'Broca para la rosca M5 en la pared del eje hueco
+"L_ARR_RoscaEje" = 6 'Profundidad util de la rosca M5 en el eje (ciega, no atraviesa)
+"L_ARR_TaladroEje" = 7.5 'Profundidad del taladro D4.2 en el eje; en el asiento de corona quedan 1.2 de pared
+"D_EJH_ApoyoRod" = 78 'Diametro maximo de apoyo del cono del rodamiento (db = 78, Timken 32014X)
+"C_EJH_CollarRod" = ("D_EJH_Collar" - "D_EJH_ApoyoRod") / 2 'Chaflan a 45 grados del collar en la cara del rodamiento (=3); deja apoyo hasta D78
+"L_EJH_EscalonRod" = 3 'Largo del escalon D_EJH_ApoyoRod (D78) del collar, lado rodamiento; el resto del collar (L_EJH_Collar - 3) queda en D84 para la corona

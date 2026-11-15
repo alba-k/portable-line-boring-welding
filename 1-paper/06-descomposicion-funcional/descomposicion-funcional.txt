@@ -135,9 +135,9 @@ La función global se dividió siguiendo cada flujo de la caja negra hasta su tr
 \textbf{Procesos principales (P).} \textit{Depositar material de aporte} y \textit{remover material del alojamiento} transforman la pieza y definen el propósito del sistema. Su principio está fijado por el problema (recargue GMAW con alambre continuo y mandrinado con herramienta de filo único), por lo que la Sección~\ref{sec:exploracion} explora solo las subfunciones de soporte S1 a S5.
 
 \begin{itemize}[leftmargin=*]
-    \item \textbf{S1, acoplar la pieza con la máquina:} fijar los soportes al alojamiento y alinear la barra con su eje, con una unión rígida frente a las fuerzas de corte.
-    \item \textbf{S2, transformar y transmitir energía:} dos cadenas independientes, rotación y avance axial, permiten un avance por revolución distinto para el mandrinado y el recargue.
-    \item \textbf{S3, sujetar herramienta:} sujetar la herramienta de corte o la antorcha del equipo del taller (acople), manteniendo constante su distancia al alojamiento.
+    \item \textbf{S1, acoplar la pieza con la máquina:} fijar el equipo al alojamiento y alinear la barra con el eje del agujero, de forma rígida frente a las fuerzas de corte.
+    \item \textbf{S2, transformar y transmitir energía:} convertir la energía eléctrica en el giro y el avance de la barra, de modo que cada movimiento pueda regularse por separado para el mandrinado y el recargue.
+    \item \textbf{S3, sujetar herramienta:} sujetar la herramienta de corte o la antorcha, manteniendo constante su distancia al alojamiento.
     \item \textbf{S4, transportar material para soldadura:} conducir el alambre, el gas y la corriente de la fuente externa hasta la antorcha sin que el giro de la barra enrede las líneas.
-    \item \textbf{S5, controlar velocidad y alcance:} regular la rotación, el avance y la carrera; la medición del giro sincroniza el avance y habilita el arco solo con la barra en movimiento.
+    \item \textbf{S5, controlar velocidad y alcance:} regular la velocidad de giro, el avance y la carrera, y habilitar el arco solo con la barra en movimiento.
 \end{itemize}

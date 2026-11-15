@@ -1,0 +1,18 @@
+"M_COR" = 4 'Modulo de la corona para tornillo sinfin (ISO 54)
+"Z_COR" = 40 'Numero de dientes de la corona (i = 20 con sinfin de 2 entradas)
+"D_COR_Prim" = "M_COR" * "Z_COR" 'Diametro primitivo de la corona
+"D_SIN_Prim" = 10 * "M_COR" 'Diametro primitivo del sinfin (q = 10)
+"D_SIN_Ext" = "D_SIN_Prim" + 2 * "M_COR" 'Diametro exterior del sinfin
+"D_SIN_Fondo" = "D_SIN_Prim" - 2.4 * "M_COR" 'Diametro de fondo del sinfin
+"A_SIN_COR" = ("D_COR_Prim" + "D_SIN_Prim") / 2 'Distancia entre ejes corona - sinfin
+"D_SIN_Munon" = 25 'Diametro de los munones del sinfin (rodamientos 30205)
+"L_SIN_Rosca" = 60 'Longitud del tramo roscado del sinfin (minimo (11 + 0.06 Z_COR) M_COR = 53.6)
+"L_SIN_MunonDer" = 40 'Longitud del munon del lado libre del sinfin
+"L_SIN_MunonIzq" = 80 'Longitud del munon del lado motor del sinfin
+"L_SIN_Total" = "L_SIN_MunonIzq" + "L_SIN_Rosca" + "L_SIN_MunonDer" 'Longitud total del sinfin
+"N_SIN_Entradas" = 2 'Numero de entradas del sinfin
+"L_SIN_Avance" = pi * "M_COR" * "N_SIN_Entradas" 'Avance de la helice del sinfin (paso axial x entradas)
+"R_SIN_Filete" = 0.5 'Radio de redondeo de las aristas de los filetes del sinfin
+"R_SIN_Pie" = 1 'Radio de acuerdo entre el munon y el tramo roscado del sinfin
+"B_SIN_Chavetero" = 8 'Ancho del chavetero del munon lado motor del sinfin (DIN 6885 8x7)
+"H_SIN_Chavetero" = 4 'Profundidad del chavetero en el munon del sinfin (t1, DIN 6885 8x7)

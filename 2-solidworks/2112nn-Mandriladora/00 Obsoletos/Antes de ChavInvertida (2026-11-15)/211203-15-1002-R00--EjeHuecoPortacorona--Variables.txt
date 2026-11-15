@@ -1,0 +1,25 @@
+"T_ROD" = 25 'Ancho total del rodamiento de rodillos conicos 32014 (6014 = 20)
+"D_ROD_Int" = 70 'Diametro interior del rodamiento 32014
+"D_COR_Agujero" = 75 'Diametro del agujero de la corona para tornillo sinfin
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"B_COR_Chavetero" = 20 'Ancho del chavetero de la corona y del eje (DIN 6885 20x12)
+"D_EJH_Agujero" = 50 'Diametro del agujero pasante del eje hueco; aloja el casquillo reductor o la barra D50 (H7)
+"D_EJH_AsientoRod" = "D_ROD_Int" 'Diametro del asiento de los rodamientos (k6)
+"D_EJH_Collar" = 84 'Diametro del collar de tope de la corona y del cono del rodamiento
+"D_EJH_AsientoCor" = "D_COR_Agujero" 'Diametro del asiento de la corona (h6)
+"L_EJH_Reten" = 20 'Longitud de la zona del reten en cada extremo
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten" 'Longitud de cada tramo de rodamiento (dos extremos)
+"L_EJH_Collar" = 8 'Ancho del collar de tope
+"L_EJH_TramoCor" = "B_COR" + "L_SEP" 'Longitud del asiento de corona y separador
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud total del eje hueco
+"R_EJH_Pie" = 1 'Radio del pie de los resaltes
+"C_EJH_Entrada" = 1 'Chaflan de entrada a 45 grados
+"B_EJH_Chavetero" = 14 'Ancho del chavetero interno pasante (chaveta de guia DIN 6885 14x9)
+"H_EJH_Chavetero" = 3.8 'Profundidad del chavetero interno en el eje hueco (t2 segun DIN 6885)
+"B_EJH_ChavCor" = "B_COR_Chavetero" 'Ancho del chavetero de la corona (chaveta DIN 6885 20x12)
+"H_EJH_ChavCor" = 7.5 'Profundidad del chavetero de la corona en el eje (t1 segun DIN 6885)
+"L_EJH_ChavCor" = "B_COR" - 2 'Longitud del chavetero de la corona (chaveta forma B, 1 mm de margen por lado)
+"D_EJH_CircBrida" = "D_ROD_Int" / 2 + "D_EJH_Agujero" / 2 'Diametro del circulo de agujeros M5 para la brida del casquillo reductor
+"N_EJH_TornBrida" = "N_CAS_TornBrida" 'Cantidad de agujeros roscados M5 del eje hueco para la brida (igual al casquillo)
+"N_CAS_TornBrida" = 6 'Cantidad de tornillos M5 de la union brida del casquillo reductor - eje hueco

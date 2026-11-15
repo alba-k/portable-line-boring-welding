@@ -17,8 +17,8 @@ ISO 5457 \cite{planos-ISO5457} & Formatos de hoja (A3 para piezas, A2 para ensam
 ISO 7200 \cite{planos-ISO7200} & Campos del cuadro de rotulación \\
 ISO 128 \cite{planos-ISO128-1} & Representación de vistas, cortes y tipos de línea; método del primer diedro \\
 ISO 129-1 \cite{planos-ISO129-1} & Acotación \\
-ISO 286-1 \cite{busqext-ISO286-1} & Ajustes y tolerancias (H7/h6 en la barra, H7/p6 en el buje) \\
-ISO 1101 \cite{planos-ISO1101} & Tolerancias geométricas (concentricidad del alojamiento de la rótula, perpendicularidad de los centradores) \\
+ISO 286-1 \cite{busqext-ISO286-1} & Ajustes y tolerancias (ajuste de la barra y del alojamiento del rodamiento) \\
+ISO 1101 \cite{planos-ISO1101} & Tolerancias geométricas (concentricidad del alojamiento del rodamiento y perpendicularidad del asiento transversal de la barra) \\
 ISO 21920-1 \cite{planos-ISO21920} & Indicación de la rugosidad superficial \\
 \bottomrule
 \end{tabular}
@@ -39,17 +39,16 @@ El carimbo contiene el nombre de la universidad y de la carrera, el título del 
 \midrule
 MP-00 & Ensamble general con lista de materiales & A2 & 1:5 \\
 MP-01 & Vista explosionada & A2 & 1:5 \\
-MP-A1 & Patín soldable & A4 & 1:1 \\
-MP-A2 & Placa portarrodamiento (tabla de configuraciones) & A3 & 1:2 \\
-MP-A4 & Buje de bronce & A4 & 2:1 \\
-MP-B1 & Barra de mandrinar (tabla de configuraciones) & A3 & 1:5 \\
-MP-B2 & Collar con brida & A4 & 1:1 \\
-MP-B3 & Bloque portacuchilla & A4 & 1:1 \\
-MP-C6 & Manguito de arrastre & A4 & 1:1 \\
-MP-C8 & Carcasa de transmisión & A3 & 1:2 \\
+MP-A1 & Cuerpo del soporte con alojamiento del rodamiento & A3 & 1:2 \\
+MP-A2 & Brazo regulable con espárrago & A4 & 1:1 \\
+MP-A3 & Pie punteable del soporte & A4 & 1:1 \\
+MP-A4 & Centrador de la barra & A4 & 1:1 \\
+MP-B1 & Barra de mandrinar con agujeros transversales (tabla de configuraciones) & A3 & 1:5 \\
+MP-C1 & Carcasa de la caja de dos velocidades & A3 & 1:2 \\
+MP-C2 & Acople entre el motorreductor y la barra & A4 & 1:1 \\
 MP-D1 & Placa base de avance & A3 & 1:2 \\
 MP-D7 & Carro de avance & A4 & 1:1 \\
-MP-E1 & Porta-antorcha & A4 & 1:1 \\
+MP-E1 & Porta-antorcha para el asiento transversal & A4 & 1:1 \\
 \bottomrule
 \end{tabular}
 \end{table}

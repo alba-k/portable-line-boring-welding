@@ -7,8 +7,8 @@ Diseñar un sistema portátil y semiautomatizado de recargue por soldadura y man
 \begin{enumerate}
     \item Establecer las especificaciones objetivo del sistema mediante la encuesta a soldadores y operadores, la búsqueda externa y las normas aplicables, para fijar los rangos de diseño de Ø30 a 150\,mm de diámetro y de 100 a 600\,mm entre centros.
     \item Seleccionar el concepto de diseño mediante el método de cinco pasos y la evaluación ponderada, para definir la arquitectura de módulos del sistema.
-    \item Modelar las piezas, configuraciones y ensamble del sistema mediante CAD paramétrico, con materiales y componentes comerciales, para representar el recargue y el mandrinado con una masa montada de hasta 35\,kg y un módulo más pesado de hasta 15\,kg.
-    \item Verificar la placa portarrodamiento y la barra de mandrinar mediante análisis estático por elementos finitos contrastado con el cálculo analítico, para asegurar un factor de seguridad de al menos 2 y una flecha menor que la tolerancia IT7 del alojamiento.
-    \item Construir un prototipo impreso en 3D del tren de avance, para comprobar que el paso de avance de 1 a 5\,mm/rev sea uniforme y esté sincronizado con la rotación de la barra.
+    \item Modelar las piezas, configuraciones y ensamble del sistema mediante CAD paramétrico, con materiales y componentes comerciales, para representar el mandrinado y el recargue con una masa montada de hasta 35\,kg y un módulo más pesado de hasta 15\,kg.
+    \item Verificar el soporte del lado motriz y la barra mediante análisis CAE, para asegurar un factor de seguridad de al menos 2 y una flecha menor que la tolerancia IT7 del alojamiento.
+    \item Construir un prototipo impreso en 3D del mecanismo de avance, para comprobar que desplace la barra entre 1 y 5\,mm por cada vuelta, de forma uniforme y coordinada con su giro.
     \item Elaborar los planos de piezas y del ensamble mediante las normas ISO de dibujo técnico, para documentar la fabricación del sistema.
 \end{enumerate}

@@ -1,0 +1,20 @@
+# Archivos binarios: Git no debe tocar sus fines de linea
+*.SLDPRT binary
+*.SLDASM binary
+*.SLDDRW binary
+*.sldprt binary
+*.sldasm binary
+*.slddrw binary
+*.x_t binary
+*.X_T binary
+*.step binary
+*.STEP binary
+*.stp binary
+*.igs binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.xlsx binary
+*.docx binary

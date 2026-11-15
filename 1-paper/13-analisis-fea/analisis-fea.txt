@@ -30,43 +30,43 @@ C3 acabado                     & 0,2 & 0,10 & 150 & 50  & 20  & 3,8 \\
 \end{tabular}
 \end{table}
 
-El par máximo requerido (37,5\,N\,m) es inferior al disponible en la barra (49\,N\,m), lo que confirma la selección del motor de 0,75\,kW.
+El par máximo requerido en la barra, 37,5\,N\,m (caso C1), es el dato de partida para seleccionar el motorreductor y la relación de la marcha directa en el diseño de detalle.
 
 \subsection{Verificación analítica de la barra}
 La barra se modeló como una viga simplemente apoyada de luz $L = 600$\,mm, con la herramienta a $a = 50$\,mm del soporte más cercano, que es la posición habitual en el mandrinado lineal. La flecha bajo la carga es \cite{fea-Budynas2019}:
 \begin{equation}
 \delta = \frac{F\,a^2\,b^2}{3\,E\,I\,L}, \qquad I = \frac{\pi d^4}{64}
 \end{equation}
-Para el caso C2 ($F = 808$\,N, resultante de $F_c$ y $F_r$) se obtiene $\delta = 22{,}5$\,\textmu m y una tensión de von Mises de 10,7\,MPa, frente a un límite de fluencia de 655\,MPa. La barra está lejos de la fluencia, de modo que el criterio que gobierna su diseño es la rigidez. En acabado (C3) la flecha es de 1,5\,\textmu m, muy inferior a la tolerancia IT7 de un alojamiento de Ø100\,mm (35\,\textmu m) \cite{busqext-ISO286-1}. Si la herramienta trabaja en el centro de la luz, la flecha en desbaste asciende a 160\,\textmu m, por lo que en esa zona solo deben darse pasadas de acabado.
+Para el caso C2 ($F = 808$\,N, resultante de $F_c$ y $F_r$) se obtiene $\delta = 22{,}5$\,\textmu m y una tensión de von Mises de 10,7\,MPa, frente a un límite de fluencia de 655\,MPa. La barra está lejos de la fluencia, de modo que el criterio que gobierna su diseño es la rigidez. En acabado (C3) la flecha es de 1,5\,\textmu m, muy inferior a la tolerancia IT7 de un alojamiento de Ø100\,mm (35\,\textmu m) \cite{busqext-ISO286-1}. Si la herramienta trabaja en el centro de la luz, la flecha en desbaste asciende a 160\,\textmu m, por lo que en esa zona solo deben darse pasadas de acabado. Durante el recargue, la barra puede trabajar en voladizo desde el soporte del lado motriz, con el porta-antorcha y la antorcha como carga; esta condición se verifica en el Estudio~2.
 
-\subsection{Estudio 1: placa portarrodamiento del lado motriz (pieza crítica)}
-La placa del lado motriz es la pieza más solicitada, porque recibe la reacción del corte, el peso del módulo de transmisión en voladizo y el par de reacción del motor. Se aplicó un factor de servicio de 2 por arranques, vibraciones e impacto de la cuchilla.
+\subsection{Estudio 1: soporte del lado motriz (pieza crítica)}
+El soporte del lado motriz es la pieza más solicitada, porque recibe la reacción del corte, el peso de la unidad motriz acoplada al extremo de la barra y el par de reacción del motor. Se aplicó un factor de servicio de 2 por arranques, vibraciones e impacto de la cuchilla.
 
 \begin{itemize}
-    \item \textbf{Material:} aluminio 6061-T6 ($S_y = 275$\,MPa).
-    \item \textbf{Sujeciones:} geometría fija en las caras de apoyo de los pernos sobre los patines.
-    \item \textbf{Cargas:} carga de rodamiento radial de 1272\,N y axial de 300\,N en el alojamiento de la rótula; momento de 51\,N\,m y par de 99\,N\,m como carga remota en el centro del alojamiento.
-    \item \textbf{Malla:} sólida basada en curvatura, con control de malla de 2\,mm en las ranuras y en el alojamiento.
+    \item \textbf{Material:} aluminio 6061-T6 en el cuerpo ($S_y = 275$\,MPa) y acero ASTM A36 en los pies.
+    \item \textbf{Sujeciones:} geometría fija en los pies punteados a la cara de la oreja.
+    \item \textbf{Cargas:} carga de rodamiento radial y axial del caso C2 con el factor de servicio ([XX]\,N y [XX]\,N), momento del peso de la unidad motriz ([XX]\,N\,m) y par de reacción del motor ([XX]\,N\,m) como carga remota en el centro del rodamiento.
+    \item \textbf{Malla:} sólida basada en curvatura, con control de malla de 2\,mm en los brazos y en el alojamiento del rodamiento.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\figpendiente{tensión de von Mises en la placa portarrodamiento}
-\caption{Tensión de von Mises en la placa portarrodamiento del lado motriz. Fuente: Elaboración propia.}
+\figpendiente{tensión de von Mises en el soporte del lado motriz}
+\caption{Tensión de von Mises en el soporte del lado motriz. Fuente: Elaboración propia.}
 \label{fig:fea1-vm}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\figpendiente{desplazamiento resultante en la placa portarrodamiento}
-\caption{Desplazamiento resultante en la placa portarrodamiento del lado motriz. Fuente: Elaboración propia.}
+\figpendiente{desplazamiento resultante en el soporte del lado motriz}
+\caption{Desplazamiento resultante en el soporte del lado motriz. Fuente: Elaboración propia.}
 \label{fig:fea1-u}
 \end{figure}
 
-\textbf{Interpretación:} la tensión máxima es de [XX]\,MPa y se concentra en [XX]; el factor de seguridad mínimo es de [XX] y el desplazamiento del alojamiento es de [XX]\,\textmu m, frente al límite de 20\,\textmu m. % COMPLETAR con los resultados.
+\textbf{Interpretación:} la tensión máxima es de [XX]\,MPa y se concentra en [XX]; el factor de seguridad mínimo es de [XX] y el desplazamiento del rodamiento es de [XX]\,\textmu m, frente al límite de 20\,\textmu m. % COMPLETAR con los resultados.
 
 \subsection{Estudio 2: barra de mandrinar (pieza representativa)}
-La barra es la pieza que define la precisión del mecanizado. Se analizó la configuración L800 apoyada en las zonas de los bujes, con la carga del caso C2 aplicada a 50\,mm de un soporte y el par correspondiente; el estudio se repitió con la carga en el centro de la luz.
+La barra es la pieza que define la precisión del mecanizado. Se analizó la configuración L800 apoyada en las zonas de los rodamientos, con la carga del caso C2 aplicada a 50\,mm de un soporte y el par correspondiente; el estudio se repitió con la carga en el centro de la luz. Además, se estudió la barra en voladizo desde el soporte del lado motriz, como trabaja durante el recargue; su flecha es de [XX]\,\textmu m.
 
 \begin{figure}[H]
 \centering
@@ -92,4 +92,4 @@ Centro de la luz     & 160  & [XX] & [XX] \\
 \end{table}
 
 \subsection{Verificaciones complementarias}
-El cordón de los patines (filete de 6\,mm y 440\,mm de longitud) soporta un esfuerzo medio de 0,7\,MPa con las cargas de diseño, muy inferior al admisible del electrodo E70XX, por lo que la fijación por soldadura no limita el diseño. El husillo de avance requiere 0,64\,N\,m para el empuje de diseño, la mitad del par del motor paso a paso.
+Los cordones de punteo de los pies de los soportes se verifican con las cargas de diseño frente al esfuerzo admisible del material de aporte; su longitud y su esfuerzo ([XX]\,mm y [XX]\,MPa) se fijan con la geometría final de los pies. El husillo de avance requiere 0,64\,N\,m para el empuje de diseño, la mitad del par del motor paso a paso.

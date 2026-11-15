@@ -1,0 +1,16 @@
+# Configuracion de ActualizarVariables (va en la raiz 2112nn-Mandriladora)
+# Cada linea:  carpeta\nombre de la pieza (sin .SLDPRT) = lo que necesita esa pieza
+#   - La carpeta se escribe desde la raiz, por ejemplo: 03 Diseno 3D\...
+#   - 3 letras en mayusculas = todas las variables de ese elemento
+#     (EJH, CAS, TAP, CUE, SEP, COR, SIN, ROD, LAI)
+#   - un nombre completo = solo esa variable
+# Las variables que se usan dentro de las ecuaciones se agregan solas.
+# El txt se crea al lado de la pieza, con su mismo nombre + --Variables.txt
+# Si mueves una pieza de carpeta, cambia su linea aqui y vuelve a ejecutar ActualizarVariables.bat
+03 Diseno 3D\2112nn-15-1002-R00--EjeHuecoPortacorona = EJH
+03 Diseno 3D\2112nn-15-1003-R00--CasquilloReductor = CAS
+03 Diseno 3D\2112nn-15-1004-R00--TapaPortarrodamiento = TAP
+03 Diseno 3D\2112nn-15-1005-R00--CuerpoUnidadDeGiro = CUE, ROD, LAI, D_COR_Ext, B_COR, D_SIN_Ext, A_SIN_COR
+03 Diseno 3D\2112nn-15-1006-R00--CasquilloSeparador = SEP
+04 Componentes\03 Transmision\2112nn-15-1009-R00--Corona = COR, SIN
+04 Componentes\03 Transmision\2112nn-15-1010-R00--TornilloSinfin = SIN, M_COR

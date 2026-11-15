@@ -1,0 +1,48 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (0.00,1.65) {Acoplar\\la pieza};
+  \node[combcaja] (c0r0) at (0.00,0.00) {Base magnética de alta fuerza};
+  \node[combcaja] (c0r1) at (0.00,-1.75) {Fijación temporal por soldadura};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (3.90,1.65) {Transformar y\\transmitir energía};
+  \node[combcaja] (c1r0) at (3.90,0.00) {Motorreductor monofásico};
+  \node[combcaja] (c1r1) at (3.90,-1.75) {Motor AC con correa dentada};
+  \node[combcaja] (c1r2) at (3.90,-3.50) {Servomotor con reductor planetario};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (7.80,1.65) {Sujetar la\\herramienta};
+  \node[combcaja] (c2r0) at (7.80,0.00) {Bloque con asiento ranurado};
+  \node[combcaja] (c2r1) at (7.80,-1.75) {Cabezal de arrastre con chavetas};
+  \node[combcaja] (c2r2) at (7.80,-3.50) {Brida rígida con pernos axiales};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (11.70,1.65) {Transportar material\\de soldadura};
+  \node[combcaja] (c3r0) at (11.70,0.00) {Cable-manguera (\textit{conduit})};
+  \node[combcaja] (c3r1) at (11.70,-1.75) {Alimentador sobre la máquina};
+  \node[combcaja] (c3r2) at (11.70,-3.50) {Cadena portacables};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (15.60,1.65) {Controlar velocidad\\y alcance};
+  \node[combcaja] (c4r0) at (15.60,0.00) {PLC con HMI táctil};
+  \node[combcaja] (c4r1) at (15.60,-1.75) {Variador de frecuencia (VFD)};
+  \node[combcaja] (c4r2) at (15.60,-3.50) {Microcontrolador con encoder};
+  \draw[line width=0.6pt] (-1.75,0.8) -- (17.35,0.8);
+  \draw[line width=0.6pt] (1.95,2.5) -- (1.95,-4.3);
+  \draw[line width=0.6pt] (5.85,2.5) -- (5.85,-4.3);
+  \draw[line width=0.6pt] (9.75,2.5) -- (9.75,-4.3);
+  \draw[line width=0.6pt] (13.65,2.5) -- (13.65,-4.3);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c0r1.east) -- ([yshift=0.32cm]c1r0.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c1r0.east) -- ([yshift=0.32cm]c2r2.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c2r2.east) -- ([yshift=0.32cm]c3r2.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c3r2.east) -- ([yshift=0.32cm]c4r1.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c0r0.east) -- ([yshift=0.16cm]c1r1.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c1r1.east) -- ([yshift=0.16cm]c2r0.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c2r0.east) -- ([yshift=0.16cm]c3r0.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c3r0.east) -- ([yshift=0.16cm]c4r2.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c0r0.east) -- ([yshift=0.00cm]c1r2.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c1r2.east) -- ([yshift=0.00cm]c2r0.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c2r0.east) -- ([yshift=0.00cm]c3r1.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c3r1.east) -- ([yshift=0.00cm]c4r0.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c0r1.east) -- ([yshift=-0.16cm]c1r1.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c1r1.east) -- ([yshift=-0.16cm]c2r1.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c2r1.east) -- ([yshift=-0.16cm]c3r0.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c3r0.east) -- ([yshift=-0.16cm]c4r0.west);
+  \node[font=\small\itshape] at (7.8,-4.8) {Combinaciones teóricas: $2 \times 3 \times 3 \times 3 \times 3 = 162$};
+  \draw[line width=0.7pt] (1.60,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto A};
+  \draw[line width=0.7pt, dashed] (5.20,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto B};
+  \draw[line width=0.9pt, densely dotted] (8.80,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto C};
+  \draw[line width=0.7pt, dash dot] (12.40,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto D};
+\end{tikzpicture}}

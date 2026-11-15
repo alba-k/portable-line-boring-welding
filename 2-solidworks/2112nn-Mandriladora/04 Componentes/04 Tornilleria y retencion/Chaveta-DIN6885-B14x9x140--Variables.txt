@@ -1,0 +1,22 @@
+"T_ROD" = 25 'Ancho total del rodamiento de rodillos conicos 32014 (6014 = 20)
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"L_EJH_Reten" = 20 'Longitud de la zona del reten en cada extremo
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten" 'Longitud de cada tramo de rodamiento (dos extremos)
+"L_EJH_Collar" = 8 'Ancho del collar de tope
+"L_EJH_TramoCor" = "B_COR" + "L_SEP" 'Longitud del asiento de corona y separador
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud total del eje hueco
+"B_EJH_Chavetero" = 14 'Ancho del chavetero interno pasante (chaveta de guia DIN 6885 14x9)
+"L_EJH_ChavArr" = "L_EJH_Total" 'Largo de la chaveta de arrastre fija en el agujero del eje hueco (DIN 6885 14x9, todo el largo)
+"H_EJH_ChavArr" = 9 'Alto de la chaveta de arrastre fija (DIN 6885 14x9); sobresale hacia adentro del agujero D50
+"C_ARR" = 0.4 'Chaflan a 45 grados de las aristas de la chaveta de arrastre (DIN 6885 14x9: 0.4 a 0.6)
+"D_ARR_Paso" = 5.5 'Agujero pasante del tornillo M5 en la chaveta de arrastre (catalogo DIN 6885 forma F)
+"D_ARR_Caja" = 10 'Diametro de la caja para la cabeza del tornillo DIN 7984 M5 (catalogo DIN 6885 forma F)
+"H_ARR_Caja" = 4.1 'Profundidad de la caja para la cabeza baja DIN 7984 M5 (k = 3.5; la cabeza queda 0.6 bajo la cara)
+"D_ARR_Extractor" = 5 'Rosca M5 pasante en la chaveta para el tornillo extractor
+"X_ARR_Torn1" = "L_EJH_TramoRod" + "L_EJH_Collar" / 2 'Tornillo 1 medido desde el extremo del lado del collar (centro del collar, pared 13.2)
+"X_ARR_Torn2" = "L_EJH_TramoRod" + "L_EJH_Collar" + 32 'Tornillo 2 en el asiento de la corona (propuesta, pared 8.7)
+"X_ARR_Extractor" = ("X_ARR_Torn1" + "X_ARR_Torn2") / 2 'Rosca del extractor, entre los dos tornillos
+"D_ARR_TaladroEje" = 4.2 'Broca para la rosca M5 en la pared del eje hueco
+"L_ARR_RoscaEje" = 6 'Profundidad util de la rosca M5 en el eje (ciega, no atraviesa)
+"L_ARR_TaladroEje" = 7.5 'Profundidad del taladro D4.2 en el eje; en el asiento de corona quedan 1.2 de pared

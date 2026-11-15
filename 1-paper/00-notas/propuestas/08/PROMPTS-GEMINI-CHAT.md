@@ -59,13 +59,15 @@ Vista isométrica de un tramo del brazo de una retroexcavadora (viga de sección
 
 - [ ] Guardada como `alt-s1-4.png`
 
-### S1.5 Fijación temporal por soldadura → `alt-s1-5.png`
+### S1.5 Fijación temporal por soldadura → `alt-s1-5.png` (REHACER 04-11-2026: soporte de brazos soldados, como en el video TDG50)
+
+Adjunta como referencia `referencias-s1/ref-s1-5-soporte-soldado.jpg` (y, si ayuda, `ref-s1-5-soporte-y-centrador.jpg`).
 
 ```
-Vista isométrica de la oreja. Alrededor del agujero, sobre la cara lateral, hay cuatro patines pequeños de acero (bloques rectangulares de unos 60 x 40 x 12 mm) unidos a la oreja con cordones cortos de soldadura de punteado, dibujados con su textura ondulada característica. Sobre los patines se atornilla una placa cuadrada portarrodamiento con cuatro ranuras alargadas en diagonal; en el centro, un rodamiento por el que pasa una barra cilíndrica larga. Numeración: 1 oreja, 2 patines, 3 cordones de punteado, 4 placa con ranuras, 5 barra. Color de acento: naranja. Números del 1 al 5.
+Vista isométrica de la oreja. Frente a su cara lateral hay un soporte compacto de acero que aloja un rodamiento de brida de cuatro tornillos, concéntrico con el agujero; por el rodamiento pasa una barra cilíndrica larga. Del soporte salen tres brazos con espárragos roscados y tuercas de ajuste, cuyos pies se apoyan en la cara de la oreja alrededor del agujero y están unidos a ella con cordones cortos de soldadura de punteado, dibujados con su textura ondulada característica. Usa la foto adjunta solo como referencia de la forma; dibújalo como croquis. Numeración: 1 oreja, 2 soporte con rodamiento, 3 brazos con espárragos, 4 cordones de punteado, 5 barra. Color de acento: naranja. Números del 1 al 5.
 ```
 
-- [ ] Guardada como `alt-s1-5.png`
+- [x] Guardada como `alt-s1-5.png` (04-11-2026, versión soporte de brazos soldados)
 
 ### S1.6 Mandril hidráulico expansible → `alt-s1-6.png`
 

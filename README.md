@@ -61,6 +61,7 @@ Equipo: Mauri Yeison Alba Rodríguez y Julio Constantino Sandi Vargas.
 | Carpeta o archivo | Contenido |
 |---|---|
 | `README.md` | Este archivo (estado del proyecto y estructura). |
+| `GUIA-JULIO.md` | Guía para Julio: carpetas, codificación de planos, variables y cómo trabajar con Git y SolidWorks 2025. |
 | `00-notas/` | Notas generales: `CONTEXTO_1_Soldadura_IMT211.md`, `HISTORIAL-CAMBIOS.md` (resumen de todo lo hecho) y `MEJORAS.md` (registro técnico). |
 | `1-paper/` | Solo el informe. `Mandriladora.tex` es el documento principal (LaTeX, IEEEtran) y se compila con `compilar-y-guardar-version.bat`. |
 | `1-paper/00-resumen` … `15-conclusiones-recomendaciones` | Una carpeta por sección: texto en `.txt`, `referencias.bib` y `recursos/` con las figuras. |

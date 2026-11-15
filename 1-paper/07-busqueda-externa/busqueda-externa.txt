@@ -30,7 +30,7 @@ Esta secuencia aparece en la patente US~7\,020\,942~B2 \cite{busqext-US7020942},
     \label{fig:patente-us7020942}
 \end{figure}
 
-La patente de York es el antecedente más cercano al concepto seleccionado en este trabajo, porque combina la fijación por collares soldados de forma temporal con accionamientos separados para la rotación y el avance.
+La patente de York es el antecedente más cercano al accionamiento del concepto seleccionado, porque combina la fijación por collares soldados de forma temporal con accionamientos separados para la rotación y el avance. La disposición de la máquina (soportes soldados en ambas orejas, centrador rápido y unidad motriz en un extremo de la barra) toma como referencia la mandriladora TDG50 (Tabla~\ref{tab:benchmarking_comercial} y Figura~\ref{fig:tdg50}).
 
 \subsection{Equipos comerciales (\textit{benchmarking})}
 La Tabla~\ref{tab:benchmarking_comercial} resume los datos técnicos publicados por los fabricantes. Se incluyen equipos de mandrinado, unidades de recargue que se acoplan a la barra y equipos que integran ambas funciones.
@@ -38,7 +38,7 @@ La Tabla~\ref{tab:benchmarking_comercial} resume los datos técnicos publicados 
 \begin{table}[H]
     \centering
     \footnotesize
-    \caption{Equipos comerciales de referencia para el mandrinado y el recargue de alojamientos, frente al diseño propuesto. Fuente: catálogos y páginas de los fabricantes.}
+    \caption{Equipos comerciales de referencia para el mandrinado y el recargue de alojamientos. Fuente: catálogos y páginas de los fabricantes.}
     \label{tab:benchmarking_comercial}
     \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X @{}}
         \toprule
@@ -57,13 +57,20 @@ La Tabla~\ref{tab:benchmarking_comercial} resume los datos técnicos publicados 
         Sir Meccanica WS1 Plus (Italia) \cite{busqext-SirMeccanicaWS1Plus} & Mandrinado Ø22--180\,mm; recargue Ø25--250\,mm & Ø35\,mm (kit de Ø20) & Dos motores; 110--230\,V & Mandrina y recarga con un solo centrado; avance axial ilimitado; unidad motriz de 20\,kg \cite{busqext-SirMeccanicaWS, busqext-SirMeccanicaCatalogo}. \\
         \addlinespace
         Maucotools LBM250 Dual System (Italia) \cite{busqext-MaucotoolsLBM, busqext-MaucotoolsGuia, busqext-MaucotoolsVideo} & Mandrinado Ø42--250\,mm; recargue interior Ø32--250\,mm & Ø20 y Ø40\,mm & 1,8\,kW; 54--126 y 180--423\,rpm & Módulos de rotación y de avance de unos 17\,kg cada uno; clase H7 en obra; montaje de unos 14\,min en un caso documentado. \\
-        \midrule
-        \textbf{Diseño propuesto} & Ø30--150\,mm & Ø35\,mm (familia Ø25) & 0,75\,kW; 10--193\,rpm (mandrinado) y 0,3--3,2\,rpm (recargue) & Fijación por patines soldables; módulos de hasta 15\,kg; máquina montada de hasta 35\,kg (Sección~\ref{sec:cad}). \\
+        \addlinespace
+        DTH/Joysung TDG50 Plus (China) \cite{busqext-ProlineTDG50, busqext-ProlineTDG50Web, busqext-ProlineTDG50POS} & Ø55--350\,mm (Ø38--120 con barra de Ø35) & Ø50\,mm (opción Ø35) & 1,8\,kW; 230\,V; avance mecánico 0--0,5\,mm/rev & Centrador rápido; soportes soldados en ambas orejas; caja motriz con husillo y topes en un extremo; carrera de 280\,mm; cabezal de refrentado opcional. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-De la comparación se desprende que el rango de diámetros, el diámetro de la barra y la potencia del diseño propuesto se encuentran dentro de los valores de los equipos comerciales de tamaño similar (CLIMAX BB3000, Sir Meccanica WS1 Plus y Maucotools LBM250), y que la masa por módulo especificada es comparable con la de sus unidades motrices (15,9 a 20\,kg). Los equipos de recargue comerciales emplean el proceso MIG con alimentación continua de alambre, mientras que la encuesta de este trabajo indica que el proceso más usado en los talleres locales es GTAW (Tabla~\ref{tab:necesidades}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{07-busqueda-externa/recursos/tdg50-render.png}
+    \caption{Mandriladora en línea TDG50 montada sobre una pieza de dos orejas: un soporte en cada oreja, barra pasante y unidad motriz con husillo de avance en un extremo. Fuente: \cite{busqext-DTHTDG50Video}.}
+    \label{fig:tdg50}
+\end{figure}
+
+De estos equipos, se toma como modelo de diseño la mandriladora TDG50 (Figura~\ref{fig:tdg50}), a la que se integra el recargue por soldadura; su mecanismo se detalla en la Sección~\ref{sec:cad}. Los equipos de recargue comerciales emplean el proceso MIG con alimentación continua de alambre, mientras que la encuesta de este trabajo indica que el proceso más usado en los talleres locales es GTAW (Tabla~\ref{tab:necesidades}). Por ello, el diseño especifica GMAW con alambre continuo, que permite automatizar el aporte (Sección~5.2).
 
 \subsection{Trabajos académicos}
 \begin{itemize}
@@ -100,18 +107,24 @@ La pasada de acabado adoptada en el análisis estructural, $a_p = 0{,}2$\,mm (ca
         n = \frac{1000\, V_c}{\pi\, D}
         \label{eq:velocidad-giro}
     \end{equation}
-    Con $V_c$ constante, el rango de Ø30 a 150\,mm exige una relación de velocidades de 5:1 \cite{busqext-Alarcon2021}. Los equipos comerciales trabajan con avances de mandrinado de 0 a 0,46\,mm/rev \cite{busqext-ClimaxBB3000, busqext-ClimaxBB5000}.
-    \item \textbf{Paso de recargue.} El cabezal BW3000 deposita el cordón con un paso regulable de 1,0 a 5,6\,mm por vuelta \cite{busqext-ClimaxBW3000}, lo que respalda la especificación de 1 a 5\,mm/rev.
-    \item \textbf{Aporte térmico.} El aporte térmico se rige por la Ecuación~\eqref{eq:aporte-termico}. Como la velocidad tangencial del arco es proporcional al radio, la velocidad de giro en el recargue debe ajustarse de forma inversamente proporcional al diámetro para mantener constante el aporte térmico \cite{antec-Kou2020, busqext-ASM6A-2011}.
+    Con $V_c$ constante, el rango de Ø30 a 150\,mm exige una relación de velocidades de 5:1 \cite{busqext-Alarcon2021}. Los equipos comerciales trabajan con avances de mandrinado de 0 a 0,46\,mm/rev \cite{busqext-ClimaxBB3000, busqext-ClimaxBB5000}, y la TDG50, con un avance mecánico de 0 a 0,5\,mm/rev \cite{busqext-ProlineTDG50Web}.
+    \item \textbf{Paso de recargue.} El cabezal BW3000 deposita el cordón con un paso regulable de 1,0 a 5,6\,mm por vuelta \cite{busqext-ClimaxBW3000}, lo que respalda la especificación de 1 a 5\,mm/rev. Este paso supera el avance máximo de la TDG50 (0,5\,mm/rev), por lo que el avance del recargue requiere un accionamiento propio, independiente del giro.
+    \item \textbf{Aporte térmico.} El aporte térmico se rige por la Ecuación~\eqref{eq:aporte-termico}. Como la velocidad tangencial del arco es proporcional al radio, la velocidad de giro en el recargue debe ajustarse de forma inversamente proporcional al diámetro para mantener constante el aporte térmico \cite{antec-Kou2020, busqext-ASM6A-2011}:
+    \begin{equation}
+        n_r = \frac{v_s}{\pi\, D}
+        \label{eq:giro-recargue}
+    \end{equation}
+    donde $n_r$ es la velocidad de giro en el recargue (rpm) y $v_s$ la velocidad de soldeo (mm/min). Con $v_s$ de 150 a 300\,mm/min y diámetros de 150 a 30\,mm, se obtiene un giro de 0,3 a 3,2\,rpm (Tabla~\ref{tab:especificaciones}), unas cien veces menor que el del mandrinado.
 \end{itemize}
 
 \subsection{Implicaciones para el diseño}
-La búsqueda externa deja seis lecciones que orientan el diseño de detalle:
+La búsqueda externa deja siete lecciones que orientan el diseño de detalle:
 \begin{itemize}
     \item \textbf{Rotación y avance independientes.} Las patentes US~4\,932\,814 y US~6\,295\,707~B1 y los equipos CLIMAX separan la rotación de la barra y el avance axial en dos accionamientos \cite{busqext-US4932814, busqext-US6295707, busqext-ClimaxBB3000}. Esto permite fijar el paso del recargue con independencia de la velocidad de giro.
     \item \textbf{Velocidades de giro muy distintas para cortar y para soldar.} El recargue se realiza con una unidad de baja velocidad acoplada a la barra (CLIMAX BW3000, York 830) \cite{busqext-ClimaxBW3000, busqext-YorkMT}. Las dos operaciones exigen regímenes que difieren en dos órdenes de magnitud, por lo que el accionamiento debe contemplar una configuración específica para el recargue.
     \item \textbf{Soportes autoalineables fijados por soldadura temporal.} Los soportes con rótula admiten hasta 5° de desalineación \cite{busqext-ClimaxBB3000}, y tanto CLIMAX como la patente de York fijan los soportes con placas o collares punteados sobre la pieza \cite{busqext-US4932814}. Esta práctica respalda la fijación temporal por soldadura del concepto seleccionado.
-    \item \textbf{Paso de corriente y gas sin torsión de las mangueras.} La antorcha gira con la barra, por lo que se requiere un colector rotativo para la corriente y el gas \cite{busqext-ClimaxBoreWelding}.
+    \item \textbf{Centrado de la barra antes de fijar los soportes.} En la TDG50, un centrador rápido ubica la barra en el eje del alojamiento antes de puntear los soportes, y se retira una vez fijados \cite{busqext-DTHTDG50Video}. Así, la posición de los soportes reproduce el eje de la barra.
+    \item \textbf{Paso de corriente y gas sin torsión de las mangueras.} La antorcha gira con la barra, por lo que se requiere un colector rotativo para la corriente y el gas \cite{busqext-ClimaxBoreWelding}, ubicado en el extremo de la barra del lado de la unidad motriz.
     \item \textbf{Barra principal y kit para alojamientos pequeños.} Los equipos de tamaño similar usan barras de Ø31,8 a Ø40\,mm y un kit de barra delgada (Ø20\,mm) para los diámetros menores \cite{busqext-ClimaxBB3000, busqext-SirMeccanicaWS1Plus, busqext-MaucotoolsGuia}, lo que coincide con la barra de Ø35\,mm y la familia de Ø25\,mm del diseño propuesto.
     \item \textbf{Masa por módulo.} Las unidades motrices comerciales pesan de 15,9 a 20\,kg \cite{busqext-ClimaxBB3000, busqext-SirMeccanicaWS1Plus, busqext-MaucotoolsGuia}, por lo que la especificación de 15\,kg por módulo es exigente pero alcanzable.
 \end{itemize}

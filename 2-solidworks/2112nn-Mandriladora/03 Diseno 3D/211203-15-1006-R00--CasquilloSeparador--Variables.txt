@@ -1,0 +1,10 @@
+"D_COR_Agujero" = 75 'Diametro del agujero de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"D_EJH_Collar" = 84 'Diametro del collar de tope de la corona (lado rodamiento escalonado a D_EJH_ApoyoRod)
+"D_EJH_AsientoCor" = "D_COR_Agujero" 'Diametro del asiento de la corona (h6)
+"D_SEP_Ext" = "D_EJH_Collar" 'Diametro exterior del casquillo separador
+"D_SEP_Int" = "D_EJH_AsientoCor" 'Diametro interior del casquillo separador (H7)
+"C_SEP_Arista" = 0.5 'Chaflan de las aristas del casquillo separador a 45 grados
+"D_EJH_ApoyoRod" = 78 'Diametro maximo de apoyo del cono del rodamiento (db = 78, Timken 32014X)
+"C_SEP_LadoRod" = ("D_SEP_Ext" - "D_EJH_ApoyoRod") / 2 'Chaflan a 45 grados del separador en la cara del rodamiento (=3); deja apoyo hasta D78
+"L_SEP_EscalonRod" = 3 'Largo del escalon D_EJH_ApoyoRod (D78) del separador, lado rodamiento; el resto queda en D_SEP_Ext

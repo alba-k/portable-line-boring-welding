@@ -1,7 +1,17 @@
 \section{Exploración sistemática}
 \label{sec:exploracion}
+% Árboles y tabla de combinación con el estilo de las diapositivas (Ulrich). Código generado con 00-notas/propuestas/09/generar_09_tikz.py
+\usetikzlibrary{calc,shadows}
+\tikzset{
+  arbnodo/.style={circle, draw, line width=0.6pt, fill=white, minimum size=3.2mm, inner sep=0pt},
+  arbrama/.style={line width=0.5pt},
+  arbtacha/.style={line width=1pt},
+  combcaja/.style={draw, line width=0.7pt, fill=white, text width=2.6cm, align=center, minimum height=1.15cm,
+                   font=\footnotesize, execute at begin node={\hyphenpenalty=10000},
+                   double copy shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, fill=gray!45, draw=none}},
+}
 \subsection{Árbol de clasificación de conceptos}
-A continuación se analizan las soluciones descartadas (resaltadas en rojo en los diagramas) para cada subfunción del sistema. En cada caso se incluye el diagrama, el objetivo buscado y la justificación técnica del descarte.
+A continuación se analizan las soluciones descartadas (ramas tachadas en los árboles) para cada subfunción del sistema. En cada caso se incluye el diagrama, el objetivo buscado y la justificación técnica del descarte.
 
 \subsubsection{Acoplar la pieza con la máquina}
 
@@ -9,8 +19,45 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{09-exploracion-sistematica/recursos/subfuncion1.png}
-    \caption{Árbol de clasificación de la subfunción «acoplar la pieza con la máquina»; en rojo, las alternativas descartadas. Fuente: Elaboración propia.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \node[arbnodo] (R) at (0,0) {};
+  \node[anchor=east, align=right, font=\small\bfseries] at (R.west) {Acoplar la pieza\\con la máquina};
+  \node[arbnodo] (C0) at (4.2,2.055) {};
+  \draw[arbrama] (R) -- (C0);
+  \draw[arbtacha] ($(R)!0.45!(C0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_0) at (8.0,2.675) {};
+  \draw[arbrama] (C0) -- (L0_0);
+  \node[anchor=west, font=\footnotesize] at (L0_0.east) {Brida de sujeción con pernos};
+  \node[arbnodo] (L0_1) at (8.0,2.055) {};
+  \draw[arbrama] (C0) -- (L0_1);
+  \node[anchor=west, font=\footnotesize] at (L0_1.east) {Cadena o correa de tensado};
+  \node[arbnodo] (L0_2) at (8.0,1.435) {};
+  \draw[arbrama] (C0) -- (L0_2);
+  \node[anchor=west, font=\footnotesize] at (L0_2.east) {Mandril hidráulico expansible};
+  \node[arbnodo] (C1) at (4.2,0.065) {};
+  \draw[arbrama] (R) -- (C1);
+  \node[arbnodo] (L1_0) at (8.0,0.065) {};
+  \draw[arbrama] (C1) -- (L1_0);
+  \node[anchor=west, font=\footnotesize] at (L1_0.east) {Base magnética de alta fuerza};
+  \node[arbnodo] (C2) at (4.2,-1.305) {};
+  \draw[arbrama] (R) -- (C2);
+  \draw[arbtacha] ($(R)!0.45!(C2)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L2_0) at (8.0,-1.305) {};
+  \draw[arbrama] (C2) -- (L2_0);
+  \node[anchor=west, font=\footnotesize] at (L2_0.east) {Pegamento epóxico estructural};
+  \node[arbnodo] (C3) at (4.2,-2.675) {};
+  \draw[arbrama] (R) -- (C3);
+  \node[arbnodo] (L3_0) at (8.0,-2.675) {};
+  \draw[arbrama] (C3) -- (L3_0);
+  \node[anchor=west, font=\footnotesize] at (L3_0.east) {Fijación temporal por soldadura};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C0.north) {Unión mecánica};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C1.north) {Unión magnética};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C2.north) {Unión adhesiva};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C3.north) {Unión soldada};
+\end{tikzpicture}}
+\par\smallskip{\footnotesize \tikz[baseline=-0.6ex]{\draw[line width=0.5pt] (0,0) -- (0.9,0); \draw[line width=1pt] (0.33,-0.18) -- ++(0.24,0.36);} rama tachada: alternativa descartada}
+    \caption{Árbol de clasificación de la subfunción «acoplar la pieza con la máquina»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
@@ -31,19 +78,57 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{09-exploracion-sistematica/recursos/subfuncion2.png}
-    \caption{Árbol de clasificación de la subfunción «transformación y transmisión de energía»; en rojo, las alternativas descartadas. Fuente: Elaboración propia.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \node[arbnodo] (R) at (0,0) {};
+  \node[anchor=east, align=right, font=\small\bfseries] at (R.west) {Transformar y\\transmitir energía};
+  \node[arbnodo] (C0) at (4.2,2.675) {};
+  \draw[arbrama] (R) -- (C0);
+  \draw[arbtacha] ($(R)!0.45!(C0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_0) at (8.0,2.675) {};
+  \draw[arbrama] (C0) -- (L0_0);
+  \node[anchor=west, font=\footnotesize] at (L0_0.east) {Motor de combustión con cadena};
+  \node[arbnodo] (C1) at (4.2,1.305) {};
+  \draw[arbrama] (R) -- (C1);
+  \draw[arbtacha] ($(R)!0.45!(C1)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L1_0) at (8.0,1.305) {};
+  \draw[arbrama] (C1) -- (L1_0);
+  \node[anchor=west, font=\footnotesize] at (L1_0.east) {Pedales accionados por el operador};
+  \node[arbnodo] (C2) at (4.2,-0.685) {};
+  \draw[arbrama] (R) -- (C2);
+  \node[arbnodo] (L2_0) at (8.0,-0.065) {};
+  \draw[arbrama] (C2) -- (L2_0);
+  \node[anchor=west, font=\footnotesize] at (L2_0.east) {Motorreductor eléctrico monofásico};
+  \node[arbnodo] (L2_1) at (8.0,-0.685) {};
+  \draw[arbrama] (C2) -- (L2_1);
+  \node[anchor=west, font=\footnotesize] at (L2_1.east) {Servomotor con reductor planetario};
+  \node[arbnodo] (L2_2) at (8.0,-1.305) {};
+  \draw[arbrama] (C2) -- (L2_2);
+  \node[anchor=west, font=\footnotesize] at (L2_2.east) {Motor paso a paso con tornillo sin fin};
+  \draw[arbtacha] ($(C2)!0.7!(L2_2)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (C3) at (4.2,-2.675) {};
+  \draw[arbrama] (R) -- (C3);
+  \node[arbnodo] (L3_0) at (8.0,-2.675) {};
+  \draw[arbrama] (C3) -- (L3_0);
+  \node[anchor=west, font=\footnotesize] at (L3_0.east) {Motor AC con correa dentada};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C0.north) {Combustión};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C1.north) {Muscular};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C2.north) {Eléctrica con engranajes};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C3.north) {Eléctrica con transmisión flexible};
+\end{tikzpicture}}
+\par\smallskip{\footnotesize \tikz[baseline=-0.6ex]{\draw[line width=0.5pt] (0,0) -- (0.9,0); \draw[line width=1pt] (0.33,-0.18) -- ++(0.24,0.36);} rama tachada: alternativa descartada}
+    \caption{Árbol de clasificación de la subfunción «transformación y transmisión de energía»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Servomotor con reductor planetario:} Se descarta principalmente por su elevado costo económico, superando el presupuesto requerido para las necesidades del sistema.
-
-    \item \textbf{Motor paso a paso con tornillo sin fin:} Se descarta porque entrega un torque limitado que resulta insuficiente para soportar cortes pesados durante el mecanizado.
+    \item \textbf{Motor paso a paso con tornillo sin fin:} Se descarta para el giro de la barra porque entrega un torque limitado que resulta insuficiente para soportar cortes pesados durante el mecanizado. Se conserva, en cambio, para el avance axial, donde la carga es pequeña (Sección~\ref{sec:busqueda-externa}).
 
     \item \textbf{Pedales accionados por el operador:} Se descarta ya que depende del esfuerzo muscular humano, lo cual genera velocidad e intensidad inestables y no cumple con el uso de energía eléctrica.
 
     \item \textbf{Motor de combustión interna con cadena:} Se descarta debido a que no utiliza energía eléctrica (requiere combustible) y genera emisiones indeseadas junto con vibraciones en espacios cerrados.
 \end{itemize}
+
+Se conservan el motorreductor eléctrico, el motor AC con correa dentada y el servomotor con reductor planetario. Este último se mantiene pese a su mayor costo porque regula la velocidad en un rango amplio con par constante a baja velocidad y es compacto; además, existen versiones con motor sin escobillas (BLDC) y driver de entrada monofásica de 220\,V \cite{explor-OrientalBMU}.
 
 \vspace{0.5cm}
 
@@ -53,8 +138,42 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{09-exploracion-sistematica/recursos/subfuncion3.png}
-    \caption{Árbol de clasificación de la subfunción «sujeción de herramienta»; en rojo, las alternativas descartadas. Fuente: Elaboración propia.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \node[arbnodo] (R) at (0,0) {};
+  \node[anchor=east, align=right, font=\small\bfseries] at (R.west) {Sujetar la\\herramienta};
+  \node[arbnodo] (C0) at (4.2,1.990) {};
+  \draw[arbrama] (R) -- (C0);
+  \draw[arbtacha] ($(R)!0.45!(C0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_0) at (8.0,2.300) {};
+  \draw[arbrama] (C0) -- (L0_0);
+  \node[anchor=west, font=\footnotesize] at (L0_0.east) {Portabrocas de tres mordazas};
+  \node[arbnodo] (L0_1) at (8.0,1.680) {};
+  \draw[arbrama] (C0) -- (L0_1);
+  \node[anchor=west, font=\footnotesize] at (L0_1.east) {Portapinzas de alta rigidez};
+  \node[arbnodo] (C1) at (4.2,0.310) {};
+  \draw[arbrama] (R) -- (C1);
+  \draw[arbtacha] ($(R)!0.45!(C1)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L1_0) at (8.0,0.310) {};
+  \draw[arbrama] (C1) -- (L1_0);
+  \node[anchor=west, font=\footnotesize] at (L1_0.east) {Acoplamiento elástico de garras};
+  \node[arbnodo] (C2) at (4.2,-1.680) {};
+  \draw[arbrama] (R) -- (C2);
+  \node[arbnodo] (L2_0) at (8.0,-1.060) {};
+  \draw[arbrama] (C2) -- (L2_0);
+  \node[anchor=west, font=\footnotesize] at (L2_0.east) {Asiento transversal en la barra};
+  \node[arbnodo] (L2_1) at (8.0,-1.680) {};
+  \draw[arbrama] (C2) -- (L2_1);
+  \node[anchor=west, font=\footnotesize] at (L2_1.east) {Cabezal de arrastre con chavetas};
+  \node[arbnodo] (L2_2) at (8.0,-2.300) {};
+  \draw[arbrama] (C2) -- (L2_2);
+  \node[anchor=west, font=\footnotesize] at (L2_2.east) {Brida rígida con pernos axiales};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C0.north) {Sujeción por rozamiento};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C1.north) {Unión elástica};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C2.north) {Bloqueo positivo (por forma)};
+\end{tikzpicture}}
+\par\smallskip{\footnotesize \tikz[baseline=-0.6ex]{\draw[line width=0.5pt] (0,0) -- (0.9,0); \draw[line width=1pt] (0.33,-0.18) -- ++(0.24,0.36);} rama tachada: alternativa descartada}
+    \caption{Árbol de clasificación de la subfunción «sujeción de herramienta»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
@@ -73,8 +192,43 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{09-exploracion-sistematica/recursos/subfuncion4.png}
-    \caption{Árbol de clasificación de la subfunción «transportar material para soldadura»; en rojo, las alternativas descartadas. Fuente: Elaboración propia.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \node[arbnodo] (R) at (0,0) {};
+  \node[anchor=east, align=right, font=\small\bfseries] at (R.west) {Transportar material\\para soldadura};
+  \node[arbnodo] (C0) at (4.2,1.680) {};
+  \draw[arbrama] (R) -- (C0);
+  \node[arbnodo] (L0_0) at (8.0,2.300) {};
+  \draw[arbrama] (C0) -- (L0_0);
+  \node[anchor=west, font=\footnotesize] at (L0_0.east) {Transporte neumático del alambre};
+  \draw[arbtacha] ($(C0)!0.7!(L0_0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_1) at (8.0,1.680) {};
+  \draw[arbrama] (C0) -- (L0_1);
+  \node[anchor=west, font=\footnotesize] at (L0_1.east) {Alimentación manual del alambre};
+  \draw[arbtacha] ($(C0)!0.7!(L0_1)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_2) at (8.0,1.060) {};
+  \draw[arbrama] (C0) -- (L0_2);
+  \node[anchor=west, font=\footnotesize] at (L0_2.east) {Alimentador sobre la máquina};
+  \node[arbnodo] (C1) at (4.2,-0.620) {};
+  \draw[arbrama] (R) -- (C1);
+  \node[arbnodo] (L1_0) at (8.0,-0.310) {};
+  \draw[arbrama] (C1) -- (L1_0);
+  \node[anchor=west, font=\footnotesize] at (L1_0.east) {Cable-manguera flexible (\textit{conduit})};
+  \node[arbnodo] (L1_1) at (8.0,-0.930) {};
+  \draw[arbrama] (C1) -- (L1_1);
+  \node[anchor=west, font=\footnotesize] at (L1_1.east) {Mangueras independientes con resorte};
+  \draw[arbtacha] ($(C1)!0.7!(L1_1)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (C2) at (4.2,-2.300) {};
+  \draw[arbrama] (R) -- (C2);
+  \node[arbnodo] (L2_0) at (8.0,-2.300) {};
+  \draw[arbrama] (C2) -- (L2_0);
+  \node[anchor=west, font=\footnotesize] at (L2_0.east) {Cadena portacables articulada};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C0.north) {Impulsión del alambre};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C1.north) {Conducción de las líneas};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C2.north) {Guiado del movimiento};
+\end{tikzpicture}}
+\par\smallskip{\footnotesize \tikz[baseline=-0.6ex]{\draw[line width=0.5pt] (0,0) -- (0.9,0); \draw[line width=1pt] (0.33,-0.18) -- ++(0.24,0.36);} rama tachada: alternativa descartada}
+    \caption{Árbol de clasificación de la subfunción «transportar material para soldadura»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
@@ -93,12 +247,46 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{09-exploracion-sistematica/recursos/subfuncion5.png}
-    \caption{Árbol de clasificación de la subfunción «controlar velocidad y alcance»; en rojo, las alternativas descartadas. Fuente: Elaboración propia.}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \node[arbnodo] (R) at (0,0) {};
+  \node[anchor=east, align=right, font=\small\bfseries] at (R.west) {Controlar velocidad\\y alcance};
+  \node[arbnodo] (C0) at (4.2,1.990) {};
+  \draw[arbrama] (R) -- (C0);
+  \draw[arbtacha] ($(R)!0.45!(C0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L0_0) at (8.0,2.300) {};
+  \draw[arbrama] (C0) -- (L0_0);
+  \node[anchor=west, font=\footnotesize] at (L0_0.east) {Estimación visual del operador};
+  \node[arbnodo] (L0_1) at (8.0,1.680) {};
+  \draw[arbrama] (C0) -- (L0_1);
+  \node[anchor=west, font=\footnotesize] at (L0_1.east) {Comandos de voz sin retroalimentación};
+  \node[arbnodo] (C1) at (4.2,-0.000) {};
+  \draw[arbrama] (R) -- (C1);
+  \node[arbnodo] (L1_0) at (8.0,0.310) {};
+  \draw[arbrama] (C1) -- (L1_0);
+  \node[anchor=west, font=\footnotesize] at (L1_0.east) {Finales de carrera y potenciómetro};
+  \draw[arbtacha] ($(C1)!0.7!(L1_0)+(-0.12,-0.2)$) -- ++(0.24,0.4);
+  \node[arbnodo] (L1_1) at (8.0,-0.310) {};
+  \draw[arbrama] (C1) -- (L1_1);
+  \node[anchor=west, font=\footnotesize] at (L1_1.east) {Variador de frecuencia (VFD)};
+  \node[arbnodo] (C2) at (4.2,-1.990) {};
+  \draw[arbrama] (R) -- (C2);
+  \node[arbnodo] (L2_0) at (8.0,-1.680) {};
+  \draw[arbrama] (C2) -- (L2_0);
+  \node[anchor=west, font=\footnotesize] at (L2_0.east) {PLC con HMI táctil};
+  \node[arbnodo] (L2_1) at (8.0,-2.300) {};
+  \draw[arbrama] (C2) -- (L2_1);
+  \node[anchor=west, font=\footnotesize] at (L2_1.east) {Microcontrolador con encoder};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C0.north) {Control por el operador};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C1.north) {Regulación dedicada};
+  \node[anchor=south, font=\footnotesize\itshape, inner sep=1pt, fill=white] at ([yshift=0.5mm]C2.north) {Control programable};
+\end{tikzpicture}}
+\par\smallskip{\footnotesize \tikz[baseline=-0.6ex]{\draw[line width=0.5pt] (0,0) -- (0.9,0); \draw[line width=1pt] (0.33,-0.18) -- ++(0.24,0.36);} rama tachada: alternativa descartada}
+    \caption{Árbol de clasificación de la subfunción «controlar velocidad y alcance»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Finales de carrera mecánicos y potenciómetro:} Se descarta porque ofrece una regulación poco precisa y los componentes sufren desgaste mecánico, limitando un control fino.
+    \item \textbf{Finales de carrera mecánicos y potenciómetro:} Es el mando de la mandriladora tomada como modelo (Figura~\ref{fig:tdg50}), con interruptor, perilla de velocidad y topes de carrera, y basta para mandrinar. Se descarta porque no puede coordinar el giro lento de la barra, el avance y el encendido del arco que exige el recargue semiautomatizado.
 
     \item \textbf{Control por comandos de voz sin retroalimentación:} Se descarta debido a su inviabilidad en entornos industriales ruidosos y a la ausencia de sensores para asegurar un control preciso.
 
@@ -108,7 +296,7 @@ A continuación se analizan las soluciones descartadas (resaltadas en rojo en lo
 
 
 \subsection{Tabla de combinación de conceptos}
-La Tabla~\ref{tab:opciones_viables_traspuesta} reúne las opciones que superaron el descarte en cada subfunción. Con dos opciones en las dos primeras subfunciones y tres en las restantes, el espacio de diseño admite $2 \times 2 \times 3 \times 3 \times 3 = 108$ combinaciones teóricas.
+La Tabla~\ref{tab:opciones_viables_traspuesta} reúne las opciones que superaron el descarte en cada subfunción. Con dos opciones en la primera subfunción y tres en las restantes, el espacio de diseño admite $2 \times 3 \times 3 \times 3 \times 3 = 162$ combinaciones teóricas.
 
 \begin{table}[H]
     \centering
@@ -145,26 +333,27 @@ La Tabla~\ref{tab:opciones_viables_traspuesta} reúne las opciones que superaron
         \end{itemize}
         &
         \begin{itemize}[leftmargin=*, nosep]
-            \item Motorreductor eléctrico monofásico
+            \item Motor\-reductor eléctrico monofásico
             \item Motor AC con correa dentada
+            \item Servomotor con reductor planetario
         \end{itemize}
         &
         \begin{itemize}[leftmargin=*, nosep]
-            \item Bloque con asiento ranurado
+            \item Asiento transversal en la barra
             \item Cabezal de arrastre con chavetas
             \item Brida rígida con centrado de precisión y pernos axiales
         \end{itemize}
         &
         \begin{itemize}[leftmargin=*, nosep]
             \item Cable-manguera flexible (\textit{conduit})
-            \item Alimentador sobre máquina
+            \item Ali\-mentador sobre máquina
             \item Cadena portacables
         \end{itemize}
         &
         \begin{itemize}[leftmargin=*, nosep]
             \item PLC con HMI táctil
             \item Variador de frecuencia (VFD)
-            \item Microcontrolador con encoder
+            \item Micro\-controlador con encoder
         \end{itemize}
         \\
 
@@ -174,18 +363,65 @@ La Tabla~\ref{tab:opciones_viables_traspuesta} reúne las opciones que superaron
 
 \subsection{Combinación general y selección de conceptos}
 \label{sec:combinacion-general}
-Evaluar las 108 combinaciones no es práctico ni necesario, porque muchas de ellas son incompatibles o redundantes. La selección de los conceptos que pasan a la matriz de filtrado se realizó con tres reglas explícitas:
+Evaluar las 162 combinaciones no es práctico ni necesario, porque muchas de ellas son incompatibles o redundantes. La selección de los conceptos que pasan a la matriz de filtrado se realizó con tres reglas explícitas:
 \begin{enumerate}
     \item \textbf{Compatibilidad entre subfunciones.} Se descartan las combinaciones cuyos elementos no pueden coexistir; por ejemplo, el alimentador de alambre montado sobre la máquina exige una base que soporte su masa adicional y un control capaz de coordinar el arrastre del alambre, lo que excluye su uso con el microcontrolador de bajo costo.
     \item \textbf{Un concepto por prioridad de diseño.} Cada concepto se orienta a una de las prioridades derivadas de las necesidades (Tabla~\ref{tab:necesidades}): rigidez y capacidad de carga (Modelo A), portabilidad y costo (Modelo B), repetibilidad mediante automatización (Modelo C) y un compromiso entre rigidez y control digital (Modelo D).
     \item \textbf{Cobertura del espacio de soluciones.} Entre los cuatro conceptos, cada opción viable de la Tabla~\ref{tab:opciones_viables_traspuesta} aparece al menos una vez, de modo que ninguna alternativa queda sin evaluar en el filtrado.
 \end{enumerate}
 
-La Figura~\ref{fig:combinacion-general} representa gráficamente la tabla de combinación general: cada línea recorre la opción elegida en cada subfunción y define un concepto completo. Se incluye también el Modelo AD, que resulta de la recombinación descrita en la Sección~\ref{sec:filtrado}.
+La Figura~\ref{fig:combinacion-general} representa gráficamente la tabla de combinación general: cada línea recorre la opción elegida en cada subfunción y define un concepto completo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{09-exploracion-sistematica/recursos/tabla-combinacion-general.png}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (0.00,1.65) {Acoplar\\la pieza};
+  \node[combcaja] (c0r0) at (0.00,0.00) {Base magnética de alta fuerza};
+  \node[combcaja] (c0r1) at (0.00,-1.75) {Fijación temporal por soldadura};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (3.90,1.65) {Transformar y\\transmitir energía};
+  \node[combcaja] (c1r0) at (3.90,0.00) {Motorreductor monofásico};
+  \node[combcaja] (c1r1) at (3.90,-1.75) {Motor AC con correa dentada};
+  \node[combcaja] (c1r2) at (3.90,-3.50) {Servomotor con reductor planetario};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (7.80,1.65) {Sujetar la\\herramienta};
+  \node[combcaja] (c2r0) at (7.80,0.00) {Asiento transversal en la barra};
+  \node[combcaja] (c2r1) at (7.80,-1.75) {Cabezal de arrastre con chavetas};
+  \node[combcaja] (c2r2) at (7.80,-3.50) {Brida rígida con pernos axiales};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (11.70,1.65) {Transportar material\\de soldadura};
+  \node[combcaja] (c3r0) at (11.70,0.00) {Cable-manguera (\textit{conduit})};
+  \node[combcaja] (c3r1) at (11.70,-1.75) {Alimentador sobre la máquina};
+  \node[combcaja] (c3r2) at (11.70,-3.50) {Cadena portacables};
+  \node[align=center, font=\small\bfseries, text width=3.4cm, execute at begin node={\hyphenpenalty=10000}] at (15.60,1.65) {Controlar velocidad\\y alcance};
+  \node[combcaja] (c4r0) at (15.60,0.00) {PLC con HMI táctil};
+  \node[combcaja] (c4r1) at (15.60,-1.75) {Variador de frecuencia (VFD)};
+  \node[combcaja] (c4r2) at (15.60,-3.50) {Microcontrolador con encoder};
+  \draw[line width=0.6pt] (-1.75,0.8) -- (17.35,0.8);
+  \draw[line width=0.6pt] (1.95,2.5) -- (1.95,-4.3);
+  \draw[line width=0.6pt] (5.85,2.5) -- (5.85,-4.3);
+  \draw[line width=0.6pt] (9.75,2.5) -- (9.75,-4.3);
+  \draw[line width=0.6pt] (13.65,2.5) -- (13.65,-4.3);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c0r1.east) -- ([yshift=0.32cm]c1r0.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c1r0.east) -- ([yshift=0.32cm]c2r2.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c2r2.east) -- ([yshift=0.32cm]c3r0.west);
+  \draw[line width=0.7pt] ([yshift=0.32cm]c3r0.east) -- ([yshift=0.32cm]c4r1.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c0r0.east) -- ([yshift=0.16cm]c1r1.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c1r1.east) -- ([yshift=0.16cm]c2r0.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c2r0.east) -- ([yshift=0.16cm]c3r2.west);
+  \draw[line width=0.7pt, dashed] ([yshift=0.16cm]c3r2.east) -- ([yshift=0.16cm]c4r2.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c0r0.east) -- ([yshift=0.00cm]c1r2.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c1r2.east) -- ([yshift=0.00cm]c2r1.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c2r1.east) -- ([yshift=0.00cm]c3r1.west);
+  \draw[line width=0.9pt, densely dotted] ([yshift=0.00cm]c3r1.east) -- ([yshift=0.00cm]c4r0.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c0r1.east) -- ([yshift=-0.16cm]c1r1.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c1r1.east) -- ([yshift=-0.16cm]c2r0.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c2r0.east) -- ([yshift=-0.16cm]c3r0.west);
+  \draw[line width=0.7pt, dash dot] ([yshift=-0.16cm]c3r0.east) -- ([yshift=-0.16cm]c4r0.west);
+  \node[font=\small\itshape] at (7.8,-4.8) {Combinaciones teóricas: $2 \times 3 \times 3 \times 3 \times 3 = 162$};
+  \draw[line width=0.7pt] (1.60,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto A};
+  \draw[line width=0.7pt, dashed] (5.20,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto B};
+  \draw[line width=0.9pt, densely dotted] (8.80,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto C};
+  \draw[line width=0.7pt, dash dot] (12.40,-5.5) -- ++(1.0,0) node[right, font=\small] {Concepto D};
+\end{tikzpicture}}
     \caption{Tabla de combinación general de conceptos; cada trayectoria une la opción seleccionada en cada subfunción. Fuente: Elaboración propia.}
     \label{fig:combinacion-general}
 \end{figure}

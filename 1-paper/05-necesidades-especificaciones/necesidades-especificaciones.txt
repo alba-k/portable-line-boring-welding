@@ -100,7 +100,7 @@ N8 & El equipo es compatible con el proceso de soldadura del taller. & GTAW (5/8
 
 \subsection{Especificaciones objetivo}
 
-Cada necesidad se traduce en una o más métricas con un valor verificable (Tabla~\ref{tab:especificaciones}). Las métricas sin necesidad asociada provienen de la Problemática (Sección~3) y de los criterios estructurales del análisis CAE. El sistema no incluye la fuente de soldadura: se acopla a la antorcha del equipo que ya dispone el taller y solo controla su rotación y avance. La masa se verificará en el modelo CAD, y el factor de seguridad y la flecha, en el análisis por elementos finitos.
+Cada necesidad se traduce en una o más métricas con un valor verificable (Tabla~\ref{tab:especificaciones}). Las métricas sin necesidad asociada provienen de la Problemática (Sección~3) y de los criterios estructurales del análisis CAE. El sistema no incluye la fuente de soldadura: se acopla a la antorcha del equipo que ya dispone el taller y solo controla su rotación y avance. Aunque la mayoría de los técnicos encuestados emplea GTAW (5/8), se especifica GMAW porque el material de aporte continuo (alambre) permite automatizar el aporte sin alimentarlo a mano, como en los equipos comerciales de recargue \cite{busqext-ClimaxBW3000, busqext-YorkMT}. La masa se verificará en el modelo CAD, y el factor de seguridad y la flecha, en el análisis por elementos finitos.
 
 \begin{table}[H]
 \centering

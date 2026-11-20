@@ -1,0 +1,8 @@
+﻿"D_ROD_Int"= 70 'Diametro interior del rodamiento 32014 (de 1002)
+"D_EJH_Agujero"= 50 'Diametro del agujero pasante del eje hueco 1002 (de 1002)
+"D_EJH_CircBrida"= "D_ROD_Int" / 2 + "D_EJH_Agujero" / 2 'Diametro del circulo de agujeros M5 de la brida del casquillo 1003 al eje hueco 1002 (= 60)
+"N_CAS_TornBrida"= 6 'Cantidad de tornillos M5 brida del casquillo 1003 - eje hueco 1002
+"A_CAS_TornBrida"= 360 / "N_CAS_TornBrida" 'Angulo entre tornillos de la brida del casquillo (= 60)
+"D_TAP_CircTorn"= 132 'Diametro de la circunferencia de tornillos de la tapa 1004 al cuerpo 1005 (de 1004)
+"N_TAP_TornFijacion"= 6 'Cantidad de tornillos M5 de la tapa 1004 al cuerpo 1005 (de 1004)
+"A_TAP_TornFijacion"= 360 / "N_TAP_TornFijacion" 'Angulo entre tornillos de la tapa (= 60)

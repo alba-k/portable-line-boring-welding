@@ -1,0 +1,13 @@
+"D_ROD_SIN_Ext" = 52 'Diametro exterior del rodamiento 30205 del sinfin (Timken)
+"D_TAP_SIN_Brida" = 90 'Diametro de la brida de la tapa (propuesta)
+"T_TAP_SIN_Brida" = 10 'Espesor de la brida de la tapa (propuesta)
+"D_TAP_SIN_Espiga" = "D_ROD_SIN_Ext" 'Diametro de la espiga que empuja la copa del 30205 (f7)
+"L_TAP_SIN_Espiga" = 3 'Largo de la espiga
+"D_TAP_SIN_Alivio" = 44 'Alivio interior para la jaula del 30205 - confirmar Da en catalogo Timken
+"D_TAP_SIN_CircTorn" = 72 'Diametro del circulo de tornillos
+"N_TAP_SIN_Torn" = 4 'Cantidad de tornillos M5 (provisional)
+"D_TAP_SIN_Agujero" = 5.5 'Agujero pasante para tornillo M5
+"C_TAP_SIN" = 0.5 'Chaflanes generales a 45 grados
+"D_TAP_SIN_Reten" = 40 'Alojamiento del reten DIN 3760 25x40x7 (H8)
+"L_TAP_SIN_Reten" = 7 'Profundidad del alojamiento del reten
+"D_TAP_SIN_Paso" = 26 'Agujero de paso del munon D25

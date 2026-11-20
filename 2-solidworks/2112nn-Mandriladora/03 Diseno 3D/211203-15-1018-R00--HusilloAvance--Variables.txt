@@ -1,0 +1,16 @@
+"D_HUS_Nom" = 16 'Diametro nominal del husillo Tr16x4 (DIN 103)
+"L_HUS_Paso" = 4 'Paso del husillo Tr16x4
+"D_HUS_Fondo" = 11.5 'Diametro de fondo d3 del Tr16x4
+"L_HUS_Compra" = 400 'Largo del husillo comprado (Accu 78513 cortado a 400)
+"L_HUS_Carrera" = 150 'Carrera del avance (provisional)
+"D_HUS_Munon" = 10 'Diametro de la espiga (g6); menor que d3 para que quede lisa
+"L_EJA_Enchufe" = 25 'Profundidad del enchufe del eje 1017
+"L_HUS_Espiga" = "L_EJA_Enchufe" - 1 'Largo de la espiga (1 mm de holgura al fondo del enchufe)
+"B_HUS_Chavetero" = 3 'Chavetero de la espiga DIN 6885 3x3
+"H_HUS_Chavetero" = 1.8 't1 DIN 6885 3x3 (en el eje)
+"L_HUS_Chavetero" = 16 'Largo del chavetero (chaveta 3x3x16)
+"X_HUS_Chavetero" = 3 'Distancia del chavetero a la punta
+"D_HUS_Pasador" = 4 'Agujero transversal del pasador de bola (igual a D_EJA_Pasador)
+"X_HUS_Pasador" = "L_HUS_Espiga" - "L_EJA_Enchufe" / 2 'Posicion del pasador desde la punta (coincide con el eje)
+"C_HUS_Punta" = 0.5 'Chaflan de entrada de la punta
+"R_HUS_Pie" = 0.3 'Radio del pie entre espiga y hombro (cara de empuje)

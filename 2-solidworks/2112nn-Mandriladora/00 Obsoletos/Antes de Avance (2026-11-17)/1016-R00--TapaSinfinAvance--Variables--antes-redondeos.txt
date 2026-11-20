@@ -1,0 +1,17 @@
+"D_ROD_SIN_Ext" = 26 'Diametro exterior del rodamiento 6000-2RS
+"D_TAP_SIN_Brida" = 52 'Brida de la tapa (M5 como el resto de la maquina; cabeza D8.5)
+"T_TAP_SIN_Brida" = 10 'Espesor de la brida (propuesta)
+"D_TAP_SIN_Espiga" = "D_ROD_SIN_Ext" 'Diametro de la espiga que empuja la copa del 30205 (f7)
+"L_TAP_SIN_Espiga" = 2 'Largo de la espiga
+"D_TAP_SIN_Alivio" = 20 'Alivio para la jaula del 6000 (Da max 24, confirmar en SKF)
+"D_TAP_SIN_CircTorn" = 40 'Circulo de tornillos M5 (pared de 4 mm hasta el alojamiento D26)
+"N_TAP_SIN_Torn" = 4 'Tornillos ISO 4762 M5 (igual que las tapas del giro)
+"D_TAP_SIN_Agujero" = 5.5 'Agujero pasante para M5
+"C_TAP_SIN" = 0.5 'Chaflanes generales a 45 grados
+"D_TAP_SIN_Reten" = 22 'Alojamiento del reten DIN 3760 10x22x7 (H8)
+"L_TAP_SIN_Reten" = 7 'Profundidad del alojamiento del reten
+"D_TAP_SIN_Paso" = 11 'Paso del munon D10
+"C_TAP_SIN_Reten" = 1 'Largo del chaflan de entrada del alojamiento del reten (propuesta)
+"A_TAP_SIN_Reten" = 20 'Angulo del chaflan de entrada del reten en grados (DIN 3760 / ISO 6194: 15 a 30)
+"C_TAP_SIN_Espiga" = 0.5 'Chaflan a 45 grados en la punta de la espiga de centrado
+"C_TAP_SIN_Brida" = "C_TAP_SIN" 'Chaflan a 45 grados en los bordes exteriores de la brida (0.5)

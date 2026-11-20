@@ -1,0 +1,28 @@
+"D_HUS_Munon" = 10 'Diametro de la espiga del husillo (menor que el fondo d3 = 11.5 del Tr16x4, para que quede liso)
+"B_COR" = 16 'Ancho de la corona del avance (de 1015)
+"B_COR_Chavetero" = 4 'Chavetero de la corona DIN 6885 4x4 (de 1015)
+"D_ROD_EJA_Int" = 12 'Diametro interior del rodamiento 7201 (12 x 32 x 10)
+"D_ROD_EJA_Ext" = 32 'Diametro exterior del rodamiento 7201
+"T_ROD_EJA" = 10 'Ancho del rodamiento 7201
+"D_EJA_Asiento" = "D_ROD_EJA_Int" 'Asiento de los 2 rodamientos y de la corona (k6)
+"L_EJA_Rosca" = 8 'Tramo roscado M12x1 para la tuerca KM1 + arandela MB1 (confirmar ancho en SKF)
+"L_EJA_Rod" = "T_ROD_EJA" 'Largo de cada asiento de rodamiento
+"L_EJA_Cor" = "B_COR" 'Largo del asiento de la corona
+"D_EJA_Hombro" = 16 'Hombro de apoyo del rodamiento 2 y zona del reten (da min del 7201, confirmar en SKF)
+"L_EJA_Reten" = 12 'Largo de la zona del reten (reten PENDIENTE, propuesta 16x28x7)
+"D_EJA_Cabeza" = 26 'Diametro de la cabeza con el enchufe del husillo
+"L_EJA_Cabeza" = 30 'Largo de la cabeza
+"D_EJA_Enchufe" = "D_HUS_Munon" 'Agujero del enchufe (H7) donde entra la espiga del husillo
+"L_EJA_Enchufe" = 25 'Profundidad del enchufe
+"B_EJA_ChavEnchufe" = 3 'Chavetero del enchufe DIN 6885 3x3 (eje de 8 a 10)
+"H_EJA_ChavEnchufe" = 1.4 't2 DIN 6885 3x3 (en el agujero)
+"B_EJA_ChavCor" = "B_COR_Chavetero" 'Chavetero del asiento de la corona DIN 6885 4x4
+"H_EJA_ChavCor" = 2.5 't1 DIN 6885 4x4 (en el eje)
+"L_EJA_ChavCor" = "B_COR" - 2 'Largo del chavetero de la corona (1 mm de margen por lado)
+"D_EJA_Pasador" = 4 'Agujero transversal del pasador de bola (propuesta D4)
+"X_EJA_Pasador" = "L_EJA_Enchufe" / 2 'Posicion del pasador medida desde la cara del enchufe
+"L_EJA_Total" = "L_EJA_Rosca" + 2 * "L_EJA_Rod" + "L_EJA_Cor" + "L_EJA_Reten" + "L_EJA_Cabeza" 'Largo total del eje (= 86)
+"C_EJA" = 0.5 'Chaflanes a 45 grados de aristas y entrada del enchufe
+"R_EJA_Pie" = 0.3 'Radio del pie de los hombros (ra max 7201 = 0.6, confirmar)
+"B_EJA_CanalMB" = 3 'Ancho del canal para la lengueta interior de la arandela MB1 (= e de la MB1)
+"H_EJA_CanalMB" = 1.5 'Profundidad del canal MB1 en el tramo roscado M12x1

@@ -107,13 +107,59 @@
 "C_COR_Arista" = 0.5 'Chaflan de las aristas exteriores de la corona a 45 grados
 "R_COR_Rebaje" = 0.5 'Radio de los rincones del rebaje lateral de la corona
 "D_SIN_Munon" = 25 'Diametro de los munones del sinfin (rodamientos 30205)
+"T_ROD_SIN" = 16.25 'Ancho total del rodamiento 30205 del sinfin (Timken)
+"L_SIN_Libre" = 50 'Tramo D32 entre el filete y el rodamiento, a cada lado (evita el choque con la corona)
 "L_SIN_Rosca" = 60 'Longitud del tramo roscado del sinfin (minimo (11 + 0.06 Z_COR) M_COR = 53.6)
-"L_SIN_MunonDer" = 40 'Longitud del munon del lado libre del sinfin
-"L_SIN_MunonIzq" = 80 'Longitud del munon del lado motor del sinfin
+"L_SIN_MunonDer" = "L_SIN_Libre" + "T_ROD_SIN" + 3.75 'Longitud del munon del lado libre (incluye tramo libre; termina dentro de la tapa ciega; 3.75 provisional)
+"L_SIN_MunonIzq" = "L_SIN_Libre" + "T_ROD_SIN" + 58.75 'Longitud del munon del lado motor (incluye tramo libre; 58.75 provisional para tapa, reten y cubo L100)
 "L_SIN_Total" = "L_SIN_MunonIzq" + "L_SIN_Rosca" + "L_SIN_MunonDer" 'Longitud total del sinfin
 "N_SIN_Entradas" = 2 'Numero de entradas del sinfin
 "L_SIN_Avance" = pi * "M_COR" * "N_SIN_Entradas" 'Avance de la helice del sinfin (paso axial x entradas)
 "R_SIN_Filete" = 0.5 'Radio de redondeo de las aristas de los filetes del sinfin
-"R_SIN_Pie" = 1 'Radio de acuerdo entre el munon y el tramo roscado del sinfin
+"R_SIN_Pie" = 0.6 'Radio de acuerdo en el pie del hombro; menor que el chaflan r del 30205 - confirmar en catalogo Timken
+"C_SIN_Munon" = 0.3 'Chaflan de entrada de munones y borde exterior del hombro del sinfin
 "B_SIN_Chavetero" = 8 'Ancho del chavetero del munon lado motor del sinfin (DIN 6885 8x7)
-"H_SIN_Chavetero" = 4 'Profundidad del chavetero en el munon del sinfin (t1, DIN 6885 8x7)
+"H_SIN_Chavetero" = 4 'Profundidad del chavetero en el munon del sinfin (t1, DIN 6885 8x7)
+"M_CRA" = 2 'Modulo de la corona y del sinfin del avance
+"Z_CRA" = 30 'Numero de dientes de la corona del avance (i = 30 con sinfin de 1 entrada)
+"D_CRA_Prim" = "M_CRA" * "Z_CRA" 'Diametro primitivo de la corona del avance (60)
+"D_CRA_Ext" = "D_CRA_Prim" + 2 * "M_CRA" 'Diametro exterior de la corona del avance en la garganta (64)
+"D_CRA_Fondo" = "D_CRA_Prim" - 2.4 * "M_CRA" 'Diametro de fondo de la corona del avance
+"B_CRA" = 16 'Ancho de la corona del avance (propuesta: b = 2 m (0.5 + raiz(q + 1)) = 15.3)
+"D_CRA_Agujero" = "D_HUS_Munon" 'Diametro del agujero de la corona del avance (H7)
+"B_CRA_Chavetero" = 4 'Ancho del chavetero de la corona del avance (DIN 6885 4x4)
+"H_CRA_Chavetero" = 1.8 'Profundidad del chavetero en el agujero de la corona del avance (t2, DIN 6885 4x4)
+"N_SNA_Entradas" = 1 'Numero de entradas del sinfin del avance (autobloqueante)
+"D_SNA_Prim" = 10 * "M_CRA" 'Diametro primitivo del sinfin del avance (q = 10, 20)
+"D_SNA_Ext" = "D_SNA_Prim" + 2 * "M_CRA" 'Diametro exterior del sinfin del avance (24)
+"D_SNA_Fondo" = "D_SNA_Prim" - 2.4 * "M_CRA" 'Diametro de fondo del sinfin del avance (15.2)
+"A_SNA_CRA" = ("D_CRA_Prim" + "D_SNA_Prim") / 2 'Distancia entre ejes corona - sinfin del avance (40)
+"L_SNA_Avance" = pi * "M_CRA" * "N_SNA_Entradas" 'Avance de la helice del sinfin del avance
+"L_SNA_Rosca" = 32 'Largo del tramo roscado del sinfin del avance (minimo 25.6 por formula; 31 para no chocar con la corona)
+"D_SNA_Munon" = 10 'Diametro de los munones del sinfin del avance (rodamientos 6000-2RS, propuesta)
+"D_ROD_SNA_Ext" = 26 'Diametro exterior del rodamiento 6000-2RS del sinfin del avance
+"T_ROD_SNA" = 8 'Ancho del rodamiento 6000-2RS del sinfin del avance
+"D_SNA_Hombro" = 13 'Diametro del hombro de apoyo del rodamiento 6000 (da min 12, confirmar en catalogo SKF)
+"L_SNA_Libre" = 5 'Tramo del hombro entre el filete y el rodamiento, a cada lado (provisional, ajustar con la caja)
+"L_SNA_Hombro" = "L_SNA_Libre" 'Largo del tramo del hombro a cada lado del filete
+"L_SNA_SalidaMotor" = 25 'Largo libre lado motor: reten + tapa + entrada del acople (provisional, falta el modelo del acople)
+"L_SNA_SalidaVolante" = 30 'Largo libre lado volante: reten + tapa + hexagono (provisional, falta el volante)
+"L_SNA_MunonIzq" = "L_SNA_Libre" + "T_ROD_SNA" + "L_SNA_SalidaMotor" 'Longitud del munon del lado motor del sinfin del avance
+"L_SNA_MunonDer" = "L_SNA_Libre" + "T_ROD_SNA" + "L_SNA_SalidaVolante" 'Longitud del munon del lado volante del sinfin del avance
+"L_SNA_Total" = "L_SNA_MunonIzq" + "L_SNA_Rosca" + "L_SNA_MunonDer" 'Longitud total del sinfin del avance
+"C_SNA_Rosca" = "M_CRA" 'Chaflan a 45 grados en los extremos del tramo roscado del sinfin del avance
+"R_SNA_Filete" = 0.3 'Radio de redondeo de las aristas de los filetes del sinfin del avance
+"R_SNA_Pie" = 0.3 'Radio de acuerdo munon - hombro (ra max del 6000 = 0.3, confirmar en SKF)
+"R_SNA_Salida" = 2.5 'Radio de las puntas de salida del filete junto al hombro
+"B_SNA_Chavetero" = 3 'Ancho del chavetero del munon lado motor (DIN 6885 3x3, si el acople lo usa)
+"H_SNA_Chavetero" = 1.8 'Profundidad del chavetero en el munon del sinfin del avance (t1, DIN 6885 3x3)
+"L_SNA_Chavetero" = 14 'Largo del chavetero del munon lado motor (provisional, segun el acople)
+"X_SNA_Chavetero" = 2 'Distancia del chavetero al extremo del eje lado motor
+"R_SNA_ChavFondo" = 0.2 'Radio de fondo del chavetero (DIN 6885)
+"R_SNA_ChavExtremo" = "B_SNA_Chavetero" / 2 'Extremo del chavetero hecho con fresa D3
+"D_HUS_Nom" = 16 'Diametro nominal del husillo Tr16x4 (DIN 103)
+"L_HUS_Paso" = 4 'Paso del husillo Tr16x4
+"D_HUS_Flanco" = 14 'Diametro medio del husillo Tr16x4 (d2)
+"D_HUS_Fondo" = 11.5 'Diametro de fondo del husillo Tr16x4 (d3)
+"D_HUS_Munon" = 12 'Diametro del munon del husillo para la corona y los rodamientos 30201 (propuesta)
+"L_HUS_Carrera" = 150 'Carrera del avance (provisional, referencia CLIMAX BW3000)

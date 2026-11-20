@@ -1,0 +1,19 @@
+# Configuracion de ActualizarVariables (va en la raiz 211203-Mandriladora)
+# Cada linea:  carpeta\nombre de la pieza (sin .SLDPRT) = lo que necesita esa pieza
+#   - La carpeta se escribe desde la raiz, por ejemplo: 03 Diseno 3D\...
+#   - 3 letras en mayusculas = todas las variables de ese elemento
+#     (EJH, CAS, TAP, CUE, SEP, COR, SIN, ROD, LAI)
+#   - un nombre completo = solo esa variable
+# Las variables que se usan dentro de las ecuaciones se agregan solas.
+# El txt se crea al lado de la pieza, con su mismo nombre + --Variables.txt
+# Si mueves una pieza de carpeta, cambia su linea aqui y vuelve a ejecutar ActualizarVariables.bat
+03 Diseno 3D\211203-15-1002-R00--EjeHuecoPortacorona = EJH, ARR
+03 Diseno 3D\211203-15-1003-R00--CasquilloReductor = CAS, ARC
+03 Diseno 3D\211203-15-1004-R00--TapaPortarrodamiento = TAP
+03 Diseno 3D\211203-15-1005-R00--CuerpoUnidadDeGiro = CUE, ROD, LAI, D_COR_Ext, B_COR, D_SIN_Ext, A_SIN_COR
+03 Diseno 3D\211203-15-1006-R00--CasquilloSeparador = SEP, D_EJH_ApoyoRod
+04 Componentes\03 Transmision\211203-15-1009-R00--Corona = COR, SIN
+04 Componentes\03 Transmision\211203-15-1010-R00--TornilloSinfin = SIN, M_COR
+04 Componentes\04 Tornilleria y retencion\Chaveta-DIN6885-B20x12x28 = B_COR_Chavetero, L_EJH_ChavCor
+04 Componentes\04 Tornilleria y retencion\Chaveta-DIN6885-B14x9x140 = B_EJH_Chavetero, L_EJH_ChavArr, H_EJH_ChavArr, ARR
+04 Componentes\04 Tornilleria y retencion\Chaveta-DIN6885-B10x8x148 = B_CAS_Chavetero, L_CAS_ChavArr, H_CAS_ChavArr, ARC

@@ -1,0 +1,13 @@
+"D_ROD_SIN_Ext" = 26 'Diametro exterior del rodamiento 6000-2RS
+"D_TAP_SIN_Brida" = 46 'Brida de la tapa (propuesta)
+"T_TAP_SIN_Brida" = 10 'Espesor de la brida (propuesta)
+"D_TAP_SIN_Espiga" = "D_ROD_SIN_Ext" 'Diametro de la espiga que empuja la copa del 30205 (f7)
+"L_TAP_SIN_Espiga" = 2 'Largo de la espiga
+"D_TAP_SIN_Alivio" = 20 'Alivio para la jaula del 6000 (Da max 24, confirmar en SKF)
+"D_TAP_SIN_CircTorn" = 36 'Circulo de tornillos (propuesta)
+"N_TAP_SIN_Torn" = 4 'Tornillos M4 (provisional)
+"D_TAP_SIN_Agujero" = 4.5 'Agujero pasante para M4
+"C_TAP_SIN" = 0.5 'Chaflanes generales a 45 grados
+"D_TAP_SIN_Reten" = 22 'Alojamiento del reten DIN 3760 10x22x7 (H8)
+"L_TAP_SIN_Reten" = 7 'Profundidad del alojamiento del reten
+"D_TAP_SIN_Paso" = 11 'Paso del munon D10

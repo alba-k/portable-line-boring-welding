@@ -1,0 +1,13 @@
+"G_KM_Rosca_D"= 12
+"G_KM_Rosca_Paso"= 1
+"D_KM_Exterior"= 22
+"D_KM_CaraApoyo"= 17
+"B_KM_Ancho"= 4
+"b_KM_Ranura_Ancho"= 3
+"h_KM_Ranura_Prof"= 2
+"d_MB_Interior"= 12
+"D_MB_Exterior"= 25
+"s_MB_Espesor"= 1
+"e_MB_Lengueta_Ancho"= 3
+"f_MB_BajoLengueta"= 10.5
+"b1_MB_LenguetaExt_Ancho"= 3

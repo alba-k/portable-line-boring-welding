@@ -1,0 +1,13 @@
+﻿"Symbol";"Value";"Unit";
+"TraceParts.PartNumber";"90-20022024-064248";"";
+"REFERENCE";"KM 1";"";
+"rs_stock_number";"2372194";"";
+"TraceParts.PartTitle";"BEARING ACCESSORIES";"";
+"TraceParts.InstanceId";"90-20022024-0642482N3XX9WWY2MK673V115V3T3RA";"";
+"url";"https://uk.rs-online.com/web/p/bearing-accessories/2372194//?cm_mmc=aff-_-uk-_-traceparts-_-2372194";"";
+"SUPPLIER_NAME";"RS Components";"";
+"SUPPLIER";"SKF";"";
+"DESIGN";"BEARING ACCESSORIES";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartLanguage";"en";"";
+"TraceParts.PartVersion";"1.0.1";"";

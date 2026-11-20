@@ -1,0 +1,6 @@
+KM 1 (DIN 981 / SKF): d1 M12x1, d2 22, d3 17, h 4, ranura b 3 x t 2.
+  Fuentes: https://hc-maschinentechnik.de/KM-Locknut-DIN-981 ; Timken CAD KM1 https://cad.timken.com/me/printitem/ller-bearing-metric-and-inch-accessories-1/metric-locknut/km-01
+MB 1 (DIN 5406 / SKF): d1 12, d2 25, lengueta interior e 3, cota bajo lengueta f 10.5, lengueta exterior b1 3, espesor s 1.
+  Fuentes: https://hc-maschinentechnik.de/MB-Locking-plate-DIN-5406 ; https://www.acorn-ind.co.uk/p/skf/locknuts-and-washers/mb1-skf
+Ranura en el eje para la lengueta: ancho 3 (= e), profundidad 12 - 10.5 = 1.5 (derivada de f). Verificar con catalogo.
+No encontrado: numero de ranuras KM1 y de lenguetas exteriores MB1 (se usa 4 ranuras, verificar).

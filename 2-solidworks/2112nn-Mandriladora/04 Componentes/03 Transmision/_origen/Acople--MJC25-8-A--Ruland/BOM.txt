@@ -1,0 +1,9 @@
+3DX_Ruland_Supplier_1: Ruland
+3DX_Ruland_Supplier: Ruland Manufacturing Co., Inc.
+3DX_Ruland_Part Number: MJC25-8-A
+3DX_Ruland_Description: Jaw Coupling Hub, Clamp Style, Bore 8mm, OD 1.000" / 25.4mm, L 1.390" / 35.3mm, 2024 or 7075 Aluminum, COO USA
+3DX_Ruland_Product Page: <a target="_blank" href="https://www.ruland.com/MJC25-8-A.html">MJC25-8-A Product Page</a>
+3DX_Ruland_Note 1: Stainless steel hubs are available upon request.
+3DX_Ruland_Note 2: Performance ratings are for guidance only. The user must determine suitability for a particular application.
+3DX_Ruland_Note 3: Torque ratings for the couplings are based on the physical limitations/failure point of the spiders. Under normal/typical conditions the hubs are capable of holding up to the nominal torque of the spiders.
+3DX_Ruland_Note 4: When the smallest standard bores are used or where shafts are undersized, slippage on the shaft is possible below the nominal torque of the spiders. Keyways are available to provide additional torque capacity. Consult tech support for assistance.

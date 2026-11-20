@@ -1,0 +1,5 @@
+3DX_Ruland_Supplier_1: Ruland
+3DX_Ruland_Supplier: Ruland Manufacturing Co., Inc.
+3DX_Ruland_Part Number: MSP-35-F
+3DX_Ruland_Description: Shaft Collar, Two-Piece, Bore 35mm, OD 57mm, W 15mm, Screw M6x18, 1215 Lead-Free Steel, COO USA
+3DX_Ruland_Product Page: <a target="_blank" href="https://www.ruland.com/MSP-35-F.html">MSP-35-F Product Page</a>

@@ -91,3 +91,11 @@ Regla: **C** = lo que Claude reporta con un archivo que lo prueba; **Revisado** 
 - Color: la 1.10 sale en el color de Mauri del cronograma (morado #7b3fe4, el del HTML confirmado el 01-11).
 - No se cambió ninguna otra actividad.
 
+
+## 15-11-2026, 14:50 · Columnas "A cargo", "Hizo" y "Completó" (pedido de Mauri)
+
+- Nueva versión del artefacto (1794768648-5c5d). La columna "Resp." pasa a llamarse **A cargo** y se agregan **Hizo** (quién hizo el trabajo) y **Completó** (quién la cerró y la fecha).
+- Campos nuevos en cada tarea de la base: `hechoPor`, `completadoPor` y `completadoEl` (Mauri, Julio, Ambos o vacío; fecha AAAA-MM-DD). Se editan en "Editar actividad"; el formulario "Agregar actividad" incluye "Hizo".
+- Al llegar el Revisado al 100 %, `completadoEl` se llena con la fecha del día y, si `completadoPor` está vacío, toma el valor de `hechoPor`.
+- Las actividades existentes quedan con esos campos vacíos (no hay datos de quién hizo cada una). Colores sin cambio: Mauri morado, Julio turquesa, Ambos gris.
+- No se cambió ningún C ni ningún Revisado.

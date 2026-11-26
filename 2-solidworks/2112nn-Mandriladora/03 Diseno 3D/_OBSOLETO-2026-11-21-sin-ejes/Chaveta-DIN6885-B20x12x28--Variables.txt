@@ -1,0 +1,5 @@
+"H_CHV_COR" = 12 'Alto de la chaveta de la corona (DIN 6885 20x12)
+"C_CHV_COR" = 0.6 'Chaflan a 45 grados de las aristas de la chaveta (DIN 6885 20x12: 0.6 a 0.8)
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"B_COR_Chavetero" = 20 'Ancho del chavetero de la corona y del eje (DIN 6885 20x12)
+"L_EJH_ChavCor" = "B_COR" - 2 'Longitud del chavetero de la corona (chaveta forma B, 1 mm de margen por lado)

@@ -1,0 +1,33 @@
+"D_COR_Agujero" = 12 'Agujero de la corona del avance = munon del husillo (H7, propuesta)
+"B_COR" = 16 'Ancho de la corona del avance (b = 2 m (0.5 + raiz(q + 1)) = 15.3)
+"B_COR_Chavetero" = 4 'Chavetero DIN 6885 4x4
+"M_COR" = 2 'Modulo del sinfin y la corona del avance
+"Z_COR" = 30 'Dientes de la corona del avance (i = 30 con 1 entrada)
+"D_COR_Prim" = "M_COR" * "Z_COR" 'Diametro primitivo de la corona
+"D_COR_Ext" = "D_COR_Prim" + 2 * "M_COR" 'Diametro exterior de la corona en la garganta
+"D_COR_Fondo" = "D_COR_Prim" - 2.4 * "M_COR" 'Diametro de fondo de la corona
+"H_COR_Chavetero" = 1.8 't2 DIN 6885 4x4
+"D_SIN_Prim" = 10 * "M_COR" 'Diametro primitivo del sinfin (q = 10)
+"D_SIN_Ext" = "D_SIN_Prim" + 2 * "M_COR" 'Diametro exterior del sinfin
+"D_SIN_Fondo" = "D_SIN_Prim" - 2.4 * "M_COR" 'Diametro de fondo del sinfin
+"A_SIN_COR" = ("D_COR_Prim" + "D_SIN_Prim") / 2 'Distancia entre ejes corona - sinfin
+"R_COR_Diente" = 0.3 'Radio de redondeo de las aristas del hueco del diente de la corona
+"D_COR_Garganta" = 2 * "A_SIN_COR" - "D_COR_Ext" 'Diametro del circulo de la garganta de la corona
+"D_COR_Rebaje" = "D_COR_Fondo" - 2.5 * "M_COR" 'Diametro exterior del rebaje lateral de la corona
+"D_COR_Cubo" = "D_EJH_Collar" + 6 'Diametro del cubo de la corona (apoyo del collar y del separador)
+"H_COR_Rebaje" = "B_COR" / 8 'Profundidad del rebaje lateral de la corona en cada cara
+"C_COR_Entrada" = 0.5 'Chaflan de entrada del agujero de la corona a 45 grados (mayor que R_EJH_Pie)
+"C_COR_Arista" = 0.3 'Chaflan de las aristas exteriores de la corona a 45 grados
+"R_COR_Rebaje" = 0.3 'Radio de los rincones del rebaje lateral de la corona
+"D_SIN_Munon" = 10 'Munones del sinfin del avance (rodamientos 6000-2RS, propuesta)
+"L_SIN_Rosca" = 32 'Tramo roscado (minimo 25.6 por formula; 31 para no chocar con la corona)
+"L_SIN_MunonDer" = 43 'Munon lado volante = 5 + 8 + 30 de reten, tapa y hexagono (provisional)
+"L_SIN_MunonIzq" = 38 'Munon lado motor = 5 + 8 + 25 de reten, tapa y acople (provisional)
+"L_SIN_Total" = "L_SIN_MunonIzq" + "L_SIN_Rosca" + "L_SIN_MunonDer" 'Longitud total del sinfin
+"N_SIN_Entradas" = 1 'Sinfin de 1 entrada (autobloqueante)
+"L_SIN_Avance" = pi * "M_COR" * "N_SIN_Entradas" 'Avance de la helice del sinfin (paso axial x entradas)
+"R_SIN_Filete" = 0.3 'Radio de redondeo de las aristas de los filetes del sinfin
+"R_SIN_Pie" = 0.3 'Radio munon - hombro (ra max del 6000 = 0.3, confirmar en SKF)
+"B_SIN_Chavetero" = 3 'Chavetero lado motor DIN 6885 3x3 (si el acople lo usa)
+"H_SIN_Chavetero" = 1.8 't1 DIN 6885 3x3
+"D_EJH_Collar" = 16 'Base del cubo de la corona del avance (cubo = 16 + 6 = 22)

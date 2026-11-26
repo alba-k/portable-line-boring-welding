@@ -1,0 +1,40 @@
+"T_ROD" = 25 'Ancho total del rodamiento de rodillos conicos 32014 (6014 = 20)
+"D_ROD_Int" = 70 'Diametro interior del rodamiento 32014
+"B_COR" = 30 'Ancho de la corona para tornillo sinfin
+"L_SEP" = 12 'Longitud del casquillo separador
+"D_BAR" = 35 'Diametro de la barra portaherramientas (config. A = 35; config. B = 50)
+"D_EJH_Agujero" = 50 'Diametro del agujero pasante del eje hueco; aloja el casquillo reductor o la barra D50 (H7)
+"L_EJH_Reten" = 20 'Longitud de la zona del reten en cada extremo
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten" 'Longitud de cada tramo de rodamiento (dos extremos)
+"L_EJH_Collar" = 8 'Ancho del collar de tope
+"L_EJH_TramoCor" = "B_COR" + "L_SEP" 'Longitud del asiento de corona y separador
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud total del eje hueco
+"D_EJH_CircBrida" = "D_ROD_Int" / 2 + "D_EJH_Agujero" / 2 'Diametro del circulo de agujeros M5 para la brida del casquillo reductor
+"D_CAS_Int" = "D_BAR" 'Diametro interior del casquillo reductor; por aqui pasa la barra (H7)
+"D_CAS_Ext" = "D_EJH_Agujero" 'Diametro exterior del casquillo reductor; entra en el eje hueco (g6)
+"L_CAS" = "L_EJH_Total" 'Longitud del cuerpo del casquillo reductor
+"D_CAS_Brida" = 80 'Diametro de la brida del casquillo reductor
+"T_CAS_Brida" = 8 'Espesor de la brida del casquillo reductor
+"C_CAS_Arista" = 1 'Chaflan de las aristas del casquillo reductor a 45 grados
+"R_CAS_Pie" = 0.5 'Radio de acuerdo en el pie de la brida del casquillo reductor
+"N_CAS_TornBrida" = 6 'Cantidad de tornillos M5 de la union brida del casquillo reductor - eje hueco
+"D_CAS_CircBrida" = "D_EJH_CircBrida" 'Diametro del circulo de agujeros de la brida del casquillo reductor
+"B_CAS_Chavetero" = 10 'Ancho del chavetero del casquillo reductor (DIN 6885, 10x8)
+"H_CAS_Chavetero" = 3.3 'Profundidad del chavetero en el agujero del casquillo (t2, DIN 6885)
+"B_EJH_Chavetero" = 14 'Ancho del chavetero interno pasante (chaveta de guia DIN 6885 14x9)
+"H_BAR_Chavetero" = 5.5 'Profundidad de la ranura longitudinal de la barra D50 (t1, DIN 6885 14x9)
+"B_CAS_RanuraExt" = "B_EJH_Chavetero" 'Ancho de la ranura exterior del casquillo para la chaveta fija 14x9 del eje hueco
+"H_CAS_RanuraExt" = "H_BAR_Chavetero" 'Profundidad de la ranura exterior (igual que la barra D50: chaveta sobresale 5.2 + 0.3 de juego)
+"A_CAS_RanuraExt" = 180 'Angulo de la ranura exterior respecto al chavetero interior (opuestos; pared bajo la ranura = 2.0)
+"L_CAS_RanuraExt" = "L_CAS" 'Largo de la ranura exterior: todo el cuerpo, abierta en el extremo de entrada (la brida queda fuera del eje)
+"L_CAS_ChavArr" = "L_CAS" + "T_CAS_Brida" 'Largo de la chaveta de arrastre fija del casquillo: todo el chavetero interior, cuerpo + brida = 148 (DIN 6885 10x8)
+"H_CAS_ChavArr" = 8 'Alto de la chaveta de arrastre fija del casquillo (DIN 6885 10x8); sobresale 4.7 hacia el agujero D35
+"C_ARC" = 0.3 'Chaflan a 45 grados de las aristas de la chaveta del casquillo (DIN 6885 10x8: 0.25 a 0.4)
+"D_ARC_Paso" = 3.4 'Agujero pasante del tornillo M3 en la chaveta del casquillo
+"D_ARC_Caja" = 6 'Diametro de la caja para la cabeza del tornillo DIN 7984 M3
+"H_ARC_Caja" = 2.4 'Profundidad de la caja para la cabeza baja DIN 7984 M3 (k = 2; la cabeza queda 0.4 bajo la cara)
+"D_ARC_Extractor" = 3 'Rosca M3 pasante en la chaveta del casquillo para el tornillo extractor
+"X_ARC_Torn1" = "L_CAS_ChavArr" / 4 'Tornillo 1 medido desde la cara exterior de la brida del casquillo
+"X_ARC_Torn2" = 3 * "L_CAS_ChavArr" / 4 'Tornillo 2 medido desde la cara exterior de la brida del casquillo
+"X_ARC_Extractor" = "L_CAS_ChavArr" / 2 'Rosca del extractor, en el centro de la chaveta
+"D_ARC_TaladroCas" = 2.5 'Broca para la rosca M3 en el fondo del chavetero del casquillo; pasante (pared 4.2), la tapa el eje hueco

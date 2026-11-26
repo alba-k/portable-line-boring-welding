@@ -1,0 +1,14 @@
+"D_ROD_Ext" = 110 'Diametro exterior del rodamiento 32014
+"D_TAP" = 150 'Diametro exterior de la tapa portarrodamiento
+"T_TAP" = 14 'Espesor de la tapa portarrodamiento
+"D_TAP_Espiga" = "D_ROD_Ext" 'Diametro de la espiga que empuja la copa del rodamiento (f7)
+"L_TAP_Espiga" = 5 'Longitud de la espiga
+"D_TAP_Agujero" = 72 'Diametro del agujero de paso del eje hueco
+"C_TAP_Arista" = 0.5 'Chaflan de las aristas de la tapa portarrodamiento a 45 grados
+"R_TAP_Pie" = 0.5 'Radio de acuerdo en el pie de la espiga
+"D_TAP_Reten" = 85 'Diametro del alojamiento del reten en la tapa (H8)
+"L_TAP_Reten" = 8 'Profundidad del alojamiento del reten
+"D_TAP_CircTorn" = 132 'Diametro de la circunferencia de tornillos de la tapa
+"N_TAP_TornFijacion" = 6 'Cantidad de tornillos M5 de fijacion de la tapa portarrodamiento al cuerpo
+"D_TAP_Alivio" = 96 'Diametro del rebaje de la cara de la espiga: la tapa solo apoya en la copa entre D_TAP_Alivio y D_ROD_Ext (Db = 100.08 Timken 32014X), libera cono, jaula y rodillos
+"L_TAP_Alivio" = "L_TAP_Espiga" 'Profundidad del rebaje de la espiga (jaula sobresale de la copa)

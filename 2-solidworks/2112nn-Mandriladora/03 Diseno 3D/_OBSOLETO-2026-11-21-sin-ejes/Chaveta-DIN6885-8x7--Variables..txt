@@ -1,0 +1,9 @@
+"B_CHV" = 8 'Ancho de la chaveta (DIN 6885 8x7x28)
+"H_CHV" = 7 'Alto de la chaveta (DIN 6885 8x7x28)
+"L_CHV" = 28 'Largo nominal de la chaveta (DIN 6885 8x7x28)
+"T1_CHV" = 4 'Profundidad del chavetero en el eje, t1 (DIN 6885 8x7)
+"T2_CHV" = 3.3 'Profundidad del chavetero en el cubo, t2 (DIN 6885 8x7)
+"R_CHV_Forma" = "B_CHV" / 2 'Radio de los extremos redondos en forma A (= b/2)
+"C_CHV" = 0.25 'Redondeo de aristas de la chaveta (modelo: Redondeo_Aristas r1 = 0.25; DIN 6885 8x7: 0.25 a 0.4)
+"L_CHV_MOTOR" = 50 'Largo total de la chaveta del motor WEG W22 (configuracion Forma C-L50): tramo recto 46 + radio 4 = 50. Confirmar con catalogo WEG
+"L_MOT_CHAV" = 46 'Largo del chavetero del motor WEG W22 medido en el modelo (abierto en la punta)

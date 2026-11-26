@@ -31,3 +31,4 @@
 "B_SIN_Chavetero" = 3 'Chavetero lado motor DIN 6885 3x3 (si el acople lo usa)
 "H_SIN_Chavetero" = 1.8 't1 DIN 6885 3x3
 "D_EJH_Collar" = 16 'Base del cubo de la corona del avance (cubo = 16 + 6 = 22)
+"ANG_COR_Helice" = atan ( "N_SIN_Entradas" * "M_COR" / "D_SIN_Prim" ) 'Angulo de helice de los dientes de la corona de avance = angulo de avance del sinfin 1014 (5.71 deg)

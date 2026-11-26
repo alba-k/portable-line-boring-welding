@@ -1,0 +1,106 @@
+'=== 211203-15-1005 R03 CuerpoUnidadDeGiro - variables globales (SolidWorks: Herramientas > Ecuaciones > Importar) ===
+'TODAS LAS VARIABLES SON POSITIVAS (SolidWorks no acepta negativos en las cotas). Las posiciones se miden como DISTANCIA desde un plano de referencia.
+'Fuente unica: carcasa_giro.py lee ESTE archivo y genera el STEP y los planos. Cambias una variable, regeneras y listo.
+'Medido en el ensamble 211203-30-1001 el 25-11-2026 (API de SolidWorks, solo lectura): ver bloque MEDIDO.
+'Convencion: la mitad A es la mas larga (56,5) y la B la mas corta (52,5). Las distancias se miden desde el plano de junta.
+'
+'--- Engrane (de 1009 / 1010) ---
+"M_COR" = 4 'Modulo de la corona (de 1009)
+"Z_COR" = 40 'Numero de dientes (de 1009)
+"D_COR_Prim" = "M_COR" * "Z_COR" 'Diametro primitivo de la corona
+"D_COR_Ext" = "D_COR_Prim" + 2 * "M_COR" 'Diametro exterior de la corona
+"D_SIN_Prim" = 10 * "M_COR" 'Diametro primitivo del sinfin (q = 10)
+"D_SIN_Ext" = "D_SIN_Prim" + 2 * "M_COR" 'Diametro exterior del filete del sinfin
+"A_SIN_COR" = ("D_COR_Prim" + "D_SIN_Prim") / 2 'Distancia entre ejes sinfin - corona
+"B_COR" = 30 'Ancho de la corona (de 1009)
+'--- Rodamientos (de 1002 / 1010 y de las piezas Timken del ensamble) ---
+"T_ROD" = 25 'Ancho del cono 32014X (de 1002)
+"D_ROD_Ext" = 110 'Diametro exterior de la copa 32014X (de 1002)
+"C_ROD" = 19 'MEDIDO en la copa 32014X del 1001: ancho 19 (catalogo C = 20)
+"T_ROD_SIN" = 16.25 'Ancho 30205 (de 1010)
+"D_ROD_SIN_Ext" = 52 'Diametro exterior de la copa 30205 (medido R26,0)
+"C_ROD_SIN" = 13 'MEDIDO en la copa 30205: ancho 13,0
+"D_SIN_Hombro" = 32 'Hombro D32 del sinfin (de 1010)
+"L_SIN_Rosca" = 60 'Tramo roscado del sinfin (de 1010)
+"L_SIN_Libre" = 50 'Tramo D32 a cada lado del filete (de 1010)
+'--- Eje hueco, tapas (de 1002 / 1004 / 1012 / 1013) ---
+"L_EJH_Reten" = 20
+"L_EJH_Collar" = 8
+"L_SEP" = 12
+"L_EJH_TramoRod" = "T_ROD" + "L_EJH_Reten"
+"L_EJH_TramoCor" = "B_COR" + "L_SEP"
+"L_EJH_Total" = 2 * "L_EJH_TramoRod" + "L_EJH_Collar" + "L_EJH_TramoCor" 'Longitud del eje hueco
+"L_TAP_Espiga" = 5 'Espiga de la tapa 1004
+"T_LAI" = 0.5 'Lainas bajo la tapa 1004 (de 1005 R00)
+"L_TAP_SIN_Espiga" = 3 'Espiga de las tapas 1012 / 1013
+"T_TAP_SIN_Brida" = 10 'Brida de las tapas 1012 / 1013
+"D_TAP_CircTorn" = 132 'Circulo de los 6 M5 de la tapa 1004
+"D_TAP_SIN_CircTorn" = 72 'Circulo de los 4 M5 de las tapas 1012/1013
+'--- Posicion del eje hueco respecto a la corona ---
+"SIGNO_COLLAR" = 1 'MEDIDO en el 1001: el collar del eje hueco queda del lado de la mitad B (x global +). Con -1 el collar iria al lado de la mitad A
+"E_CUE_Eje" = "L_EJH_Total" / 2 - ("L_EJH_TramoRod" + "L_EJH_Collar" + "B_COR" / 2) 'Desfase del centro del eje hueco respecto del plano medio de la corona (= 2)
+'--- Longitudes de cada mitad (distancia de la junta a la cara de la tapa 1004) ---
+"Y_CUE_Mitad" = "L_EJH_Total" / 2 - ("L_EJH_Reten" - "L_TAP_Espiga") - "T_LAI" 'Semilongitud entre caras (= 54,5)
+"L_CUE_Mitad" = "Y_CUE_Mitad" + "SIGNO_COLLAR" * "E_CUE_Eje" 'Largo de la MITAD A (= 56,5)
+"L_CUE_MitadB" = "Y_CUE_Mitad" - "SIGNO_COLLAR" * "E_CUE_Eje" 'Largo de la MITAD B (= 52,5)
+"L_CUE" = "L_CUE_Mitad" + "L_CUE_MitadB" 'Longitud del cuerpo entre caras de tapa 1004 (= 109, igual que la 1005 R00)
+"P_CUE_CopaDelA" = "L_CUE_Mitad" - "L_TAP_Espiga" + "T_LAI" 'Cara delantera de la copa 32014X de la mitad A, desde la junta (= 52)
+"P_CUE_CopaDelB" = "L_CUE_MitadB" - "L_TAP_Espiga" + "T_LAI" 'Cara delantera de la copa de la mitad B, desde la junta (= 48)
+"O_CUE_Asiento" = "P_CUE_CopaDelA" - "C_ROD" 'OFFSET del corte del asiento Ø110 desde la junta, mitad A = cara trasera de la copa = hombro (= 33)
+"P_CUE_CopaIntB" = "P_CUE_CopaDelB" - "C_ROD" 'Cara trasera de la copa de la mitad B = hombro (= 29)
+"T_CUE_Placa" = 5 'Espesor de las placas-hombro (5 por ser fundida; 4 si se mecaniza de placa)
+"H_CUE_Cavidad" = "O_CUE_Asiento" - "T_CUE_Placa" 'Profundidad de la cavidad de la corona desde la junta, mitad A (= 28)
+"H_CUE_CavidadB" = "P_CUE_CopaIntB" - "T_CUE_Placa" 'Profundidad de la cavidad desde la junta, mitad B (= 24)
+"H_CUE_Asiento" = "L_CUE_Mitad" - "O_CUE_Asiento" 'Profundidad del asiento Ø110 (= 23,5)
+"H_CUE_Placa" = "T_CUE_Placa" 'Espesor del hombro (= 5)
+'--- Eje del sinfin: caras de las tapas ---
+"X_CUE_Cara" = "L_SIN_Rosca" / 2 + "L_SIN_Libre" + "T_ROD_SIN" + "L_TAP_SIN_Espiga" 'Cara de las tapas 1012/1013 desde el centro del filete (= 99,25; VERIFICADO en el 1001)
+"L_CUE_X" = 2 * "X_CUE_Cara" 'Largo total entre las caras de las tapas del sinfin (= 198,5)
+"X_CUE_CopaDel" = "L_SIN_Rosca" / 2 + "L_SIN_Libre" + "T_ROD_SIN" 'Cara delantera de la copa 30205 (= 96,25)
+"X_CUE_CopaInt" = "X_CUE_CopaDel" - "C_ROD_SIN" 'Cara trasera de la copa 30205 = hombro (= 83,25)
+"X_CUE_Tunel" = "X_CUE_CopaInt" - "T_CUE_Placa" 'Fin del tunel Ø56 (= 78,25)
+'--- Diametros y radios ---
+"D_CUE_Asiento" = "D_ROD_Ext" 'Diametro del asiento de la copa 32014X (= 110)
+"R_CUE_Placa" = 50 'Radio del agujero D100 de las placas-hombro 32014X
+"D_CUE_Hombro" = 2 * "R_CUE_Placa" 'Diametro del agujero del hombro (= 100)
+"R_CUE_CavCor" = "D_COR_Ext" / 2 + 6 'Radio de la cavidad de la corona (D180)
+"D_CUE_Cavidad" = 2 * "R_CUE_CavCor" 'Diametro de la cavidad de la corona (= 180)
+"R_CUE_Tunel" = "D_SIN_Ext" / 2 + 4 'Radio del tunel del sinfin (D56)
+"R_CUE_PlacaSin" = 23 'Agujero D46 de las placas-hombro 30205 (confirmar Da Timken)
+'--- Alturas desde el eje de la corona ---
+"Z_CUE_Sinfin" = "A_SIN_COR" 'Altura del eje del sinfin sobre el eje de la corona (en la pieza)
+"Z_CUE_Apoyo" = "Z_CUE_Sinfin" + 50 'Cara de apoyo en la base (lado del sinfin), desde el eje de la corona (= 150)
+"H_CUE_Sup" = "R_CUE_CavCor" + 18 'Cara superior plana (lado de la corona, caja del avance), distancia desde el eje (= 108)
+"Z_CUE_Alto" = "Z_CUE_Apoyo" + "H_CUE_Sup" 'Altura total entre la cara superior y la cara de apoyo (= 258)
+"R_CUE_EsqApoyo" = 30 'Radio de las esquinas del lado de apoyo
+"R_CUE_EsqSup" = 6 'Radio de las esquinas del lado superior
+"R_CUE_Disco" = 80 'Cara plana lado motor: disco D160
+"L_CUE_Disco" = 16 'Espesor del disco
+"D_CUE_CircM6" = 140 'Circulo de los 4 M6 de la linterna
+"A_GIRO_MOTOR" = 8.56 'MEDIDO en el 1001: giro del motor y la linterna alrededor del eje del sinfin (grados)
+"A_CUE_M6" = 45 + "A_GIRO_MOTOR" 'Angulo del patron M6 desde el eje de la corona: 45 de la linterna 1024 mas el giro del motor en el 1001
+'--- Uniones y accesorios ---
+"N_CUE_TornJunta" = 9 'Tornillos ISO 4762 M6x70 de la junta (cabeza en la mitad B)
+"N_CUE_Pasador" = 2 'Pasadores D6 de la junta
+"D_CUE_Tapon" = 12 'Tapones M12x1,5: vaciado (abajo) y llenado/nivel (cara +X)
+'--- Patron de la caja del avance (decision de diseno) y pie: distancias a la junta ---
+"X_CUE_TopM5" = 45 'M5 de la caja del avance: X = +-45
+"Y_CUE_TopM5A" = 36 'Fila de M5 en la mitad A: distancia a la junta
+"Y_CUE_TopM5B" = 32 'Fila de M5 en la mitad B: distancia a la junta
+"X_CUE_PieM8" = 75 'M8 de apoyo a la base: X = +-75 (a 5 mm del disco D160)
+"Y_CUE_PieM8A" = 35 'Fila de M8 en la mitad A: distancia a la junta
+"Y_CUE_PieM8B" = 40 'Fila de M8 en la mitad B: distancia a la junta
+'--- Fundicion y precision (PROPUESTAS) ---
+"SOB_CUE" = 3 'FUNDIDA: sobremedida de mecanizado por cara de aluminio en molde de arena (PROPUESTA, confirmar con la fundicion)
+"ANG_DESM" = 1.5 'FUNDIDA: angulo de desmoldeo de las paredes exteriores respecto del plano de junta (grados, PROPUESTA)
+"R_FUND" = 3 'FUNDIDA: radio minimo de acuerdos no mecanizados (PROPUESTA)
+"E_MIN_FUND" = 8 'FUNDIDA: espesor minimo de pared recomendado; excepcion: placas-hombro de 5 mm
+"PAR_CUE_Cara" = 0.03 'Paralelismo de caras de sujecion
+"PAR_CUE_Y" = 0.02 'Paralelismo de la cara de junta y las caras Y
+"PERP_CUE" = 0.02 'Perpendicularidad Y / eje del sinfin
+'
+'--- MEDIDO en el ensamble 211203-30-1001 (marco global del ensamble; mm) ---
+"ZG_CUE_Filete" = 109.25 'Posicion Z global del centro del filete (el sinfin va a lo largo de Z, en X=0 Y=0)
+"YG_CUE_Corona" = 100 'Posicion Y global del eje de la corona (el eje de la corona va a lo largo de X)
+'Transformacion pieza -> ensamble:  Xg = Y_pieza ; Yg = YG_CUE_Corona - Z_pieza ; Zg = ZG_CUE_Filete - X_pieza
+'Con esto el STEP se inserta con su origen en el origen del ensamble (Fijo, sin relaciones).

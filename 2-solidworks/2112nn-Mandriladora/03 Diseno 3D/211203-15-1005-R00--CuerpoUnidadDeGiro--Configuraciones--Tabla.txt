@@ -1,0 +1,11 @@
+Tabla de configuraciones de la 1005 R00 (para pegar en una Tabla de diseno de SolidWorks: Insertar > Tablas > Tabla de diseno > En blanco, y pegar en Excel). Separador: tabulador.
+Cada columna es una VARIABLE GLOBAL del archivo ...R00--CuerpoUnidadDeGiro--Variables.txt (todas positivas). Si una variable de la lista se calcula con ecuacion, borra esa ecuacion de la pieza antes, para que la tabla la controle.
+Configuracion	L_CUE_Mitad	O_CUE_Asiento	H_CUE_Cavidad	H_CUE_Asiento	Y_CUE_TopM5A	Y_CUE_PieM8A	Tipo_agujeros_junta
+MitadA	56.5	33	28	23.5	36	35	M6 roscado Ø5 x 14 (Straight Tap)
+MitadB	52.5	29	24	23.5	32	40	Pasante Ø6,6 + caja Ø11 x 6,5 (Counterbore ISO 4762 M6)
+
+NOTAS
+1. En la MitadB los valores de la fila son los de L_CUE_MitadB, O_CUE_AsientoB, H_CUE_CavidadB, H_CUE_AsientoB, Y_CUE_TopM5B, Y_CUE_PieM8B del .txt de variables.
+2. Lo que NO cambia entre A y B: 198,5 x 258, disco D160, tunel, asientos del sinfin, M5 de las tapas, pasadores D6, posiciones XB/ZB de la junta.
+3. Los agujeros de la junta (P1-P9) y de los pasadores se hacen en cada configuracion: en la B cambian a pasantes con caja. Suprime en la B los 'M6 roscados' y en la A los 'Counterbore'.
+4. Orden de uso: crear MitadA, luego derivar MitadB con la tabla; no usar Mirror (la B mide 4 mm menos).

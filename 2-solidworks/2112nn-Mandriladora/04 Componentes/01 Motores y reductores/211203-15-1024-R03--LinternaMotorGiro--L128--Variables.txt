@@ -1,0 +1,26 @@
+"D_LIN_Brida" = 160 'Brida lado motor (WEG DM13317473: Ø160)
+"T_LIN_Brida" = 10 'Espesor (tornillo M8x20: 10 mm de rosca en el motor, util 12.5)
+"D_LIN_Centraje" = 110 'Asiento hembra para el centraje Ø110 j6 del motor (H7)
+"H_LIN_Centraje" = 4 'Profundidad (centraje 3.5 + 0.5)
+"D_LIN_CircM8" = 130 'Circulo de los 4 agujeros M8 del motor
+"D_LIN_AgujM8" = 9 'Agujero pasante M8
+"D_LIN_NichoM8" = 16 'Nicho en el cono para la cabeza ISO 4762 M8 (Ø13) y la llave
+"A_LIN_M8" = 45 'Angulo de los agujeros M8 (plano WEG)
+"D_LIN_Tubo" = 112 'Diametro exterior del tubo
+"D_LIN_Interior" = 80 'Diametro interior (cubo del acople Ø64.52)
+"U_LIN_Cono" = 34 'Altura donde el cono de 45 grados llega al tubo
+"L_LIN_Total" = 128.07 'Cara de brida del motor a cara de la carcasa = 118.07 (tapa 1013 a 118.07 de la brida del motor: 113.07 medido + 5 de la caja movida) + 10 de la tapa'
+"D_LIN_BridaCaja" = 160 'Brida lado carcasa
+"T_LIN_BridaCaja" = 10 'Espesor
+"D_LIN_CircCaja" = 140 'PROPUESTA: circulo de 4 agujeros M6 que debe llevar la carcasa
+"D_LIN_AgujCaja" = 6.6 'Agujero pasante M6
+"A_LIN_Caja" = 45 'PROPUESTA: angulo del patron en la carcasa
+"D_LIN_Bolsillo" = 94 'Bolsillo que abraza la tapa 1013 (Ø90), sin tocarla
+"H_LIN_Bolsillo" = 11 'Profundidad (tapa 10 + 1 de juego)
+"L_VEN" = 22 'Ventana axial de los prisionero
+"A_VEN" = 24 'Ancho tangencial
+"U_PRIS1" = 24.95 + 11.18 'Prisionero cubo motor desde la brida (E_EJE 60 - 35.05 + 11.18)
+"U_PRIS2" = 24.95 + 88.39 - 11.18 'Prisionero cubo sinfin
+"E_EJE" = 60 'Eje desde la cara de brida (medido en el STEP del motor)
+"L_ACC" = 18 'Ventanas de acceso a los 4 pernos M5 de la tapa 1013 (axial)'
+"A_ACC" = 22 'Ancho tangencial de esas ventanas, a 45 grados'

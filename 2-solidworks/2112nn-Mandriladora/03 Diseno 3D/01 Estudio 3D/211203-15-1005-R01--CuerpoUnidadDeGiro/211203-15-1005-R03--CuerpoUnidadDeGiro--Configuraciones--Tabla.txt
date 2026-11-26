@@ -1,0 +1,9 @@
+Tabla de diseno de la 1005 R03 (SolidWorks: Insertar > Tablas > Tabla de diseno; copiar a Excel). Separador: tabulador.
+Se parte del borrador del hilo de la corona (R02) con DOS cambios: Mitad A = Y<0 y Mitad B = Y>0 (como en el STEP importado en el 1001), y el eje de la corona es Y de la pieza.
+Configuracion	Descripcion	Mitad	SOB_CUE	SIGNO_COLLAR	A_GIRO_MOTOR
+Conjunto_Mecanizado	Pieza final con las dos mitades	AB	0	1	8.56
+Mitad_A_Mecanizada	Solo Y<=0 (caras de junta y de tapa -Y). Recibe el conjunto eje-corona y el sinfin	A	0	1	8.56
+Mitad_B_Mecanizada	Solo Y>=0 (junta y tapa +Y). Lleva las cabezas de los M6 de la junta	B	0	1	8.56
+Mitad_A_Bruto	Mitad A con SOB_CUE de sobremedida por cara (fundicion o placa)	A	2	1	8.56
+Mitad_B_Bruto	Mitad B con SOB_CUE de sobremedida por cara	B	2	1	8.56
+Espejo_collar_-Y	Variante si el eje hueco se monta con el collar hacia -Y (hoy medido +Y)	AB	0	-1	8.56

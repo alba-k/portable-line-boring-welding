@@ -1,0 +1,94 @@
+[
+ {
+  "name": "211203-15-1024-R03--LinternaMotorGiro--L128-1",
+  "path": "D:\\5th-semester\\[IMT-211] CAD, CAE Y PROTOTIPADO (ASTURIZAGA HURTADO DE MENDOZA DANIEL RAUL)\\Project\\Mandriladora\\2-solidworks\\2112nn-Mandriladora\\03 Diseno 3D\\211203-15-1024-R03--LinternaMotorGiro--L128.SLDASM",
+  "supp": false,
+  "t": [
+   0.9888724556275899,
+   -0.14876581092798305,
+   -2.3752733263812783e-17,
+   -0.14876581092798305,
+   -0.9888724556275899,
+   -1.2006773423628223e-15,
+   1.5513131482900718e-16,
+   1.1908503465844793e-15,
+   -0.9999999999999999,
+   -4.7254271730341914e-15,
+   7.697978332476462e-15,
+   0.34227000000036173,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "211203-30-1003-R00--SubensambleEjePortacorona-VelCorte-1",
+  "path": "D:\\5th-semester\\[IMT-211] CAD, CAE Y PROTOTIPADO (ASTURIZAGA HURTADO DE MENDOZA DANIEL RAUL)\\Project\\Mandriladora\\2-solidworks\\2112nn-Mandriladora\\03 Diseno 3D\\211203-30-1003-R00--SubensambleEjePortacorona-VelCorte.SLDASM",
+  "supp": false,
+  "t": [
+   5.729445898333007e-17,
+   0.3272492022402688,
+   -0.9449380718508001,
+   -1.2999757863643634e-15,
+   0.9449380718508001,
+   0.3272492022402688,
+   1.0,
+   1.2096470470247866e-15,
+   4.795557546188468e-16,
+   0.06800000000000003,
+   0.10000000000000003,
+   0.10924999999999949,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "211203-15-1005-R01---CuerpoUnidadDeGiro-1",
+  "path": "D:\\5th-semester\\[IMT-211] CAD, CAE Y PROTOTIPADO (ASTURIZAGA HURTADO DE MENDOZA DANIEL RAUL)\\Project\\Mandriladora\\2-solidworks\\2112nn-Mandriladora\\03 Diseno 3D\\211203-15-1005-R01---CuerpoUnidadDeGiro.SLDASM",
+  "supp": false,
+  "t": [
+   0.0,
+   1.2628786905111156e-15,
+   -1.0000000000000002,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.0000000000000002,
+   -1.2628786905111156e-15,
+   -0.0045000000000000595,
+   0.10000000000000009,
+   0.10924999999999953,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "211203-30-1002-R00--SubensambleSinfin-VelCorte-1",
+  "path": "D:\\5th-semester\\[IMT-211] CAD, CAE Y PROTOTIPADO (ASTURIZAGA HURTADO DE MENDOZA DANIEL RAUL)\\Project\\Mandriladora\\2-solidworks\\2112nn-Mandriladora\\03 Diseno 3D\\211203-30-1002-R00--SubensambleSinfin-VelCorte.SLDASM",
+  "supp": false,
+  "t": [
+   -0.9888984050982207,
+   0.14859321786069357,
+   1.5640222662419115e-16,
+   -0.14859321786069357,
+   -0.9888984050982207,
+   -1.3549636637347891e-15,
+   -4.6672498416193985e-17,
+   -1.3631617161680406e-15,
+   1.0,
+   2.6534126416597272e-20,
+   5.345456583249367e-22,
+   0.26425000000036025,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

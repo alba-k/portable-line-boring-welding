@@ -1,0 +1,11 @@
+"T_BAS_Placa" = 12 'Espesor de la placa base (acero A36 propuesto)
+"L_BAS" = 594.25 'Largo de la placa base: de X = -470 a X = 124.25 (marco de la carcasa 1005 R01)
+"B_BAS" = 230 'Ancho de la placa base (Y = -115 a +115)
+"D_BAS_PieM8" = 9 'Agujeros pasantes para los 4 M8 de la carcasa (X = +-80, Y = -35 y +40)
+"D_BAS_Tapon" = 30 'Acceso al tapon de vaciado de la carcasa (X = 0, Y = +12)
+"D_BAS_Fijacion" = 11 'Agujeros de fijacion de la placa a la maquina (4, provisional)
+"T_BAS_Cuna" = 12 'Espesor de cada cuna del motor
+"X_BAS_Cuna1" = -320 'Posicion de la cuna 1 (marco de la carcasa)
+"X_BAS_Cuna2" = -410 'Posicion de la cuna 2 (marco de la carcasa)
+"R_BAS_Cuna" = 101 'Radio del corte de la cuna (motor WEG W22 100L: radio maximo 99,3)
+"Z_BAS_Eje" = 100 'Altura del eje del motor sobre el eje de la corona

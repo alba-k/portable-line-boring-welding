@@ -1,0 +1,134 @@
+\section{Necesidades del cliente y especificaciones objetivo}
+\naranja{Sugerencia técnica (no es contenido del informe): en los gráficos (c) y (d) de la encuesta se cambió xlabel=\{\textasciitilde\} por xlabel=\{\textbackslash\ \}, porque babel español vuelve activa la tilde y rompía la compilación (4 errores).}
+
+\subsection{Necesidades del cliente}
+
+Las necesidades se identificaron mediante una encuesta de diagnóstico técnico respondida por 15 personas: 8 técnicos que realizan el recargue y 7 operadores de maquinaria pesada. Uno de los operadores no respondió la sección de operación, por lo que esa sección se analiza con 6 respuestas.
+
+Los operadores reportan de 1 a 8 salidas de servicio al mes por daño en pasadores, cada una de 1 a 4 días, y 5 de 6 prefieren un equipo portátil o de uso dual (Figura~\ref{fig:enc-operadores}).
+
+% Estilo común de los gráficos de la encuesta (mismo estilo que la Figura de importaciones).
+% Gris oscuro: respuestas que sustentan la necesidad o que cubre la especificación; gris claro: el resto.
+\pgfplotsset{encuesta/.style={ybar, bar width=10pt, width=\linewidth, height=4.2cm, ymin=0,
+    axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={gray!25}, ytick distance=1,
+    enlarge x limits=0.18, nodes near coords, every node near coord/.append style={font=\scriptsize},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}, title style={font=\small}}}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(a) Salidas de servicio}, xlabel={veces por mes}, ylabel={Operadores}, ymax=5,
+    symbolic x coords={a,b,c,d}, xmin=a, xmax=d, xtick={a,b,c,d}, xticklabels={1--3,4--8,9--15,$>$15}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(a,4) (b,2)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(b) Tiempo fuera de servicio}, xlabel={días por evento}, ylabel={}, ymax=5,
+    symbolic x coords={a,b,c,d}, xmin=a, xmax=d, xtick={a,b,c,d}, xticklabels={$<$1,1--2,3--4,$>$4}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(b,4) (c,2)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(c) Modalidad preferida}, xlabel={\ }, ylabel={}, ymax=4,
+    symbolic x coords={a,b,c}, xmin=a, xmax=c, xtick={a,b,c}, xticklabels={Portátil,Ambas,Estacion.}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(a,3) (b,2)};
+\addplot[fill=gray!20, draw=black!70, bar shift=0pt] coordinates {(c,1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\caption{Respuestas de los operadores ($n=6$). En gris oscuro, las respuestas que sustentan las necesidades N1 y N2 de la Tabla~\ref{tab:necesidades}. Fuente: Elaboración propia.}
+\label{fig:enc-operadores}
+\end{figure}
+
+Los técnicos reparan con mayor frecuencia alojamientos de 30 a 150\,mm, con longitudes entre ojos de hasta 600\,mm, y disponen de red monofásica de 220\,V o de un generador (Figura~\ref{fig:enc-tecnicos}). La Tabla~\ref{tab:necesidades} traduce estas respuestas en necesidades del cliente.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(a) Diámetro interior}, xlabel={mm}, ylabel={Técnicos}, ymax=4,
+    symbolic x coords={a,b,c,d,e}, xmin=a, xmax=e, xtick={a,b,c,d,e}, xticklabels={$<$30,30--60,61--100,101--150,$>$150}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(b,2) (c,3) (d,1)};
+\addplot[fill=gray!20, draw=black!70, bar shift=0pt] coordinates {(a,1) (e,1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(b) Longitud entre ojos}, xlabel={mm}, ylabel={}, ymax=5,
+    symbolic x coords={a,b,c,d,e}, xmin=a, xmax=e, xtick={a,b,c,d,e}, xticklabels={0--100,101--200,201--400,401--600,$>$600}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(a,1) (c,2) (d,4)};
+\addplot[fill=gray!20, draw=black!70, bar shift=0pt] coordinates {(e,1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+\vspace{2mm}
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(c) Rellenado continuo}, xlabel={mm}, ylabel={Técnicos}, ymax=4,
+    symbolic x coords={a,b,c,d,e}, xmin=a, xmax=e, xtick={a,b,c,d,e}, xticklabels={0--10,10--20,20--40,40--60,$>$60}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(b,1) (c,3) (d,3)};
+\addplot[fill=gray!20, draw=black!70, bar shift=0pt] coordinates {(e,1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[encuesta, title={(d) Suministro eléctrico}, xlabel={\ }, ylabel={}, ymax=6,
+    symbolic x coords={a,b,c}, xmin=a, xmax=c, xtick={a,b,c}, xticklabels={220\,V monofásico,Generador,380\,V trifásico}]
+\addplot[fill=gray!60, draw=black!70, bar shift=0pt] coordinates {(a,5) (b,2) (c,1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\caption{Respuestas de los técnicos ($n=8$). En gris oscuro, las respuestas que cubre el rango especificado en la Tabla~\ref{tab:especificaciones}. Fuente: Elaboración propia.}
+\label{fig:enc-tecnicos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\estilotabla
+\caption{Necesidades del cliente identificadas en la encuesta. Fuente: Elaboración propia.}
+\label{tab:necesidades}
+\begin{tabular}{@{} c >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\rowcolor{tablaencab}
+\textbf{N.º} & \textbf{Necesidad} & \textbf{Respuesta de la encuesta} & \textbf{Encuestados} \\
+\midrule
+N1 & El equipo se traslada y se monta sobre la máquina en campo. & Portátil o ambas modalidades & 5/6 operadores (83,3\,\%) \\
+N2 & El equipo reduce el tiempo fuera de servicio de la máquina. & Paradas de 1 a 4 días por evento & 6/6 operadores (100\,\%) \\
+N3 & El equipo reduce la fatiga del operario y acelera la entrega. & Mayor beneficio esperado & 4/6 operadores (66,7\,\%) \\
+N4 & El equipo repara alojamientos de Ø30 a 150\,mm. & Diámetro más frecuente & 6/8 técnicos (75,0\,\%) \\
+N5 & El equipo cubre longitudes entre ojos de hasta 600\,mm. & Longitud entre ojos & 7/8 técnicos (87,5\,\%) \\
+N6 & El equipo recarga tramos continuos de hasta 60\,mm. & Rellenado máximo requerido & 7/8 técnicos (87,5\,\%) \\
+N7 & El equipo funciona con la energía disponible en taller y en campo. & Red de 220\,V o generador & 7/8 técnicos (87,5\,\%) \\
+N8 & El equipo es compatible con el proceso de soldadura del taller. & GTAW (5/8) o GMAW (2/8) & 7/8 técnicos (87,5\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Especificaciones objetivo}
+
+Cada necesidad se traduce en una o más métricas con un valor verificable (Tabla~\ref{tab:especificaciones}). Las métricas sin necesidad asociada provienen de la Problemática (Sección~3) y de los criterios estructurales del análisis CAE. El sistema no incluye la fuente de soldadura: se acopla a la antorcha del equipo que ya dispone el taller y solo controla su rotación y avance. Aunque la mayoría de los técnicos encuestados emplea GTAW (5/8), se especifica GMAW porque el material de aporte continuo (alambre) permite automatizar el aporte sin alimentarlo a mano, como en los equipos comerciales de recargue \cite{busqext-ClimaxBW3000, busqext-YorkMT}. La masa se verificará en el modelo CAD, y el factor de seguridad y la flecha, en el análisis por elementos finitos.
+
+\begin{table}[H]
+\centering
+\small
+\estilotabla
+\renewcommand{\arraystretch}{1.25}
+\caption{Especificaciones objetivo del diseño. Fuente: Elaboración propia.}
+\label{tab:especificaciones}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} c >{\raggedright\arraybackslash}p{0.21\textwidth} c >{\raggedright\arraybackslash}p{0.29\textwidth} @{}}
+\toprule
+\rowcolor{tablaencab}
+\textbf{Métrica} & \textbf{Necesidad} & \textbf{Valor} & \textbf{Unidad} & \textbf{Origen} \\
+\midrule
+Diámetro interior & N4 & 30 -- 150 & mm & Encuesta: 6/8 (75,0\,\%) \\
+Longitud entre centros & N5 & 100 -- 600 & mm & Encuesta: 7/8 (87,5\,\%) \\
+Rellenado continuo & N6 & $\leq 60$ & mm & Encuesta: 7/8 (87,5\,\%) \\
+Masa de la máquina montada & N1 & $\leq 35$ & kg & Criterio de diseño \\
+Masa del módulo más pesado & N1 & $\leq 15$ & kg & Carga por una persona \cite{necesid-ISO11228-1} \\
+Tiempo de acople & N2 & $< 30$ & min & CLIMAX BB3000: unos 27\,min \cite{busqext-ClimaxBB3000} \\
+Alimentación eléctrica & N7 & 220 (monofásica) & V & Encuesta: 7/8 (87,5\,\%) \\
+Interfaz de soldadura & N8 & Porta-antorcha comercial & -- & Se diseña solo el acople \\
+Proceso de soldadura & N8 & GMAW (alambre continuo) & -- & Equipos comerciales \cite{busqext-ClimaxBW3000, busqext-YorkMT} \\
+Paso de avance en recargue & -- & 1 -- 5 & mm/rev & CLIMAX BW3000 \cite{busqext-ClimaxBW3000} \\
+Giro de la barra en mandrinado & -- & 10 -- 190 & rpm & Ec.~\eqref{eq:velocidad-giro}, Ø30--150\,mm \\
+Giro de la barra en recargue & -- & 0,3 -- 3,2 & rpm & Soldeo a 150--300\,mm/min \\
+Factor de seguridad & -- & $\geq 2$ & -- & Cargas dinámicas: 2,0--2,5 \cite{necesid-Mott2018} \\
+Flecha de la barra & -- & $\leq$ IT7 (35\,\textmu m) & \textmu m & ISO 286-1, Ø100\,mm \cite{busqext-ISO286-1} \\
+\bottomrule
+\end{tabular}
+\end{table}

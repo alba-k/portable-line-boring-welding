@@ -1,0 +1,266 @@
+\section{Diseño CAD}
+\label{sec:cad}
+% BORRADOR (27-11-2026) sobre el modelo real de 2-solidworks/.../03 Diseno 3D.
+% Colores: rojo = por desarrollar o dato que falta, verde = cambiado, naranja = sugerencia.
+
+\verde{El concepto AD se desarrolló como prototipo virtual en SolidWorks. El modelo se organizó en una unidad de giro, que entrega la velocidad de corte a la barra, una unidad de avance, que desplaza la herramienta a lo largo del alojamiento, y el conjunto de barra y herramienta (barra portaherramientas, conos centradores, araña de sujeción, cuchara y antorcha).} \verde{Los soportes con rodamiento del concepto AD (Sección~\ref{sec:filtrado}) no se modelaron y quedan a nivel conceptual; la barra se centra con los conos y la araña de sujeción.}
+
+\subsection{Arquitectura del sistema}
+\verde{La unidad de giro recibe la potencia de un motor asincrónico WEG W22 100L (brida B14) a través de una transmisión por sinfín y corona, y la entrega a un eje hueco portacorona. La unidad de avance usa un segundo sinfín con su corona, un eje y un husillo trapecial Tr16$\times$4 (paso de 4\,mm) accionados por un motor paso a paso Leadshine CS-M22313WP, de modo que el avance es independiente de la rotación (Figura~\ref{fig:arquitectura}).}
+
+\begin{figure}[H]
+\centering
+\figimg{12-diseno-cad/recursos/ensamble-giro-iso.png}{isométrica del ensamble 211203-30-1001 con el árbol FeatureManager}
+\caption{Ensamble general de la unidad de giro. Fuente: Elaboración propia (SolidWorks).}
+\label{fig:arquitectura}
+\end{figure}
+
+\verde{\textit{Análisis del equipo:} la unidad de giro pesa 36,5\,kg con su motor, y el motor WEG W22 100L aporta 19,3\,kg de ese total. La carcasa de aluminio 6061-T6 aloja el sinfín y la corona, pero el conjunto supera el límite de 15\,kg por módulo. En nuestra opinión conviene transportar el motor aparte y acoplarlo en el lugar de trabajo.}
+
+\verde{La Figura~\ref{fig:esquema-arquitectura} muestra, en paralelo, los dos conjuntos que determinan el funcionamiento de la máquina tal como se desarrollaron: a la izquierda, la unidad de giro, que da el corte a la barra mediante un sinfín y una corona montada sobre un eje hueco; a la derecha, la unidad de avance, que desplaza la barra con un husillo trapecial accionado por un motor paso a paso.}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\normalsize]
+% barra
+\draw[line width=0.7pt, fill=gray!40] (0,-0.2) rectangle (9.0,0.2);
+\draw[dash dot, line width=0.3pt] (-0.4,0) -- (9.4,0);
+% carcasa
+\draw[line width=0.9pt, fill=gray!10] (2.4,-1.9) rectangle (6.6,1.9);
+\node[font=\normalsize] at (4.5,2.35) {Carcasa de la unidad de giro};
+% eje hueco y corona
+\draw[line width=0.7pt, fill=orange!25] (2.9,-0.75) rectangle (6.1,0.75);
+\node[font=\normalsize, align=center] at (3.3,-1.25) {Eje hueco\\portacorona};
+\draw[line width=0.8pt, fill=orange!70] (4.15,-1.5) rectangle (4.85,1.5);
+\node[font=\normalsize] at (5.6,1.55) {Corona};
+% sinfin
+\draw[line width=0.8pt, fill=orange!70] (4.95,-1.7) rectangle (5.35,-0.7);
+\node[font=\normalsize] at (6.2,-1.3) {Sinfín};
+% motor comprado
+\draw[line width=0.9pt, fill=black!70] (4.6,-3.8) rectangle (5.7,-1.9);
+\node[font=\normalsize, align=left, anchor=west] at (6.0,-3.0) {Motor asincrónico\\WEG W22 (B14)};
+\draw[line width=0.4pt] (5.7,-3.0) -- (5.95,-3.0);
+\node[font=\normalsize] at (1.0,0.6) {Barra};
+\node[font=\normalsize, align=center] at (8.0,0.75) {a la\\herramienta};
+\end{tikzpicture}}
+\subcaption{Unidad de giro (corte).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\normalsize]
+% motor comprado
+\draw[line width=0.9pt, fill=black!70] (-0.4,-0.1) rectangle (1.4,1.6);
+\node[font=\normalsize, align=center] at (0.5,-1.0) {Motor\\paso a paso};
+% carcasa de avance
+\draw[line width=0.9pt, fill=gray!10] (1.4,-0.4) rectangle (4.4,1.9);
+\node[font=\normalsize, align=center] at (2.9,2.65) {Carcasa de avance};
+\draw[line width=0.8pt, fill=orange!70] (1.6,0.55) rectangle (3.1,0.95);
+\node[font=\normalsize] at (2.35,1.4) {Sinfín};
+\draw[line width=0.8pt, fill=orange!70] (3.35,-0.15) rectangle (3.8,1.65);
+\node[font=\normalsize] at (3.55,-0.8) {Corona};
+% husillo
+\draw[line width=0.7pt, fill=orange!25] (4.4,0.55) rectangle (9.6,0.95);
+\node[font=\normalsize, align=center] at (6.5,1.55) {Husillo\\Tr16$\times$4};
+% carro
+\draw[line width=0.8pt, fill=orange!60] (7.2,-0.2) rectangle (8.1,1.5);
+\node[font=\normalsize] at (7.65,-0.8) {Carro};
+% barra
+\draw[line width=0.7pt, fill=gray!40] (8.1,-1.7) rectangle (9.6,-1.3);
+\draw[line width=0.5pt] (7.65,-0.2) -- (7.65,-1.5) -- (8.1,-1.5);
+\node[font=\normalsize] at (8.8,-2.2) {Barra};
+\draw[-{Latex}, line width=0.7pt] (8.2,2.1) -- (9.5,2.1);
+\node[font=\normalsize] at (8.85,2.55) {avance};
+\end{tikzpicture}}
+\subcaption{Unidad de avance.}
+\end{subfigure}
+\caption{Esquemas de la unidad de giro y de la unidad de avance (sin escala). Naranja: piezas propias; negro: componente comprado (motor); gris: carcasa y barra. Fuente: Elaboración propia.}
+\label{fig:esquema-arquitectura}
+\end{figure}
+\naranja{Sugerencia: los dos esquemas son simplificados; confirmar con el ensamble 211203-30-1001 la posición real del sinfín respecto de la corona y con el 30-1005 la disposición del avance, y ajustar el dibujo. Esta figura reemplaza en la práctica al esquema del Modelo A de la sección 10, que representa solo una alternativa conceptual.}
+
+\subsection{Unidad de giro}
+\begin{table}[H]
+\centering
+\small
+\caption{Piezas de la unidad de giro. Fuente: Elaboración propia.}
+\label{tab:piezas-giro}
+\begin{tabular}{@{} p{0.13\textwidth} p{0.27\textwidth} p{0.33\textwidth} p{0.17\textwidth} @{}}
+\toprule
+\textbf{Código} & \textbf{Pieza} & \textbf{Función} & \textbf{Material} \\
+\midrule
+15-1002 & Eje hueco portacorona & Soporta la corona y transmite el giro & \verde{AISI 4140 recocido} \\
+15-1003 & Casquillo del reductor & \verde{Casquillo que adapta el diámetro entre el reductor y el eje (por confirmar)} & \verde{Acero C45 (propuesta)} \\
+15-1004 & Tapa portarrodamiento & Aloja y retiene el rodamiento & \verde{AISI 1020 laminado en frío} \\
+15-1005 & Carcasa de la unidad de giro (pieza fundida; 9,06\,kg la mitad A) & Aloja el sinfín, la corona y los rodamientos & Al 6061-T6 (propuesta) \\
+15-1006 & Casquillo separador & \verde{Separa axialmente los rodamientos (por confirmar)} & \verde{AISI 1045 estirado en frío} \\
+15-1009 & Corona & Reduce la velocidad y aumenta el par & \verde{Bronce CuSn12-C} \\
+15-1010 & Tornillo sinfín & Entrada de la transmisión & \verde{AISI 4140 recocido} \\
+15-1025 & Base y cuna del motor (17,2\,kg) & Soporta y alinea el motor & Acero A36 (propuesta) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unidad de avance}
+\verde{El husillo Tr16$\times$4 de acero C45 convierte cada vuelta en 4\,mm de desplazamiento axial; el sinfín y la corona de avance reducen la velocidad del motor paso a paso, de modo que el avance por vuelta de la barra pueda regularse entre 1 y 5\,mm, como exige el objetivo 5.} \verde{La reducción de sinfín y corona tiene relación $i = 30$ (un filete en el sinfín y 30 dientes en la corona).}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Piezas de la unidad de avance. Fuente: Elaboración propia.}
+\label{tab:piezas-avance}
+\begin{tabular}{@{} p{0.13\textwidth} p{0.27\textwidth} p{0.33\textwidth} p{0.17\textwidth} @{}}
+\toprule
+\textbf{Código} & \textbf{Pieza} & \textbf{Función} & \textbf{Material} \\
+\midrule
+15-1011 & Brida del motor de avance & Fija el motor paso a paso & \verde{Acero (genérico)} \\
+15-1014 & Sinfín de avance & Entrada de la reducción de avance & \verde{AISI 4140 recocido} \\
+15-1015 & Corona de avance & Salida de la reducción & \verde{Bronce CuSn12-C} \\
+15-1016 & Tapa del sinfín de avance & \verde{Cierra y retiene el eje del sinfín de avance (por confirmar)} & \verde{Aluminio 6061-T6} \\
+15-1017 & Eje de la corona de avance & Transmite el giro al husillo & \verde{AISI 4140 recocido} \\
+15-1018 & Husillo de avance & Convierte el giro en desplazamiento axial & \verde{AISI 1045 estirado en frío} \\
+15-1020 & Tapa del volante de avance & \verde{Cierra el lado del volante manual (por confirmar)} & Al 6061-T6 (propuesta) \\
+15-1022 & Carcasa de avance (partes A y B) & Aloja la reducción de avance & \verde{Acero (genérico)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\figimg{12-diseno-cad/recursos/ensamble-avance-iso.png}{isométrica del ensamble de avance 30-1005 / 30-1006}
+\caption{Ensamble de la unidad de avance. Fuente: Elaboración propia (SolidWorks).}
+\label{fig:avance}
+\end{figure}
+
+\verde{\textit{Análisis del equipo:} el avance es el módulo más liviano (1,04\,kg la unidad y 0,59\,kg el carro) y cumple con holgura el límite de 15\,kg. El husillo es de acero AISI 1045 y la reducción de sinfín y corona ($i = 30$) permite un avance fino con un motor paso a paso pequeño. En nuestra opinión es la parte mejor resuelta del diseño; falta precisar el material de la carcasa de avance, que en el modelo figura como ``Acero'' genérico.}
+
+\begin{figure}[H]
+\centering
+\figimg{12-diseno-cad/recursos/carcasa-avance-iso.png}{carcasa de avance}
+\caption{Carcasa de la unidad de avance, vista isométrica generada a partir del modelo exportado (STEP). Fuente: Elaboración propia.}
+\label{fig:carcasa-avance}
+\end{figure}
+
+\subsection{Barra y herramienta}
+\naranja{Cambio de diseño: la barra pasó de Ø50\,$\times$\,1800\,mm a Ø35\,$\times$\,1000\,mm, en AISI 4140 recocido ($S_y = 414$\,MPa, $S_{ut} = 655$\,MPa). Para el análisis estructural de la barra se adopta $d = 35$\,mm y $L = 1000$\,mm (alternativa registrada: $L = 500$\,mm). Actualizar las demás menciones de la barra y del carro (D35/D50).}
+\verde{La barra portaherramientas recibe la cuchara de mandrinado o la antorcha de soldadura y se centra en el alojamiento con dos conos y una araña de sujeción (Tabla~\ref{tab:piezas-barra}); estas piezas se integraron en el ensamble preliminar 211203-30-1009.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Piezas de la barra y la herramienta. Fuente: Elaboración propia.}
+\label{tab:piezas-barra}
+\begin{tabular}{@{} p{0.13\textwidth} p{0.27\textwidth} p{0.33\textwidth} p{0.17\textwidth} @{}}
+\toprule
+\textbf{Código} & \textbf{Pieza} & \textbf{Función} & \textbf{Material} \\
+\midrule
+15-1026 & Barra portaherramientas (\verde{Ø35\,$\times$\,1000\,mm}) & Soporta la cuchara o la antorcha; transmite giro y avance & \verde{AISI 4140 recocido} \\
+15-1027 & Cono centrador superior & Centra la barra en el alojamiento & \verde{Acero (genérico)} \\
+15-1028 & Cono centrador inferior & Centra la barra en el alojamiento & \verde{Acero (genérico)} \\
+15-1029 & Araña de sujeción, base & \verde{Base de la araña: sujeta y centra el conjunto en el alojamiento (por confirmar)} & \verde{Acero (genérico)} \\
+15-1030 & Araña de sujeción, patita & \verde{Patita de la araña: apoya contra la pared del alojamiento (por confirmar)} & \verde{Acero (genérico)} \\
+15-1031 & Cuchara & Herramienta de corte para mandrinar & \verde{Acero aleado} \\
+15-1032 & Punta de soldadura & \verde{Punta de contacto de la antorcha de soldadura (por confirmar)} & sin material asignado en el modelo \\
+15-1033 & Tubo largo de antorcha & \verde{Tubo que lleva la punta de soldadura a la zona de recargue (por confirmar)} & \verde{Acero (genérico)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\figimg{12-diseno-cad/recursos/ensamble-barra-iso.png}{ensamble preliminar de la barra y la antorcha}
+\caption{Ensamble preliminar de la barra y la antorcha sobre una pieza de prueba (211203-30-1009). Fuente: Elaboración propia (SolidWorks).}
+\label{fig:barra-ensamble}
+\end{figure}
+
+\verde{\textit{Análisis del equipo:} la barra de AISI 4140 recocido tiene un factor de seguridad de unos 5,3 en su punto más cargado (77,7\,MPa junto a un agujero transversal de Ø10\,mm), así que no falla por resistencia, pero su rigidez es limitada: con 1000\,mm la flecha analítica llega a 0,74\,mm en el centro (caso C1). En nuestra opinión conviene dar solo pasadas de acabado cerca del centro de la luz y revisar la masa de 14,3\,kg que da el modelo, que parece alta.}
+
+\subsection{Materiales y apariencia}
+\verde{Los materiales de las tablas son los asignados en el modelo de SolidWorks. Las piezas importadas (STEP) como la carcasa de avance, el carro y las piezas de la barra tienen todavía el material genérico ``Acero'' y la punta de soldadura no tiene material asignado: hay que precisarlos en el modelo.}
+
+\verde{A cada pieza se le asignó un material en SolidWorks, que se muestra en las tablas anteriores. Los componentes comerciales (rodamientos, retenes, motor, acoples) conservan la apariencia del fabricante.} \naranja{Sugerencia: una captura por pieza principal con material y color visibles, y otra con el croquis totalmente definido (todo en negro, sin azul), porque la defensa evalúa ambas cosas.}
+
+\subsection{Configuraciones}
+\verde{En el modelo de SolidWorks hay configuraciones en la corona (15-1009), en la barra portaherramientas (15-1026) y en el ensamble general de la mandriladora (30-1000), como muestra la Tabla~\ref{tab:configuraciones}. Las demás piezas tienen una sola configuración.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Configuraciones definidas en el modelo. Fuente: Elaboración propia.}
+\label{tab:configuraciones}
+\begin{tabular}{@{} p{0.34\textwidth} p{0.26\textwidth} p{0.30\textwidth} @{}}
+\toprule
+\textbf{Pieza} & \textbf{Configuraciones} & \textbf{Parámetro que varía} \\
+\midrule
+Corona (15-1009) & Predeterminado y B-DienteHelicoidal & \verde{tipo de diente: recto o helicoidal (por confirmar)} \\
+Barra portaherramientas (15-1026) & Default y confg\_50 & \verde{diámetro de la barra (por confirmar)} \\
+Ensamble general (30-1000) & Predeterminado, config\_soldadura y config\_instalacion & \verde{estado de la máquina: en soldadura o en instalación (por confirmar)} \\
+Linterna del motor de giro (15-1024) & Predeterminado (L128) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verificación del avance}
+\verde{El avance axial se verifica a partir del paso del husillo trapecial Tr16$\times$4 (un filete, paso de 4\,mm): cada vuelta del husillo desplaza el carro 4\,mm, es decir, $4\,N$\,mm para $N$ vueltas (Tabla~\ref{tab:verif-avance}). Con la reducción de sinfín y corona de la unidad de avance, de relación $i = 30$ (un filete en el sinfín y 30 dientes en la corona), cada vuelta del motor paso a paso desplaza el carro $4/30 \approx 0{,}13$\,mm. El avance por vuelta de la barra, de 1 a 5\,mm, lo fija el sistema de control al coordinar la velocidad del motor con la rotación de la barra.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Desplazamiento del carro según las vueltas del husillo. Fuente: Elaboración propia, a partir del paso del husillo.}
+\label{tab:verif-avance}
+\begin{tabular}{@{}cc@{}}
+\toprule
+\textbf{Vueltas del husillo} & \textbf{Desplazamiento (mm)} \\
+\midrule
+1  & 4  \\
+5  & 20 \\
+10 & 40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ensamble}
+\verde{El ensamble se construyó con relaciones de posición entre las piezas (concéntricas y coincidentes) y con una relación de engranaje entre el sinfín y la corona. De este modo se verifican las interferencias y la posición de cada componente (Figuras~\ref{fig:explosionada} y~\ref{fig:posiciones}).}
+
+\begin{figure}[H]
+\centering
+\figimg{12-diseno-cad/recursos/explosionada.png}{vista explosionada de la unidad de giro}
+\caption{Vista explosionada de la unidad de giro. Fuente: Elaboración propia (SolidWorks).}
+\label{fig:explosionada}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{12-diseno-cad/recursos/vista-giro-iso.png}
+\subcaption{Isométrica.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{12-diseno-cad/recursos/vista-giro-frontal.png}
+\subcaption{Frontal.}
+\end{subfigure}
+
+\vspace{3mm}
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{12-diseno-cad/recursos/vista-giro-superior.png}
+\subcaption{Superior.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{12-diseno-cad/recursos/vista-giro-derecha.png}
+\subcaption{Derecha.}
+\end{subfigure}
+\caption{Ensamble de la unidad de giro en cuatro vistas. Fuente: Elaboración propia (SolidWorks).}
+\label{fig:posiciones}
+\end{figure}
+
+\verde{\textit{Análisis del equipo:} en las vistas se ve que el motor se une a la carcasa mediante una linterna y un acople de mandíbulas, y que la carcasa tiene el agujero central por donde pasa la barra. En nuestra opinión la disposición en línea es sencilla de ensamblar, pero el motor sobresale de la carcasa y alarga la unidad.}
+
+\subsection{Masa del conjunto}
+\verde{Según las propiedades físicas del modelo de SolidWorks, el ensamble de la unidad de giro (211203-30-1001) tiene una masa de 36,5\,kg, de la cual el motor WEG W22 100L con su carcasa y eje aporta 19,3\,kg; la unidad de avance (30-1005) tiene 1,04\,kg, el carro de avance (30-1012) 0,59\,kg y la barra portaherramientas 14,3\,kg. La especificación exige que el módulo más pesado no supere 15\,kg y la máquina completa 35\,kg (Tabla~\ref{tab:especificaciones}). Con estos valores el motor (19,3\,kg) y la unidad de giro completa (36,5\,kg) superan los 15\,kg, de modo que esa especificación no se cumple y debe resolverse: transportar el motor aparte, aligerar la carcasa o replantear qué se considera módulo.} \naranja{La masa de 14,3\,kg de la barra corresponde al modelo abierto en el momento de la lectura y parece alta para Ø35\,$\times$\,1000\,mm de acero (unos 7,5\,kg); verificar sus dimensiones. La cuchara (15-1031) figura con 984\,kg, lo que indica un error en su geometría o material, y por eso la masa del ensamble completo (1040\,kg) no es válida.}

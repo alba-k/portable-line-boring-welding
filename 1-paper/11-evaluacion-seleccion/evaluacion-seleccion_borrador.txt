@@ -1,0 +1,156 @@
+\section{Evaluación y selección de conceptos}
+
+\subsection{Ponderación de criterios a partir de las necesidades}
+Los pesos de los criterios se obtienen de la importancia de las necesidades del cliente, siguiendo el procedimiento de la matriz de evaluación de conceptos \cite{intro-Ulrich2013}. Cada criterio de selección se vincula con las necesidades de la Tabla~\ref{tab:necesidades} que representa y recibe una importancia de 1 a 5 con una regla única: 5 si la necesidad vinculada la expresa el 80\,\% o más de los encuestados, 4 si la expresa entre el 60 y el 79\,\%, y 3 si la encuesta no la mide directamente y el criterio proviene de los requisitos de diseño. El peso de cada criterio es su importancia dividida entre la suma de importancias, redondeado a porcentaje entero (Tabla~\ref{tab:pesos}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Derivación de los pesos de los criterios a partir de las necesidades del cliente. Fuente: Elaboración propia.}
+\label{tab:pesos}
+\begin{tabular}{@{} p{0.20\textwidth} p{0.50\textwidth} c c @{}}
+\toprule
+\textbf{Criterio} & \textbf{Necesidad vinculada y evidencia} & \textbf{Importancia} & \textbf{Peso} \\
+\midrule
+Precisión del recargue & N6: recargar tramos continuos de hasta 60\,mm, 7 de 8 técnicos (87,5\,\%); es además el problema central (Sección~3). & 5 & 24\,\% \\
+\addlinespace
+Portabilidad & N1: equipo portátil o de uso dual, 5 de 6 operadores (83,3\,\%). & 5 & 24\,\% \\
+\addlinespace
+Facilidad de manejo & N2: reducir paradas de 1 a 4 días, 6 de 6 operadores (100\,\%); N3: reducir la fatiga del operario, 4 de 6 (66,7\,\%). & 5 & 24\,\% \\
+\addlinespace
+Durabilidad & Sin pregunta directa en la encuesta; requisito de diseño por la operación en campo con vibración y calor del arco. & 3 & 14\,\% \\
+\addlinespace
+Facilidad de manufactura & Sin pregunta directa en la encuesta; requisito de diseño por la fabricación local frente a equipos importados (Sección~\ref{sec:busqueda-externa}). & 3 & 14\,\% \\
+\midrule
+\textbf{Total} & & 21 & 100\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las necesidades N4 (diámetros de Ø30 a 150\,mm), N5 (longitud entre ojos de hasta 600\,mm), N7 (energía de la red de 220\,V o de un generador) y N8 (proceso de soldadura del taller) se tratan como requisitos que todo concepto debe cumplir, fijados en las especificaciones objetivo (Tabla~\ref{tab:especificaciones}); como no distinguen entre conceptos, no se ponderan.
+
+\subsection{Matriz de evaluación de conceptos}
+Con los pesos definidos se elabora la matriz de evaluación ponderada, que compara el concepto que continuó tras el filtrado (B) con el concepto mejorado (AD). Cada concepto se califica de 1 a 5 en cada criterio (1: no cumple; 3: cumple de forma aceptable; 5: cumple plenamente), y la calificación se multiplica por el peso correspondiente; la suma da la puntuación global.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de evaluación de conceptos. Fuente: Elaboración propia.}
+\label{tab:evaluacion}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Concepto B}} & \multicolumn{2}{c}{\textbf{Concepto AD}} \\
+\textbf{Criterio (peso)} & Calif. & Ponderada & Calif. & Ponderada \\
+\midrule
+Precisión del recargue (24\,\%)   &3 &0,72 &5 &1,20\\
+Portabilidad (24\,\%)             &5 &1,20 &3 &0,72\\
+Facilidad de manejo (24\,\%)      &4 &0,96 &4 &0,96\\
+Durabilidad (14\,\%)              &2 &0,28 &5 &0,70\\
+Facilidad de manufactura (14\,\%) &4 &0,56 &4 &0,56\\
+\midrule
+\textbf{Total} & & 3,72 & & 4,14 \\
+\textbf{Lugar} & & 2.\textsuperscript{o} & & 1.\textsuperscript{o} \\
+\textbf{¿Continuar?} & & No & & Desarrollar \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las calificaciones se justifican así. En precisión del recargue, el Concepto AD fija la barra sobre soportes soldados a la pieza, regula la velocidad del motorreductor y coordina el giro, el avance y el arco con el PLC (5), mientras que la base magnética del Concepto B puede desplazarse por la vibración y por el calor del arco, que además reduce la fuerza del imán (3). En portabilidad, el Concepto B se monta sin soldar y su motor con correa es liviano (5); el AD requiere puntear los pies de los soportes en la pieza y lleva el motorreductor en el extremo de la barra, aunque la fuente de soldadura ya está en el sitio para el recargue (3). En facilidad de manejo ambos obtienen 4: el B se monta más rápido, y el AD compensa el punteo con un ciclo programado que reduce la intervención del operario durante el recargue. En durabilidad, la base magnética, la correa y el microcontrolador del Concepto B son más vulnerables a la vibración y al ambiente de taller (2) que la fijación soldada, el motorreductor y el PLC industrial del AD (5). En facilidad de manufactura ambos obtienen 4, porque combinan componentes comerciales (motor, controlador y cable-manguera) con piezas sencillas de taller, como los soportes y el asiento transversal en la barra.
+
+\subsection{Análisis de sensibilidad}
+Para comprobar que la selección no depende de la ponderación elegida, se recalculó la matriz con dos juegos de pesos alternativos. Con pesos iguales (20\,\% por criterio), como en la matriz de filtrado, el Concepto AD obtiene 4,20 frente a 3,60 del Concepto B. Con los pesos de la primera versión del estudio (portabilidad 35\,\%, precisión 25\,\%, manejo 15\,\%, durabilidad 15\,\% y manufactura 10\,\%), el AD obtiene 4,05 frente a 3,80. El Concepto B solo superaría al AD si la portabilidad pesara más del 37\,\% \emph{con los demás pesos en proporción}, un valor que no se corresponde con las necesidades relevadas.
+
+
+\verde{Como lo muestra la Figura~\ref{fig:sensibilidad}, las puntuaciones del Concepto AD y del Concepto B se cruzan cuando el peso de la portabilidad llega a 37\,\%, con los demás pesos en proporción; con el peso base de 24\,\% el AD mantiene una ventaja de 0,42 puntos.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[->] (0,0) -- (10.4,0);
+\node[below] at (5,-0.75) {\small Peso de la portabilidad (\%)};
+\draw[->] (0,0) -- (0,6.2) node[above] {\small Puntuación};
+\foreach \x/\l in {0/0,1.667/10,3.333/20,5/30,6.667/40,8.333/50,10/60}{\draw (\x,0.05)--(\x,-0.05) node[below]{\small \l};}
+\foreach \y/\l in {0/2{,}5,1.364/3,2.727/3{,}5,4.091/4,5.455/4{,}5}{\draw (0.05,\y)--(-0.05,\y) node[left]{\small \l};}
+\draw[thick] (0,5.455) -- (10,3.0) node[right] {\small AD};
+\draw[thick,dashed] (0,2.225) -- (10,4.98) node[right] {\small B};
+\fill (4,4.47) circle (2pt) node[above right] {\small AD 4,14};
+\fill (4,3.33) circle (2pt) node[below right] {\small B 3,72};
+\draw[dotted] (6.2,0) -- (6.2,3.93);
+\node[right] at (6.25,1.0) {\small cruce en 37\,\%};
+\end{tikzpicture}
+\caption{Sensibilidad de la selección al peso de la portabilidad. Fuente: Elaboración propia, a partir de la Tabla~\ref{tab:evaluacion}.}
+\label{fig:sensibilidad}
+\end{figure}
+
+\naranja{Sugerencia: si el docente cuestiona la portabilidad, defender con esta figura que el AD solo pierde si la portabilidad pesara más de 37\,\% (aunque el 83,3\,\% de los operadores prefiere un equipo portátil, ese criterio comparte peso con manejo y precisión).}
+
+\subsection{Selección del concepto final}
+Como resultado de la evaluación ponderada, el \textbf{Concepto AD} (Figura~\ref{fig:concepto-seleccionado}) es el seleccionado, con \textbf{4,14 sobre 5,00} frente a 3,72 del Concepto B. Su ventaja en precisión del recargue (1,20 frente a 0,72) y en durabilidad (0,70 frente a 0,28) compensa la menor portabilidad (0,72 frente a 1,20). La fijación soldada, el motorreductor con regulación de velocidad, el asiento transversal en la barra y el control por PLC con HMI aportan la estabilidad geométrica, la velocidad estable en todo el rango de trabajo y la repetibilidad que exige el problema. El Concepto AD pasa a la fase de diseño de detalle, modelado CAD y análisis por elementos finitos. \verde{En esa fase el concepto se precisó con un sinfín y una corona para el giro y un husillo para el avance (Sección~\ref{sec:cad}), sin cambiar su lógica.} \verde{En el diseño de detalle la máquina no se suelda a la pieza: la barra se centra en el alojamiento con dos conos centradores y se sujeta con una araña de sujeción (piezas 15-1027 a 15-1030), de modo que la fijación es mecánica.} \naranja{Esto mejora el argumento de portabilidad: la nota baja de portabilidad del AD (3 de 5) se debía a puntear los pies de los soportes, y sin soldadura ese inconveniente desaparece. Confirmar con Julio que la araña y los conos fijan la máquina sin soldar, y decidir si se reconoce en la sección 11 que el diseño final supera esta debilidad del concepto.} 
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+% barra
+\draw[line width=0.6pt] (0,-0.2) rectangle (9.0,0.2);
+\draw[dash dot, line width=0.3pt] (-0.4,0) -- (9.4,0);
+% carcasa
+\draw[line width=0.8pt] (2.4,-1.9) rectangle (6.6,1.9);
+\node[font=\footnotesize] at (4.5,2.25) {Carcasa de la unidad de giro};
+% eje hueco y corona
+\draw[line width=0.6pt, fill=gray!15] (2.9,-0.75) rectangle (6.1,0.75);
+\node[font=\footnotesize, align=center] at (3.3,-1.2) {Eje hueco\\portacorona};
+\draw[line width=0.7pt, fill=white] (4.15,-1.5) rectangle (4.85,1.5);
+\node[font=\footnotesize] at (5.55,1.5) {Corona};
+% sinfin vertical
+\draw[line width=0.7pt, fill=white] (4.95,-1.7) rectangle (5.35,-0.7);
+\node[font=\footnotesize] at (6.1,-1.3) {Sinfín};
+% motor
+\draw[line width=0.8pt] (4.7,-3.6) rectangle (5.6,-1.9);
+\node[align=center, font=\footnotesize] at (7.4,-2.8) {Motor asincrónico\\WEG W22 (B14)};
+\draw[line width=0.3pt] (5.6,-2.8) -- (6.2,-2.8);
+\draw[-{Latex}, line width=0.4pt] (5.15,-1.75) -- (5.15,-1.9);
+\node[font=\footnotesize] at (1.0,0.55) {Barra};
+\node[font=\footnotesize, align=center] at (8.0,0.7) {a la\\herramienta};
+\end{tikzpicture}}
+\subcaption{Unidad de giro (corte).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+% motor paso a paso
+\draw[line width=0.8pt] (-0.2,0.0) rectangle (1.4,1.5);
+\node[align=center, font=\footnotesize] at (0.6,0.75) {Motor\\paso a paso};
+% carcasa de avance
+\draw[line width=0.8pt] (1.4,-0.3) rectangle (4.2,1.8);
+\node[align=center, font=\footnotesize] at (2.8,2.25) {Carcasa de avance};
+\draw[line width=0.6pt, fill=white] (1.6,0.55) rectangle (3.0,0.95);
+\node[font=\footnotesize] at (2.3,1.35) {Sinfín};
+\draw[line width=0.7pt, fill=white] (3.2,-0.1) rectangle (3.6,1.6);
+\node[font=\footnotesize] at (3.4,-0.65) {Corona};
+% husillo
+\draw[line width=0.5pt] (4.2,0.55) -- (9.3,0.55);
+\draw[line width=0.5pt] (4.2,0.95) -- (9.3,0.95);
+\node[font=\footnotesize, align=center] at (5.4,1.45) {Husillo\\Tr16$\times$4};
+% carro
+\draw[line width=0.7pt, fill=white] (6.9,-0.2) rectangle (7.8,1.5);
+\node[font=\footnotesize] at (7.35,-0.65) {Carro};
+% barra
+\draw[line width=0.6pt] (7.8,-1.5) rectangle (9.3,-1.1);
+\draw[line width=0.4pt] (7.35,-0.2) -- (7.35,-1.3) -- (7.8,-1.3);
+\node[font=\footnotesize] at (8.5,-1.9) {Barra};
+\draw[-{Latex}, line width=0.6pt] (8.1,2.0) -- (9.2,2.0);
+\node[font=\footnotesize] at (8.6,2.35) {avance};
+\end{tikzpicture}}
+\subcaption{Unidad de avance.}
+\end{subfigure}
+\caption{Concepto AD seleccionado, según el diseño de detalle: (a) unidad de giro y (b) unidad de avance. Del Modelo A proviene el motorreductor; del Modelo D, el asiento transversal en la barra; de ambos, el criterio de fijación a la pieza. Fuente: Elaboración propia.}
+\label{fig:concepto-seleccionado}
+\end{figure}
+\naranja{Sugerencia: esquema redibujado en dos imágenes (giro y avance) según el diseño final; el control (PLC con HMI), el cable-manguera y el colector rotativo del concepto no están modelados y por eso no se dibujan. Confirmar la ubicación real de los componentes con los ensambles 30-1001 y 30-1005.}
+
+
+\subsection{Reflexión sobre el resultado y el proceso}
+El método de dos etapas facilitó la decisión del equipo: la matriz de filtrado redujo cuatro modelos a dos alternativas y mostró que los modelos A y D se complementaban, y la matriz ponderada hizo explícito por qué el Concepto AD supera al B pese a su menor portabilidad. Cada peso y cada calificación quedan vinculados a una necesidad o a un requisito de diseño, lo que documenta la decisión. Como mejora del proceso, la encuesta debería preguntar directamente por la durabilidad y la facilidad de manufactura, que hoy se ponderan como requisitos de diseño, y las calificaciones deberían contrastarse con la opinión de los técnicos encuestados o con un prototipo.

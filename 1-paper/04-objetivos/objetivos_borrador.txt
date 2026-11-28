@@ -1,0 +1,16 @@
+\section{Objetivos}
+
+\subsection*{Objetivo general}
+Diseñar un sistema portátil y semiautomatizado de recargue por soldadura y mandrinado para alojamientos de pasadores de maquinaria pesada, mediante modelado CAD y análisis CAE, con el fin de controlar la rotación y el avance de la herramienta y garantizar un recargue uniforme para el mandrinado final.
+
+\subsection*{Objetivos específicos}
+\begin{enumerate}
+    \item Establecer las especificaciones objetivo del sistema mediante la encuesta a soldadores y operadores, la búsqueda externa y las normas aplicables, para fijar los rangos de diseño de Ø30 a 150\,mm de diámetro y de 100 a 600\,mm entre centros.
+    \item Seleccionar el concepto de diseño mediante el método de cinco pasos y la evaluación ponderada, para definir la arquitectura de módulos del sistema.
+    \item Modelar las piezas, configuraciones y ensamble del sistema mediante CAD paramétrico, con materiales y componentes comerciales, para representar el mandrinado y el recargue con una masa montada de hasta 35\,kg y un módulo más pesado de hasta 15\,kg.
+    \item \verde{Verificar la carcasa de la unidad de giro y la barra mediante análisis CAE y cálculo analítico, para comprobar un factor de seguridad de al menos 2 y evaluar la flecha de la barra frente a la tolerancia IT7 del alojamiento.}
+    \item \verde{Verificar el mecanismo de avance a partir del paso del husillo y de la relación de su reducción, para comprobar que desplace la barra de forma uniforme y coordinada con su giro.}
+    \item Elaborar los planos de piezas y del ensamble mediante las normas ISO de dibujo técnico, para documentar la fabricación del sistema.
+\end{enumerate}
+
+\naranja{Decisión asumida por Claude (a pedido de Json): el objetivo 4 pasa a la carcasa y la barra, que son las piezas con estudio FEA, y se habla de ``evaluar'' la flecha porque con la barra de 1000\,mm la flecha analítica en el caso C2 supera la tolerancia IT7 (ver Sección~\ref{sec:fea}). El objetivo 5 pasa a verificación por simulación en el ensamble CAD, que se puede demostrar con un criterio medible: 4\,mm de desplazamiento por vuelta del husillo Tr16$\times$4.} \naranja{Sugerencia: si se imprime el soporte del avance (soporte\_avance\_sinfin\_husillo.stl, 80\,$\times$\,50\,$\times$\,118\,mm) y se mide 40\,mm en 10 vueltas, volver a redactar el objetivo 5 como ``construir un prototipo impreso en 3D''. Mientras no exista, no afirmar que se imprimió.}

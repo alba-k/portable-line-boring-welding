@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.5cm]{geometry}
+
+% Convención de colores del borrador
+\newcommand{\nuevo}[1]{\textcolor{green!45!black}{#1}}        % texto nuevo
+\newcommand{\alt}[1]{\textcolor{red}{#1}}                      % alternativa por desarrollar
+\newcommand{\sug}[1]{\textcolor{orange!90!black}{#1}}          % sugerencia
+\newcommand{\dato}[1]{\textcolor{red}{[#1]}}                   % dato que falta
+
+\title{Borrador del marco teórico: FEA y CAD paramétrico}
+\author{Mandriladora portátil y sistema de recargue (IMT-211)}
+\date{27 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Leyenda:} \nuevo{verde = texto nuevo}; \alt{rojo = alternativa o dato por desarrollar}; \sug{naranja = sugerencia}. No se incluyen cifras de cargas, materiales ni resultados que no estén en los archivos del proyecto; esos puntos quedan marcados como \dato{dato por confirmar}.
+
+%====================================================================
+\section{Análisis por elementos finitos (FEA)}
+%====================================================================
+
+\subsection{Idea general del método}
+\nuevo{El método de los elementos finitos (FEM) sustituye una pieza continua por un conjunto finito de elementos conectados por nodos. Sobre cada elemento el desplazamiento se aproxima con funciones de forma, y el ensamblaje de todos los elementos produce un sistema de ecuaciones algebraicas que se resuelve para los desplazamientos nodales. A partir de ellos se calculan deformaciones y tensiones. En esta etapa del proyecto el FEA se usa para verificar piezas ya modeladas en CAD, no para dimensionarlas desde cero: el dimensionamiento inicial se hizo con cálculo a mano y hoja de cálculo.}
+
+\subsection{Estudio estático lineal}
+\nuevo{El estudio estático lineal resuelve el equilibrio
+\begin{equation}
+  [K]\{u\}=\{F\},
+\end{equation}
+donde $[K]$ es la matriz de rigidez global, $\{u\}$ el vector de desplazamientos nodales y $\{F\}$ el vector de cargas. Se apoya en tres hipótesis que conviene declarar en el informe:}
+\begin{itemize}
+  \item \nuevo{\emph{Material lineal elástico}: la tensión es proporcional a la deformación (ley de Hooke) y no hay plasticidad.}
+  \item \nuevo{\emph{Pequeños desplazamientos}: la geometría no cambia de forma apreciable al cargar, de modo que $[K]$ es constante.}
+  \item \nuevo{\emph{Cargas estáticas}: se aplican lentamente, sin efectos de inercia ni de amortiguamiento.}
+\end{itemize}
+\nuevo{Si alguna hipótesis no se cumple (por ejemplo, contacto con separación o grandes deformaciones), el resultado lineal es solo una aproximación y debe indicarse como limitación.}
+
+\subsection{Malla}
+\nuevo{La calidad de la malla decide la calidad del resultado. Los puntos que se deben explicar son:}
+\begin{itemize}
+  \item \nuevo{\emph{Tipo de elemento}: tetraedros de segundo orden (parabólicos) suelen preferirse en geometrías 3D complejas porque representan mejor los gradientes de tensión que los de primer orden.}
+  \item \nuevo{\emph{Refinamiento local}: en radios de acuerdo, agujeros, chaveteros y asientos de rodamiento, donde hay concentración de tensiones, la malla debe ser más fina que en las zonas de baja tensión.}
+  \item \nuevo{\emph{Convergencia de malla}: se repite el estudio con malla cada vez más fina y se verifica que la tensión máxima deje de cambiar de forma significativa. Sin este control, un valor de tensión no es confiable.}
+  \item \nuevo{\emph{Singularidades}: en esquinas vivas o en cargas puntuales la tensión calculada crece sin límite al refinar; esos valores no deben usarse para el factor de seguridad.}
+\end{itemize}
+\sug{Sugerencia: documentar en una tabla, para cada pieza analizada, el tipo y tamaño de elemento, el número de nodos y elementos y el resultado de la convergencia. \dato{valores reales: se obtienen al correr el estudio}.}
+
+\subsection{Sujeciones y cargas}
+\nuevo{Las condiciones de borde son la parte del modelo que más se equivoca y la que más cambia el resultado.}
+\begin{itemize}
+  \item \nuevo{\emph{Sujeciones}: una sujeción fija impide todos los desplazamientos de la cara elegida; es más rígida que la realidad y puede dar tensiones locales exageradas cerca de ella. Una sujeción con geometría de apoyo (cojinete, rodillo o solo traslación en una dirección) reproduce mejor un apoyo real.}
+  \item \nuevo{\emph{Cargas}: fuerza, momento, presión, peso propio. Deben salir de los casos de carga ya definidos (etapa 5.1, cálculo a mano): diagrama de cuerpo libre, peso, torque del motor, fuerza de la correa y reacción de la antorcha. \dato{valores de cada caso: tomar de la hoja de cálculo de casos de carga}.}
+  \item \nuevo{\emph{Principio de Saint-Venant}: los efectos de la forma exacta de aplicar una carga se desvanecen lejos de ella, por lo que los resultados cerca de sujeciones y cargas no deben interpretarse literalmente.}
+  \item \nuevo{\emph{Contactos}: entre piezas ensambladas se puede usar contacto unido (bonded, más simple y lineal) o contacto con fricción o separación (no lineal, más fiel pero más costoso).}
+\end{itemize}
+\alt{Alternativa por desarrollar: modelar el contacto de los rodamientos con el eje y la carcasa como unido frente a un apoyo con sujeción cilíndrica. Falta decidir cuál se usa y justificar la diferencia.}
+
+\subsection{Tensión de von Mises}
+\nuevo{Para materiales dúctiles, como los aceros que se usan en el proyecto, se compara la tensión equivalente de von Mises con el límite elástico. Con las tensiones principales $\sigma_1,\sigma_2,\sigma_3$:
+\begin{equation}
+  \sigma_{vM}=\sqrt{\tfrac{1}{2}\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]}.
+\end{equation}
+Se basa en la energía de distorsión: el material empieza a fluir cuando $\sigma_{vM}$ alcanza el límite elástico $\sigma_y$ obtenido en un ensayo uniaxial. La tensión de von Mises es siempre positiva y no indica si la pieza está en tracción o compresión; para eso se miran también las tensiones principales.}
+
+\subsection{Factor de seguridad}
+\nuevo{El factor de seguridad de un estudio estático es
+\begin{equation}
+  n=\frac{\sigma_y}{\sigma_{vM,\max}}.
+\end{equation}
+Un valor $n>1$ indica que no hay fluencia bajo esa carga. Qué valor es aceptable depende de la incertidumbre en cargas y material, de las consecuencias de una falla y de si hay carga variable. \dato{valor mínimo de $n$ exigido por el proyecto: confirmar con el docente}. El límite elástico $\sigma_y$ debe ser el del material realmente asignado a la pieza. \dato{material y $\sigma_y$ de cada pieza: tomar de las propiedades del modelo CAD}.}
+
+\sug{Sugerencia: para cargas que se repiten (giro de la barra), el criterio de fluencia no basta; mencionar la fatiga como límite del alcance del estudio estático, o desarrollarla en otro análisis.}
+
+\subsection{Análisis de frecuencias}
+\nuevo{El estudio de frecuencias calcula las frecuencias naturales y los modos de vibrar resolviendo
+\begin{equation}
+  \left([K]-\omega^2[M]\right)\{\phi\}=\{0\},
+\end{equation}
+donde $[M]$ es la matriz de masa, $\omega$ la frecuencia angular natural y $\{\phi\}$ el modo. No requiere cargas, solo geometría, material y sujeciones, y no entrega tensiones. Sirve para comprobar que ninguna frecuencia natural coincide con las de excitación (por ejemplo, la velocidad de giro de la barra y el motor); si coinciden hay riesgo de resonancia. \dato{velocidad de giro de la barra y del motor: tomar del diseño de la unidad de giro}.}
+
+\subsection{Piezas prioritarias del estudio}
+\nuevo{Por el alcance de la materia se priorizan dos piezas, con una tercera opcional:}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}X X@{}}
+\toprule
+\textbf{Pieza} & \textbf{Por qué} & \textbf{Datos que faltan} \\
+\midrule
+Carcasa 1005 (cuerpo de la unidad de giro) & Aloja los rodamientos, el sinfín y la corona y se sujeta a la estructura. & \dato{casos de carga, sujeción real, material} \\
+Barra $\varnothing$35 (1001, config.\ A) & Transmite el giro y el avance, trabaja en flexión y torsión. & \dato{longitud libre, carga de corte, apoyos} \\
+Eje hueco 1002 (opcional) & Soporta la corona y los rodamientos de rodillos cónicos. & \dato{torque, carga de rodamientos} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\alt{Por desarrollar: la barra $\varnothing$50 (config.\ B) queda fuera si el alcance se limita a la config.\ A; decidir si se compara con la B.}
+
+\subsection{Limitaciones}
+\sug{Sugerencia de redacción: cerrar la sección con las limitaciones del estudio (material isótropo y lineal, soldadura no modelada como cordón, carga estática, contactos simplificados, sin fatiga). Evita que el resultado se lea como una garantía de la pieza real.}
+
+%====================================================================
+\section{CAD paramétrico}
+%====================================================================
+
+\subsection{Modelado paramétrico}
+\nuevo{En un modelo paramétrico la geometría se define por cotas y relaciones, no por coordenadas fijas. Cambiar una cota actualiza todo el modelo y sus planos. Se apoya en cuatro elementos: croquis con restricciones, operaciones ordenadas en un árbol de historial, relaciones entre piezas en el ensamble y variables que controlan las cotas.}
+
+\subsection{Variables globales y ecuaciones}
+\nuevo{En SolidWorks las variables globales se declaran en el administrador de ecuaciones y se pueden exportar a un archivo de texto compartido, al que cada pieza se vincula mediante \emph{Link to external file}. Así una sola variable, por ejemplo el diámetro de la barra, controla varias piezas a la vez (casquillo reductor, eje hueco, tapas). El proyecto usa la convención \texttt{TIPO\_ELEMENTO\_Detalle}: el tipo indica la magnitud (D diámetro, L longitud, B ancho, T espesor, H altura, A distancia entre ejes, M módulo, Z dientes, N cantidad, i relación, R radio, C chaflán) y el elemento es un código de tres letras (BAR, EJH, CAS, TAP, CUE, SEP, COR, SIN, ROD, entre otros). Ejemplo del proyecto: \texttt{D\_CAS\_Int = "D\_BAR"} hace que el diámetro interior del casquillo siga al de la barra.}
+
+\nuevo{Ventajas que conviene justificar en el informe: consistencia entre piezas, menos errores al cambiar una medida y trazabilidad, porque cada valor tiene un nombre y un comentario.}
+\begin{itemize}
+  \item \alt{Por desarrollar: comparar el archivo de variables compartido con las ecuaciones dentro de cada pieza; falta decidir cuál se deja como fuente única y cómo se evitan duplicados.}
+  \item \sug{Sugerencia: incluir en el informe una tabla corta con 6 a 8 variables clave (por ejemplo \texttt{D\_BAR}, \texttt{L\_EJH\_Total}, \texttt{A\_SIN\_COR}) y su dependencia, tomadas de los archivos de variables.}
+\end{itemize}
+
+\subsection{Configuraciones}
+\nuevo{Una configuración es una variante de la misma pieza dentro de un solo archivo. En el proyecto la barra portaherramientas tiene la configuración A ($\varnothing$35) y la B ($\varnothing$50), y la chaveta de guía cambia de tamaño con ellas (B~10$\times$8 en A y B~14$\times$9 en B, según las variables globales). Se pueden controlar con una tabla de diseño, que es una hoja de cálculo que asigna a cada configuración sus valores de cota y de supresión de operaciones.}
+\alt{Por desarrollar: tabla de diseño de la barra y de la carcasa 1005, y qué configuraciones heredan de qué variables.}
+\sug{Sugerencia: añadir una figura o tabla con las dos configuraciones lado a lado, y una frase sobre qué ensambles se actualizan automáticamente al cambiar de configuración.}
+
+\subsection{Codificación de planos y archivos}
+\nuevo{La codificación sigue la norma pedida por el docente. El nombre del archivo es código, revisión y nombre en español sin tildes, por ejemplo \texttt{211203-15-1001 R00 Barra portaherramientas}. El código \texttt{211203-TT-10CC} se lee así: \texttt{2112} = materia y semestre, \texttt{03} = proyecto de soldadura, \texttt{TT} = tipo (15 pieza, 30 ensamble, 31 implantación, 20 plano cliente, 21 layout), \texttt{10} = zona, \texttt{CC} = contador. La revisión \texttt{Rnn} empieza en R00. Los componentes comprados (rodamientos, tornillos, motores) no llevan código. Los subensambles nuevos tienen un contador propio que empieza en 01.}
+\sug{Sugerencia: explicar en una frase por qué el control de revisiones evita que dos personas trabajen sobre versiones distintas, y citar la carpeta de obsoletos como parte del proceso.}
+
+\subsection{Relación entre CAD paramétrico y FEA}
+\nuevo{Cuando el estudio estático sale con un factor de seguridad bajo, el modelo paramétrico permite cambiar un espesor o un radio mediante una variable y repetir el estudio sin rehacer la geometría. Ese ciclo (modelar, analizar, ajustar la variable, volver a analizar) es el argumento central de unir ambos temas.}
+\alt{Por desarrollar: un ejemplo real del proyecto de ese ciclo, con una variable de la carcasa 1005. Solo se puede escribir cuando existan resultados del estudio.}
+
+%====================================================================
+\section{Ronda 2: conexión con los datos reales de la Sección~13}
+%====================================================================
+\nuevo{Esta sección contrasta el marco teórico con lo que ya está escrito en \texttt{13-analisis-fea}. Lo que sigue sale de ese archivo; lo que no está allí queda como dato por confirmar.}
+
+\subsection{Datos del proyecto que el marco debe respaldar}
+\begin{itemize}
+  \item \nuevo{Criterio de aceptación de la Sección~13: factor de seguridad mínimo de 2 y desplazamiento compatible con la tolerancia del alojamiento (IT7 en Ø100\,mm, 35\,\textmu m, según la Sección~13).}
+  \item \nuevo{Casos de carga C1 a C3 con $F_c=k_c\,a_p\,f$, $F_r\approx0{,}4F_c$ y $F_a\approx0{,}3F_c$ y $k_c=2500$\,N/mm$^2$.} \alt{Falta confirmar $k_c$ y las proporciones con la fuente citada: el propio archivo lo marca como \texttt{POR CONFIRMAR}.}
+  \item \nuevo{Viga simplemente apoyada de luz 600\,mm con la herramienta a 50\,mm del apoyo, y flecha $\delta=Fa^2b^2/(3EIL)$.}
+\end{itemize}
+
+\subsection{Comprobación de las cifras de la barra}
+\nuevo{Recalculé a mano las cifras analíticas de la Sección~13 con $d=35$\,mm ($I=\pi d^4/64\approx 7{,}37\times10^4$\,mm$^4$):}
+\begin{itemize}
+  \item \nuevo{Con $E=205$\,GPa, $F=808$\,N, $a=50$\,mm, $b=550$\,mm se obtiene $\delta\approx22{,}5$\,\textmu m, igual que el texto.}
+  \item \nuevo{La tensión de von Mises de 10,7\,MPa se reproduce con $M=Fab/L\approx37{,}0$\,N\,m (flexión $\approx8{,}8$\,MPa) y $T=30$\,N\,m (cortante $\approx3{,}6$\,MPa), con $\sigma_{vM}=\sqrt{\sigma^2+3\tau^2}$.}
+  \item \alt{Observación: los 160\,\textmu m en el centro de la luz se reproducen con $F=538$\,N (caso C1), no con los 808\,N del caso C2 (con 808\,N daría $\approx241$\,\textmu m). Conviene que el texto indique con qué caso se calculó, o recalcular con C2.}
+  \item \alt{El valor de $E$ no aparece escrito; el resultado coincide con $E\approx205$\,GPa. Declararlo en el informe.}
+\end{itemize}
+
+\subsection{Diferencia entre la Sección~13 y las piezas prioritarias}
+\sug{La Sección~13 describe como pieza crítica el soporte del lado motriz (placa portarrodamiento, aluminio 6061-T6 y pies de A36) y como representativa la barra L800. Las piezas prioritarias acordadas ahora son la carcasa 1005 y la barra Ø35, con el eje 1002 opcional. Opciones a decidir:}
+\begin{itemize}
+  \item \alt{Alternativa A: reemplazar el Estudio~1 por la carcasa 1005 (más coherente con el modelo CAD actual).}
+  \item \alt{Alternativa B: mantener el soporte como Estudio~1 y agregar la carcasa 1005 como Estudio~3.}
+  \item \sug{Sugerencia: elegir una sola y actualizar objetivos y conclusiones, porque deben responder a las mismas piezas.}
+\end{itemize}
+
+\subsection{Preparación del estudio de la carcasa 1005}
+\nuevo{Con lo que ya se conoce, el estudio puede declararse así; los puntos en rojo se completan antes de correrlo:}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}X@{}}
+\toprule
+\textbf{Elemento} & \textbf{Qué debe quedar definido} \\
+\midrule
+Geometría & Cuerpo 1005 en su revisión vigente; suprimir roscas cosméticas y detalles menores que no cambien la rigidez. \\
+Material & \dato{material y $S_y$ de la propiedad del modelo CAD} \\
+Sujeción & \dato{cómo se fija la carcasa a la estructura} \\
+Cargas & Reacciones de los rodamientos del eje hueco (caso C2 con factor de servicio 2, según la Sección~13) y reacción del sinfín. \dato{valores en N} \\
+Contactos & \alt{unido frente a apoyo cilíndrico (ver sección de sujeciones)} \\
+Malla & Segundo orden, refinada en asientos de rodamiento; \dato{tamaño de elemento} \\
+Resultados & von Mises, desplazamiento en el asiento y factor de seguridad frente al criterio de 2. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Frecuencias: qué falta para el estudio}
+\sug{Para el estudio de frecuencias de la barra hacen falta las velocidades de giro y la masa del portaherramienta. En los archivos revisados no están como dato cerrado, por eso quedan como \dato{rpm de la barra y del motor}. Una vez definidas, comparar la primera frecuencia natural con la frecuencia de giro.}
+
+%====================================================================
+\section{Sugerencias para las secciones 12 y 13}
+%====================================================================
+\sug{No tengo el texto actual de las secciones 12 y 13 en este borrador; las siguientes son sugerencias genéricas de estructura, a confirmar contra la rúbrica y el artefacto de revisión.}
+\begin{itemize}
+  \item \sug{Sección 12 (caso de FEA): orden recomendado: objetivo del estudio, pieza y material, hipótesis, sujeciones y cargas (con su origen en el cálculo a mano), malla y convergencia, resultados (von Mises, desplazamiento, factor de seguridad), discusión y limitaciones.}
+  \item \sug{Sección 13 (CAD paramétrico): orden recomendado: variables globales y convención de nombres, configuraciones, tablas de diseño, codificación de planos, y un ejemplo de cambio de una variable que se propaga al ensamble.}
+  \item \sug{En ambas, cada afirmación numérica debe llevar su fuente (archivo de variables, hoja de cálculo o salida del programa); lo que no tenga fuente queda como \dato{dato por confirmar}.}
+\end{itemize}
+
+%====================================================================
+\section{Referencias (por confirmar edición y año)}
+%====================================================================
+\sug{Textos de referencia reconocidos del área; antes de citarlos hay que verificar edición, año y editorial en la biblioteca:}
+\begin{itemize}
+  \item \sug{Cook, R.\ D., Malkus, D.\ S., Plesha, M.\ E., Witt, R.\ J. \emph{Concepts and Applications of Finite Element Analysis}.}
+  \item \sug{Zienkiewicz, O.\ C., Taylor, R.\ L. \emph{The Finite Element Method}.}
+  \item \sug{Budynas, R.\ G., Nisbett, J.\ K. \emph{Shigley's Mechanical Engineering Design} (criterio de von Mises y factor de seguridad).}
+  \item \sug{Shah, J.\ J., Mäntylä, M. \emph{Parametric and Feature-Based CAD/CAM}.}
+\end{itemize}
+
+\end{document}

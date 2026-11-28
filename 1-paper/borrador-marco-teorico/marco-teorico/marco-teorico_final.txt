@@ -1,0 +1,320 @@
+\section{Marco teórico}
+\label{sec:marco-teorico}
+% BORRADOR (27-11-2026, Claude). Código de colores:
+%   VERDE   = texto nuevo (todo este archivo es nuevo)
+%   ROJO    = alternativa que falta desarrollar
+%   NARANJA = sugerencia para Mauri y Julio
+\newenvironment{nuevo}{\begingroup}{\endgroup}
+\newcommand{\pend}[1]{}
+\newcommand{\dato}[1]{[pendiente]}
+\newcommand{\sug}[1]{}
+
+
+\begin{nuevo}
+Esta sección resume los conceptos que se usan en el diseño de detalle de las Secciones~\ref{sec:cad} y~\ref{sec:fea}. Se dejan solo las ecuaciones que el informe emplea y se indica de dónde sale cada dato del proyecto.
+
+\subsection{Mandrinado lineal}
+El mandrinado agranda y corrige un agujero existente con una herramienta de un solo filo montada en una barra \cite{fea-Kalpakjian2014}. En el mandrinado lineal \textit{in situ}, la barra se apoya en soportes con rodamiento alineados con el eje de los alojamientos, de modo que varios alojamientos coaxiales se mecanizan con una sola puesta a punto \cite{busqext-MaucotoolsGuia,busqext-ClimaxBB3000}. La barra gira y avanza, y la herramienta se regula en radio.
+
+La velocidad de giro se obtiene de la velocidad de corte $v_c$ (m/min) y del diámetro $D$ (mm):
+\begin{equation}
+n = \frac{1000\,v_c}{\pi D}
+\end{equation}
+Por ejemplo, con los datos de UG-100, Ø150\,mm a 20\,m/min da $n\approx42$\,rpm y Ø61\,mm a 30\,m/min da $n\approx157$\,rpm. El acabado mejora con avances pequeños, y la precisión del alojamiento se expresa con el grado de tolerancia IT de la norma ISO~286-1 \cite{busqext-ISO286-1}.
+
+La exactitud depende sobre todo de la rigidez de la barra: cuanto más se deforma bajo la fuerza de corte, peor es el resultado. La barra puede estar apoyada en dos soportes o en voladizo (Figura~\ref{fig:barra-cargas}); los valores del proyecto se calculan en la Sección~\ref{sec:fea} \cite{fea-Budynas2019}. La segunda condición es la alineación de los soportes con el eje del alojamiento, que en los equipos comerciales se resuelve con apoyos autoalineables y centradores \cite{busqext-US7020942,busqext-ClimaxBB3000}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+\draw[line width=0.7pt] (0,-0.12) rectangle (10,0.12);
+\draw[line width=0.6pt] (0,-0.12) -- (-0.35,-0.7) -- (0.35,-0.7) -- cycle;
+\draw[line width=0.6pt] (10,-0.12) -- (9.65,-0.7) -- (10.35,-0.7) -- cycle;
+\draw[line width=0.6pt, -{Latex}] (2,1.6) -- (2,0.15);
+\node at (2,1.9) {$F$};
+\draw[dashed, line width=0.5pt] (0,0) .. controls (2.5,-0.9) and (6,-0.9) .. (10,0);
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-1.2) -- (2,-1.2);
+\node at (1,-1.55) {$a$};
+\draw[line width=0.4pt, {Latex}-{Latex}] (2,-1.2) -- (10,-1.2);
+\node at (6,-1.55) {$b$};
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-2.0) -- (10,-2.0);
+\node at (5,-2.35) {$L$};
+\end{tikzpicture}}
+\subcaption{Barra apoyada en dos soportes.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+\draw[line width=0.7pt] (0,-0.12) rectangle (10,0.12);
+\draw[line width=0.8pt] (0,-1.0) -- (0,1.0);
+\foreach \y in {-0.9,-0.6,-0.3,0,0.3,0.6,0.9}{\draw[line width=0.3pt] (0,\y) -- (-0.35,\y-0.3);}
+\draw[line width=0.6pt, -{Latex}] (10,1.6) -- (10,0.15);
+\node at (10,1.9) {$F$};
+\draw[dashed, line width=0.5pt] (0,0) .. controls (4,0) and (8,-0.5) .. (10,-1.2);
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-1.9) -- (10,-1.9);
+\node at (5,-2.25) {$L$};
+\end{tikzpicture}}
+\subcaption{Barra en voladizo.}
+\end{subfigure}
+\caption{Esquemas de carga de la barra de mandrinar (sin escala): la línea de rayas indica la deformada. Fuente: Elaboración propia.}
+\label{fig:barra-cargas}
+\end{figure}
+
+\sug{el archivo CASOS-DE-CARGA aún describe la transmisión anterior (motor de 0,75\,kW y correa), mientras que UG-100 adopta servo con sinfín--corona 20:1. Indicar en la Sección~\ref{sec:fea} cuál respalda el par de 37,5\,N$\cdot$m, y citar la fuente de $k_c=2500$\,N/mm$^2$.}
+
+\subsection{Recargue por soldadura}
+El recargue deposita metal de aporte sobre una superficie desgastada para restituir su geometría \cite{antec-Lincoln-Hardfacing,busqext-ASM6A-2011}. En el proceso GMAW (MIG/MAG), un alambre continuo se funde con un arco eléctrico protegido por gas, lo que lo hace adecuado para automatizar, como en los equipos comerciales \cite{busqext-ClimaxBW3000,antec-Kou2020}. El calor aportado por unidad de longitud del cordón es
+\begin{equation}
+HI = \frac{\eta\,V\,I}{v}
+\end{equation}
+con $\eta$ la eficiencia del arco, $V$ la tensión, $I$ la corriente y $v$ la velocidad de soldadura \cite{antec-Kou2020}. Si este aporte es irregular, el depósito queda de espesor desigual y con defectos de fusión, que es el problema que motiva el proyecto.
+
+En un alojamiento cilíndrico la barra gira muy despacio y avanza axialmente, así que el cordón describe una hélice. El avance por vuelta fija la separación entre cordones, que debe ser menor que su ancho para que se solapen. Por eso el recargue necesita un giro mucho más lento que el mandrinado (0,3 a 3,2\,rpm frente a 10 a 193\,rpm) y un avance sincronizado con el giro. Después, el mandrinado quita el exceso hasta la cota final.
+
+\pend{comparar GMAW con GTAW (5 de 8 técnicos de la encuesta usan GTAW) en tasa de deposición, calidad del cordón y automatización.}
+
+\subsection{Transmisión de sinfín y corona}
+Un par sinfín--corona transmite el movimiento entre ejes que se cruzan a 90$^\circ$ con una reducción alta en una sola etapa \cite{fea-Budynas2019,necesid-Mott2018}. La relación de transmisión y el ángulo de hélice del sinfín son
+\begin{equation}
+i = \frac{Z_2}{Z_1}, \qquad \tan\lambda = \frac{m\,Z_1}{d_1}
+\end{equation}
+donde $Z_1$ son las entradas del sinfín, $Z_2$ los dientes de la corona, $m$ el módulo y $d_1$ el diámetro primitivo del sinfín \cite{necesid-Mott2018}. Un ángulo de hélice pequeño da más reducción y menos rendimiento, y puede hacer que la corona no pueda mover al sinfín (par autobloqueante), lo que depende del coeficiente de fricción $\mu$.
+
+La Tabla~\ref{tab:marco-sinfin} resume los dos pares del proyecto.
+
+\begin{table}[H]
+\centering
+\caption{Datos del par sinfín--corona de cada módulo. Fuente: UG-100 y MANUAL-AVANCE; $\lambda$, $L$ y $a$ calculados.}
+\label{tab:marco-sinfin}
+\begin{tabular}{lcc}
+\hline
+ & Unidad de giro & Avance lineal \\ \hline
+Módulo $m$ (mm) & 3 & 2 \\
+Entradas $Z_1$ / dientes $Z_2$ & 2 / 40 & 1 / 30 \\
+$d_1$ / $d_2$ (mm) & 30 / 120 & 20 / 60 \\
+Relación $i$ & 20 & 30 \\
+Distancia entre ejes $a$ (mm) & 75 & 40 \\
+Ángulo de hélice $\lambda$ & $11{,}3^\circ$ & $5{,}7^\circ$ \\
+Par en la corona $T_2$ (N$\cdot$m) & 38 (76 con FS 2) & 1,39 (2,77 con FS 2) \\
+Material propuesto de la corona & bronce & bronce \\ \hline
+\end{tabular}
+\end{table}
+
+\emph{Autobloqueo.} Con $\lambda=5{,}7^\circ$, el avance solo sería autobloqueante si $\mu\ge0{,}11$, y el giro ($\lambda=11{,}3^\circ$) exigiría $\mu\ge0{,}21$. Como $\mu$ aún no está confirmado con el catálogo, no se debe asegurar que el avance sostenga la herramienta por sí solo ni basar en eso el volante manual.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\LARGE]
+% barra
+\draw[line width=0.8pt, fill=gray!40] (0,0) rectangle (20,0.7);
+\draw[dash dot, line width=0.4pt] (-0.5,0.35) -- (20.5,0.35);
+\node[font=\Large] at (18.5,1.2) {herramienta};
+\draw[line width=0.8pt, fill=black!70] (18.2,0.7) rectangle (18.5,1.0);
+% unidad de giro (referencia)
+\draw[dashed, blue!60!black, line width=0.8pt] (9.6,-1.4) rectangle (14.4,3.2);
+\node[blue!60!black, font=\Large, anchor=west] at (9.9,-0.85) {caja principal (unidad de giro)};
+% husillo
+\draw[line width=0.8pt, fill=orange!20] (1.2,5.0) rectangle (12.2,5.5);
+% placa de empuje y rodamientos axiales
+\draw[line width=0.8pt, fill=orange!25, rounded corners=3pt] (1.5,0.7) rectangle (2.5,5.8);
+\draw[line width=0.8pt, fill=orange!70] (1.2,-0.1) rectangle (1.5,0.8);
+\draw[line width=0.8pt, fill=orange!70] (2.5,-0.1) rectangle (2.8,0.8);
+% tuerca con brida
+\draw[line width=0.8pt, fill=orange!70] (1.3,4.8) rectangle (2.7,5.7);
+% posicion final (carrera)
+\draw[dashed, orange!70!black, line width=0.7pt, rounded corners=3pt] (6.5,0.7) rectangle (7.5,5.8);
+\draw[line width=0.5pt, -{Latex}] (2.0,-1.1) -- (7.0,-1.1);
+\draw[line width=0.5pt, -{Latex}] (7.0,-1.1) -- (2.0,-1.1);
+\node[green!40!black, font=\Large\bfseries, anchor=east] at (7.2,-1.9) {carrera 150 mm};
+% caja del avance
+\draw[line width=0.9pt, fill=gray!12] (10.0,3.6) rectangle (13.6,7.4);
+\node[font=\Large] at (11.8,7.9) {Caja del avance};
+\draw[line width=0.8pt, fill=orange!70] (11.5,4.5) rectangle (12.1,6.4);
+\node[font=\Large, anchor=west] at (14.0,6.2) {Corona};
+\draw[line width=0.4pt] (13.95,6.1) -- (12.1,5.8);
+\foreach \x in {10.5,12.9}{\draw[line width=0.8pt, fill=white] (\x-0.2,4.8) rectangle (\x+0.2,6.2); \draw[line width=0.5pt] (\x-0.2,4.8)--(\x+0.2,6.2); \draw[line width=0.5pt] (\x-0.2,6.2)--(\x+0.2,4.8);}
+\draw[line width=0.8pt, fill=white] (11.8,4.0) circle (0.25);
+% etiquetas con guias
+\node[font=\Large, align=left, anchor=east] at (1.9,6.6) {Husillo Tr16$\times$4\\(Ø16, paso 4)};
+\draw[line width=0.4pt] (1.95,6.2) -- (2.2,5.5);
+\node[font=\Large, align=left, anchor=east] at (1.7,3.4) {Tuerca Tr16$\times$4\\con brida (bronce)};
+\draw[line width=0.4pt] (1.75,3.7) -- (1.6,4.8);
+\node[font=\Large, align=left, anchor=west] at (0.0,-3.6) {Rodamientos axiales\\y collares partidos};
+\draw[line width=0.4pt] (1.6,-3.0) -- (1.4,-0.1);
+\node[font=\Large] at (3.9,7.1) {Placa de empuje};
+\draw[line width=0.4pt] (3.1,6.8) -- (2.1,5.8);
+\node[font=\Large, align=left, anchor=west] at (13.9,4.4) {Sinfín pequeño\\(Ø20, acero)};
+\draw[line width=0.4pt] (13.85,4.3) -- (12.05,4.0);
+\node[font=\Large, align=left, anchor=east] at (9.6,8.6) {Rodamientos del husillo};
+\draw[line width=0.4pt] (9.7,8.5) -- (10.5,6.4);
+% cotas
+\draw[line width=0.5pt, {Latex}-{Latex}] (14.9,0.35) -- (14.9,5.25);
+\node[green!40!black, font=\Large\bfseries, align=left, anchor=west] at (15.0,2.7) {distancia entre ejes\\husillo--barra:\\200 mm};
+\end{tikzpicture}}
+\caption{Disposición del módulo de avance lineal (vista lateral, sin escala exacta): el husillo, paralelo a la barra, desplaza una placa de empuje que arrastra la barra por medio de rodamientos axiales; la caja del avance contiene la corona, el sinfín y los rodamientos del husillo. Fuente: Elaboración propia.}
+\label{fig:marco-disposicion-avance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\Large, caja/.style={draw, line width=0.8pt, rounded corners=4pt, minimum width=7.5cm, minimum height=2.0cm, align=center, text width=7cm}]
+\node[caja, fill=gray!12] (ctrl) at (0,0) {\textbf{Caja de control externa}\\driver CS-D507 (20--50 VDC),\\PLC + HMI, fuente};
+\node[caja, fill=orange!15] (mot) at (10,0) {\textbf{Motor de avance}\\(en la caja del avance)};
+\node[caja, fill=orange!15] (caja) at (10,-3.8) {\textbf{Caja del avance}\\sinfín + corona + husillo};
+\node[caja, fill=gray!25] (barra) at (10,-7.6) {\textbf{Barra}\\solo por placa y\\rodamientos axiales};
+\node[caja, fill=blue!8] (enc) at (0,-4.5) {\textbf{Encoder en la barra}\\el PLC lee las vueltas};
+\draw[line width=1.1pt, -{Latex}] (ctrl.east) ++(0,0.4) -- ([yshift=0.4cm]mot.west) node[midway, above] {pulsos};
+\draw[line width=1.1pt, {Latex}-, dashed] (ctrl.east) ++(0,-0.4) -- ([yshift=-0.4cm]mot.west) node[midway, below] {encoder};
+\draw[line width=1.1pt, -{Latex}] (mot.south) -- (caja.north) node[midway, right] {acople al sinfín};
+\draw[line width=1.1pt, -{Latex}] (caja.south) -- (barra.north) node[midway, right] {empuje por la placa};
+\draw[line width=0.9pt, dashed, -{Latex}] (enc.north) -- (ctrl.south);
+\end{tikzpicture}}
+\caption{Conexiones del avance: es independiente del giro, con motor propio; la sincronización con la rotación de la barra la hace el PLC por software. Fuente: Elaboración propia.}
+\label{fig:marco-conexiones-avance}
+\end{figure}
+
+\textcolor{black}{Cotas confirmadas del avance: carrera de 150\,mm y distancia entre ejes husillo--barra de 200\,mm, con el husillo arriba de la barra y paralelo a ella; el carro va por fuera de la carcasa y arranca en el extremo del husillo.}
+
+\pend{comparar el material de la corona (bronce frente a otra opción de menor costo) y la lubricación del par con el catálogo del fabricante.}
+
+\subsection{Husillo trapecial}
+El husillo convierte el giro en movimiento lineal. La rosca trapecial Tr16$\times$4 tiene diámetro nominal 16\,mm y paso 4\,mm \cite{marco-ISO2904}. Con una entrada, la velocidad lineal es $v=P\,n$, así que el avance de 2,5 a 21\,mm/min de diseño corresponde a un husillo de 0,63 a 5,3\,rpm. El par para empujar una carga depende de la carga, del diámetro medio de la rosca y de la fricción \cite{fea-Budynas2019}. El MANUAL-AVANCE reporta un par de 1,39\,N$\cdot$m para 763\,N y factores de seguridad de 38 por esfuerzos y 25 por pandeo (carrera de 150\,mm); esos valores se citan tal como figuran en ese archivo.
+
+\pend{comparar el husillo trapecial con uno de bolas (más rendimiento y menos juego, pero más costo y sin autobloqueo).}
+
+\subsection{Rodamientos}
+Los rodamientos del proyecto se seleccionaron por catálogo según su diámetro y la carga que soportan; la vida nominal L$_{10}$ no se calculó. Los de \textbf{rodillos cónicos} (30205 y 32014) toman carga radial y axial, se montan por pares en X y su juego se ajusta con lainas (Figura~\ref{fig:marco-30205}); los \textbf{axiales de bolas} (51107 y 51110) toman solo empuje; y los \textbf{radiales de bolas} (6000-2RS) soportan cargas pequeñas. La Tabla~\ref{tab:marco-rod} resume sus funciones y las cargas conocidas.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\Huge, num/.style={circle, draw, line width=0.8pt, fill=white, inner sep=1pt, minimum size=1.6cm, font=\huge\bfseries}]
+% ---- corona (referencia) ----
+\begin{scope}
+\clip (8,3.4) rectangle (32,13);
+\fill[red!8] (20,20) circle (16.8);
+\draw[red!70, dashed, line width=0.8pt] (20,20) circle (16.8);
+\end{scope}
+\node[red!70!black] at (20,12.0) {Corona Ø168 (a 100 mm del eje)};
+% ---- cuerpo 1005 (paredes) ----
+\foreach \sg in {1,-1}{
+ \draw[line width=0.8pt, fill=gray!25] (3.5,\sg*5.2) rectangle (10,\sg*9.5);
+ \draw[line width=0.8pt, fill=gray!25] (30,\sg*5.2) rectangle (36.5,\sg*9.5);
+}
+% ---- sinfin (eje escalonado) ----
+\draw[line width=0.9pt, fill=gray!45] (-7,-2.5) -- (-7,2.5) -- (5,2.5) -- (5,3.2) -- (10,3.2) -- (10,4.8) -- (30,4.8) -- (30,3.2) -- (35,3.2) -- (35,2.5) -- (38.5,2.5) -- (38.5,-2.5) -- (35,-2.5) -- (35,-3.2) -- (30,-3.2) -- (30,-4.8) -- (10,-4.8) -- (10,-3.2) -- (5,-3.2) -- (5,-2.5) -- cycle;
+\draw[dash dot, line width=0.4pt] (-8,0) -- (40,0);
+% filete del sinfin
+\foreach \x in {11,13,...,29}{\draw[line width=0.5pt, fill=white] (\x,4.8) -- (\x+0.5,6.6) -- (\x+1.1,6.6) -- (\x+1.6,4.8) -- cycle; \draw[line width=0.5pt, fill=white] (\x,-4.8) -- (\x+0.5,-6.6) -- (\x+1.1,-6.6) -- (\x+1.6,-4.8) -- cycle;}
+% ---- rodamientos conicos (cono, rodillos, copa) ----
+\foreach \sg in {1,-1}{
+ \draw[line width=0.7pt, fill=orange!30] (5.5,\sg*3.2) rectangle (9.5,\sg*4.0);
+ \draw[line width=0.7pt, fill=white] (5.5,\sg*4.0) -- (9.5,\sg*4.0) -- (9.5,\sg*4.5) -- (5.5,\sg*4.5) -- cycle;
+ \draw[line width=0.7pt, fill=brown!45] (5.5,\sg*4.5) rectangle (9.5,\sg*5.2);
+ \draw[line width=0.7pt, fill=orange!30] (30.5,\sg*3.2) rectangle (34.5,\sg*4.0);
+ \draw[line width=0.7pt, fill=white] (30.5,\sg*4.0) -- (34.5,\sg*4.0) -- (34.5,\sg*4.5) -- (30.5,\sg*4.5) -- cycle;
+ \draw[line width=0.7pt, fill=brown!45] (30.5,\sg*4.5) rectangle (34.5,\sg*5.2);
+}
+% ---- tapa con reten (izquierda) y tapa ciega (derecha) ----
+\foreach \sg in {1,-1}{
+ \draw[line width=0.8pt, fill=orange!25] (0.2,\sg*2.5) rectangle (3.2,\sg*9.5);
+ \draw[line width=0.8pt, fill=orange!25] (36.8,\sg*2.5) rectangle (39.8,\sg*9.5);
+ \draw[line width=0.5pt, fill=yellow!60] (3.2,\sg*5.2) rectangle (3.5,\sg*9.5);
+ \draw[line width=0.5pt, fill=yellow!60] (36.5,\sg*5.2) rectangle (36.8,\sg*9.5);
+}
+\draw[line width=0.8pt, fill=orange!25] (36.8,-2.5) rectangle (39.8,2.5);
+% reten (comprado)
+\foreach \sg in {1,-1}{\draw[line width=0.7pt, fill=black!70] (0.6,\sg*2.5) rectangle (2.1,\sg*3.7);}
+% tornillos de las tapas
+\foreach \sg in {1,-1}{\draw[line width=0.6pt] (1.7,\sg*8.2) -- (3.9,\sg*8.2); \draw[line width=0.6pt] (36.1,\sg*8.2) -- (38.3,\sg*8.2);}
+% flechas de empuje
+\draw[-{Latex}, red!70, line width=1.2pt] (-1.2,7.3) -- (0.15,7.3);
+\draw[-{Latex}, red!70, line width=1.2pt] (41.2,7.3) -- (39.85,7.3);
+% ---- numeros ----
+\node[num] at (-5.5,0) {1};
+\node[num] at (20,0) {2};
+\draw[line width=0.5pt] (3.0,-11.4) -- (7.5,-3.1);
+\draw[line width=0.5pt] (5.5,-11.4) -- (7.5,-3.6);
+\draw[line width=0.5pt] (8.0,-11.4) -- (8.0,-4.25);
+\draw[line width=0.5pt] (10.5,-11.4) -- (8.5,-4.85);
+\draw[line width=0.5pt] (13.0,-11.4) -- (9.0,-8.5);
+\node[num] at (3.0,-12.3) {3};
+\node[num] at (5.5,-12.3) {4};
+\node[num] at (8.0,-12.3) {5};
+\node[num] at (10.5,-12.3) {6};
+\node[num] at (13.0,-12.3) {7};
+\node[num] at (1.7,6.3) {8};
+\node[num] at (3.35,-7.0) {9};
+\node[num] at (1.35,-4.6) {10};
+\node[num] at (38.3,5.9) {11};
+\node[num] at (37.5,0) {12};
+\node[num] at (2.9,8.4) {13};
+\end{tikzpicture}}
+
+\vspace{2mm}
+\begin{minipage}{0.48\linewidth}\small
+\begin{tabular}{@{}r p{0.82\linewidth}@{}}
+1 & Muñón Ø25 lado motor: sale hacia el acople\\
+2 & Filete del sinfín (Ø48, módulo 4)\\
+3 & Hombro Ø32: aquí apoya el cono\\
+4 & Cono (aro interior), ajustado en el eje\\
+5 & Rodillos cónicos: parte ancha hacia el filete\\
+6 & Copa (aro exterior), dentro del agujero Ø52\\
+7 & Cuerpo 1005: pared con agujero Ø52\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\small
+\begin{tabular}{@{}r p{0.82\linewidth}@{}}
+8 & Tapa con retén (pieza a diseñar)\\
+9 & Lainas entre tapa y cuerpo: regulan el juego\\
+10 & Retén DIN 3760 para eje Ø25 (comprado)\\
+11 & Tapa ciega (pieza a diseñar)\\
+12 & El muñón libre termina dentro de la tapa ciega\\
+13 & Tornillos de las tapas\\
+\end{tabular}
+\end{minipage}
+\caption{Montaje del sinfín con rodamientos de rodillos cónicos 30205 en X y regulación de juego con lainas, corte por el eje (esquema sin escala). Cada tapa (flecha roja) empuja su copa; copa, rodillos, cono y hombro del sinfín transmiten el empuje, y con los dos lados en espejo el sinfín queda apoyado entre las dos tapas: más lainas dan menos apriete y menos lainas dan más apriete. Fuente: Elaboración propia.}
+\label{fig:marco-30205}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Rodamientos del proyecto y cargas conocidas. Fuente: UG-100 y MANUAL-AVANCE; $C$, $C_0$ y $Y$ por completar con el catálogo del fabricante.}
+\label{tab:marco-rod}
+\small
+\begin{tabular}{p{2.0cm}p{4.2cm}p{5.8cm}}
+\hline
+Designación & Lugar y función & Carga conocida \\ \hline
+32014 (70$\times$110$\times$25) & Eje hueco del giro, 2 en X; radial y axial & Radiales $R_A\approx335$\,N, $R_C\approx366$\,N; axial de la corona $\approx127$\,N (UG-100, método de Mott) \\
+30205 & Sinfín del giro, en X (Figura~\ref{fig:marco-30205}) & Axial del sinfín $\approx633$\,N (tangencial de la corona); radial por fuerzas $W_r$ y $W_a$ de la corona, por repartir entre apoyos \\
+51107 (A) / 51110 (B) & Placa de empuje del avance, 2 axiales de bolas & Empuje $F_f=763$\,N (1526\,N de diseño), un rodamiento por sentido \\
+7210B & Sin definir en los archivos del proyecto & --- \\ \hline
+\end{tabular}
+\end{table}
+
+\pend{el rodamiento 7210B no aparece en ningún archivo del proyecto; definir dónde va y con qué carga. Para el husillo, decidir entre dos 30201 en X o dos SKF 7201 BECBP.}
+
+\sug{si el docente lo pide, calcular la vida L$_{10}$ de los rodamientos con la capacidad $C$ del catálogo y la carga de la tabla anterior; hoy no está calculada.}
+
+\subsection{Análisis por elementos finitos}
+El método de elementos finitos divide la pieza en elementos pequeños y calcula cómo se deforma bajo las cargas \cite{marco-Cook2002,marco-Zienkiewicz2013}. Para aceros se compara la tensión equivalente de von Mises con el límite de fluencia $S_y$:
+\begin{equation}
+n = \frac{S_y}{\sigma_{vM}}
+\end{equation}
+donde $n$ es el factor de seguridad \cite{fea-Budynas2019}. El estudio estático supone material elástico, pequeños desplazamientos y cargas aplicadas lentamente. Para que el resultado sea confiable: las sujeciones y cargas deben representar el montaje real, la malla se refina hasta que el resultado deje de cambiar, las esquinas vivas y cargas puntuales dan valores que no deben usarse, y el modelo se valida contra un cálculo manual \cite{marco-Cook2002}. La Sección~\ref{sec:fea} hace esa comparación con la flecha de la barra.
+
+\sug{revisar la Sección~\ref{sec:fea}: los 160\,\textmu m de flecha en el centro corresponden al caso C1 (538\,N), no al C2 (808\,N, unos 241\,\textmu m); declarar $E\approx205$\,GPa; y decidir si la pieza crítica es el soporte del lado motriz o la carcasa 1005 junto con la barra Ø35. Mencionar que el estudio estático no cubre fatiga.}
+
+\subsection{CAD paramétrico}
+En el modelado paramétrico la geometría se define con croquis restringidos y operaciones ordenadas; al cambiar una cota, el modelo se actualiza \cite{marco-Shah1995}. El proyecto usa tres recursos. Primero, las \textbf{variables globales}: cada pieza tiene un archivo de variables (por ejemplo, el módulo $m$ o el diámetro de un muñón) al que se vinculan las cotas, de modo que un cambio se propaga a las piezas relacionadas. Segundo, las \textbf{configuraciones}, que dan variantes de una pieza, como la barra y la placa de empuje en A (Ø35) y B (Ø50). Tercero, los \textbf{ensambles con relaciones de posición} y la vista explosionada. Los archivos siguen la codificación de la clase (código, tipo, contador y revisión R00 en adelante) para controlar las versiones. Cuando un estudio FEA da un factor de seguridad bajo, basta cambiar una variable y repetir el estudio.
+
+\pend{comparar el archivo de variables compartido con las tablas de diseño en Excel y justificar cuál se prefiere.}
+
+\sug{agregar una tabla con 6 a 8 variables clave y las configuraciones A y B de la barra lado a lado.}
+\end{nuevo}

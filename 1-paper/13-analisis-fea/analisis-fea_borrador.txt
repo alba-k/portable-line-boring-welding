@@ -1,0 +1,138 @@
+\section{Análisis por elementos finitos (FEA)}
+\label{sec:fea}
+\naranja{Sugerencia de prioridad (acordada con el otro hilo): carcasa 1005 y barra Ø35 primero; eje hueco 1002 solo si queda tiempo.}
+% BORRADOR (26-10-2026, Claude): casos de carga y plan de estudios listos (diseno-detalle/CASOS-DE-CARGA.md).
+% Falta correr los estudios en SolidWorks Simulation y reemplazar las figuras y los valores [XX].
+\providecommand{\figpendiente}[1]{\fbox{\parbox[c][3.5cm][c]{0.8\textwidth}{\centering\textit{Figura pendiente: #1}}}}
+
+El análisis estructural tiene dos propósitos: verificar que las piezas más cargadas trabajen en el régimen elástico con un factor de seguridad mínimo de 2, y comprobar que sus deformaciones sean compatibles con la tolerancia del alojamiento. Primero se determinaron las cargas de trabajo con un cálculo analítico y, a continuación, se realizaron análisis estáticos lineales en SolidWorks Simulation.
+
+\subsection{Casos de carga}
+Las fuerzas de corte se estimaron con la fuerza específica de corte $k_c$ del material depositado, de aproximadamente 200\,HB \cite{fea-Kalpakjian2014}:
+\begin{equation}
+F_c = k_c \, a_p \, f, \qquad F_r \approx 0{,}4\,F_c, \qquad F_a \approx 0{,}3\,F_c, \qquad T = F_c \frac{D}{2}
+\end{equation}
+donde $a_p$ es la profundidad de pasada, $f$ el avance por revolución, $D$ el diámetro mecanizado, y $F_c$, $F_r$ y $F_a$ las componentes tangencial, radial y axial. Con $k_c = 2500$\,N/mm\textsuperscript{2} se obtuvieron los casos de la Tabla~\ref{tab:casos-carga}.
+\naranja{Sugerencia: citar a Sandvik Coromant, que da $k_c$ entre 2243 y 2542\,N/mm\textsuperscript{2} para este material según el avance, y justificar por qué se adopta 2500; confirmar también las proporciones $F_r/F_c$ y $F_a/F_c$.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Casos de carga de mandrinado. Fuente: Elaboración propia.}
+\label{tab:casos-carga}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Caso} & $a_p$ (mm) & $f$ (mm/rev) & $D$ (mm) & $F_c$ (N) & $F_r$ (N) & $T$ (N\,m) \\
+\midrule
+C1 desbaste en diámetro máximo & 1,0 & 0,20 & 150 & 500 & 200 & 37,5 \\
+C2 desbaste de mayor fuerza    & 1,5 & 0,20 & 80  & 750 & 300 & 30,0 \\
+C3 acabado                     & 0,2 & 0,10 & 150 & 50  & 20  & 3,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El par máximo requerido en la barra, 37,5\,N\,m (caso C1), es el dato de partida para seleccionar el motorreductor y la relación de la marcha directa en el diseño de detalle.
+
+\verde{Nota sobre la evolución de la transmisión: los casos de carga y el par de 37,5\,N\,m se calcularon al inicio del diseño de detalle para una transmisión con motor de 0,75\,kW, reductor de relación $i = 10$ y correa. Después se decidió cambiarla por una transmisión de sinfín y corona sobre un eje hueco (Sección~\ref{sec:cad}). Los casos de carga siguen siendo válidos como cargas de corte sobre la barra, porque dependen del proceso de mandrinado y no del tipo de transmisión; lo que cambia es el elemento que debe entregar ese par.} \naranja{Confirmar con el diseño final qué motor y qué relación de sinfín y corona entregan el par de 37,5\,N\,m, porque la guía de la unidad de giro habla de un servomotor con sinfín-corona 20:1 y el modelo CAD tiene un motor asincrónico WEG W22 100L. Citar también la fuente de $k_c$ (Sandvik) y revisar $F_a = 0{,}3\,F_c$, que las notas de datos técnicos marcan como posiblemente corta.}
+
+\subsection{Verificación analítica de la barra}
+\verde{Decisión: el FEA de la barra se hace con $d = 35$\,mm y luz $L = 1000$\,mm.} \verde{Valores analíticos con la misma fórmula y $E = 205$\,GPa, la herramienta a 50\,mm del soporte (la flecha de la barra se toma de este cálculo): C1 da 26,8\,\textmu m y 9,8\,MPa de von Mises; C2 da 40,2\,\textmu m y 11,0\,MPa; C3 da 2,7\,\textmu m. Con la carga en el centro de la luz, la flecha es de 0,74\,mm en C1 y 1,11\,mm en C2 (con $E = 210$\,GPa, C1 da 0,72\,mm). Con $L = 1000$\,mm la flecha en C2 a 50\,mm del soporte (40\,\textmu m) ya supera la tolerancia IT7 de un Ø100\,mm (35\,\textmu m).} \naranja{Confirmar el valor de $E$ y decidir si la comparación con IT7 usa C1 o C2.} \verde{Alternativa considerada: con $L = 500$\,mm la flecha a 50\,mm es de 12,0\,\textmu m (C1) y 18,1\,\textmu m (C2), y en el centro de 0,093\,mm (C1) y 0,139\,mm (C2). Los números del texto original (22,5\,\textmu m y 10,7\,MPa) corresponden a $L = 600$\,mm y hay que reemplazarlos. }
+\naranja{Nota: los 160\,\textmu m del texto original corresponden al caso C1 (538\,N) con la carga en el centro de la luz, pero la frase de arriba usa el caso C2 (808\,N), que da unos 241\,\textmu m. Hay que decidir con cuál caso se redacta y usar el mismo en el texto, en la tabla de validación y en la conclusión.}
+La barra, de acero AISI 4140 \verde{recocido} (\naranja{$E = 205$\,GPa; confirmar el valor y su fuente, por ejemplo Budynas}) y diámetro $d = 35$\,mm, se modeló como una viga simplemente apoyada de luz $L = 600$\,mm, con la herramienta a $a = 50$\,mm del soporte más cercano, que es la posición habitual en el mandrinado lineal. La flecha bajo la carga es \cite{fea-Budynas2019}:
+\begin{equation}
+\delta = \frac{F\,a^2\,b^2}{3\,E\,I\,L}, \qquad I = \frac{\pi d^4}{64}
+\end{equation}
+\verde{Los dos esquemas de carga de la barra, apoyada en dos soportes y en voladizo, se muestran en la Figura~\ref{fig:barra-cargas}. Para la barra en voladizo, la flecha en el extremo libre es $\delta = F\,L^3/(3\,E\,I)$, con el mismo $I$.} Para el caso C2 ($F = 808$\,N, resultante de $F_c$ y $F_r$) se obtiene $\delta = 40{,}2$\,\textmu m y una tensión de von Mises de 11,0\,MPa, frente a un límite de fluencia de 414\,MPa; para el caso C1 se obtienen 26,8\,\textmu m y 9,8\,MPa. La barra está lejos de la fluencia, de modo que el criterio que gobierna su diseño es la rigidez. En acabado (C3) la flecha es de 2,7\,\textmu m, muy inferior a la tolerancia IT7 de un alojamiento de Ø100\,mm (35\,\textmu m) \cite{busqext-ISO286-1}. En desbaste, la flecha a 50\,mm del soporte (de 26,8 a 40,2\,\textmu m) ya es cercana o mayor que esa tolerancia, y si la herramienta trabaja en el centro de la luz asciende a 0,74\,mm (C1) y 1,11\,mm (C2), por lo que en esa zona solo deben darse pasadas de acabado. Durante el recargue, la barra puede trabajar en voladizo desde el soporte del lado motriz, con el porta-antorcha y la antorcha como carga; esta condición se verifica en el Estudio~2.
+
+\subsection{Estudio 1: carcasa de la unidad de giro (pieza crítica)}
+\verde{La pieza más solicitada pasa a ser la carcasa de la unidad de giro (código 211203-15-1005), que aloja la corona, el sinfín y sus rodamientos y recibe la reacción del corte, el peso de la unidad motriz y el par de reacción del motor. Se aplicó un factor de servicio de 2 por arranques, vibraciones e impacto de la cuchilla.}
+
+\begin{itemize}
+    \item \textbf{Material:} \verde{aluminio 6061-T6 ($S_y = 275$\,MPa). La mitad A de la carcasa tiene 9,06\,kg según su plano.}
+    \item \textbf{Sujeciones:} \verde{geometría fija en la base y cuna del motor (apoyo real de la carcasa).} \naranja{La sujeción se aplicó en toda la cara superior y no solo en los 4 agujeros, por lo que el resultado es optimista. La primera corrida, con los asientos Ø110 fijos, se descartó porque el modelo quedaba casi sin carga.}
+    \item \textbf{Cargas:} \verde{las de la guía de casos de carga, con la corona de módulo 4 y un sentido de giro supuesto.} \naranja{Supuesto: mitades unidas sin precarga de los tornillos. No se hizo la comprobación de reacciones ni se anotaron los valores de fuerza aplicados.}
+    \item \textbf{Malla:} \verde{malla sólida refinada alrededor de los agujeros (Figura~\ref{fig:fea1-malla}).} \naranja{Falta anotar el tamaño de elemento y el tipo de contacto de la junta entre mitades.}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea1-vm.png}{tensión de von Mises en la carcasa 1005}
+\caption{Tensión de von Mises en la carcasa de la unidad de giro. Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea1-vm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea1-u.png}{desplazamiento resultante en la carcasa 1005}
+\caption{Desplazamiento resultante en la carcasa de la unidad de giro. Fuente: Elaboración propia.}
+\label{fig:fea1-u}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea1-strain.png}{deformación unitaria equivalente en la carcasa}
+\caption{Deformación unitaria equivalente en la carcasa de la unidad de giro (segunda corrida). Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea1-strain}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea1-malla.png}{malla de la carcasa}
+\caption{Malla de la carcasa de la unidad de giro con las cargas y la sujeción. Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea1-malla}
+\end{figure}
+
+\textbf{Interpretación:} \verde{la tensión de von Mises máxima es de 2,612\,MPa (punto 3), el desplazamiento resultante máximo de 0,001027\,mm (1,027\,\textmu m, punto 2) y la deformación unitaria equivalente máxima de $2{,}59\times10^{-5}$ (punto 3). Con $S_y = 275$\,MPa (aluminio 6061-T6) el factor de seguridad mínimo es $275/2{,}612\approx 105$, muy superior al mínimo de 2, y el desplazamiento es menor que el límite de 20\,\textmu m.} \naranja{Limitaciones: (1) la sujeción en toda la cara superior vuelve optimista el resultado; (2) el máximo de esfuerzo está junto a la sujeción, lo que indica una posible concentración numérica y no un esfuerzo real; (3) falta el tamaño de malla; (4) no se comprobaron las reacciones ni el contacto de la junta. Por eso el factor de seguridad es una estimación y no un valor de diseño.} \naranja{Los valores de la primera corrida (2,2248\,MPa, 0,000821\,mm) no son válidos y no deben citarse.}
+
+\subsection{Estudio 2: barra de mandrinar (pieza representativa)}
+La barra es la pieza que define la precisión del mecanizado. Se hizo un estudio estático de la barra de Ø35\,mm y 1000\,mm de longitud, de acero AISI 4140 recocido.
+
+\verde{Estudio de la barra (Ø35\,$\times$\,1000\,mm, AISI 4140 recocido, $S_y = 414$\,MPa): la tensión de von Mises máxima es de 77,7\,MPa, junto a uno de los agujeros transversales de Ø10\,mm, y la deformación unitaria equivalente máxima es de $2{,}4\times10^{-4}$; el factor de seguridad en ese punto es $414/77{,}7\approx 5{,}3$, superior al mínimo de 2.} \naranja{Limitaciones: el desplazamiento de este estudio salió como un movimiento de cuerpo rígido y por eso no se cita; la flecha de la barra se toma del cálculo analítico de la sección anterior. La concentración de esfuerzo junto a los agujeros transversales es esperable y el valor de 77,7\,MPa es local. No se repitieron los estudios.}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea2-vm.png}{tensión de von Mises en la barra}
+\caption{Tensión de von Mises en la barra de mandrinar. Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea2-vm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea2-u.png}{desplazamiento de la barra}
+\caption{Desplazamiento resultante de la barra; la escala muestra un movimiento de cuerpo rígido, no la flecha (no se cita). Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea2-u}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea2-strain.png}{deformación unitaria en la barra}
+\caption{Deformación unitaria equivalente en la barra. Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea2-strain}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figimg{13-analisis-fea/recursos/fea2-malla.png}{malla de la barra}
+\caption{Malla de la barra con cargas y sujeciones. Fuente: Elaboración propia (SolidWorks Simulation).}
+\label{fig:fea2-malla}
+\end{figure}
+
+\textbf{Flecha de la barra:} la flecha se toma del cálculo analítico, porque el desplazamiento del estudio de elementos finitos salió como un movimiento de cuerpo rígido y no sirve para este fin. La Tabla~\ref{tab:fea-validacion} resume los valores para $L = 1000$\,mm y $d = 35$\,mm.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Flecha analítica de la barra ($L = 1000$\,mm, $d = 35$\,mm). Fuente: Elaboración propia.}
+\label{tab:fea-validacion}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Posición de la carga} & \textbf{Caso C1} & \textbf{Caso C2} \\
+\midrule
+A 50\,mm del soporte (\textmu m) & 26,8 & 40,2 \\
+Centro de la luz (mm) & 0,74 & 1,11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verificaciones complementarias}
+El husillo de avance requiere 0,64\,N\,m para el empuje de diseño, la mitad del par del motor paso a paso.

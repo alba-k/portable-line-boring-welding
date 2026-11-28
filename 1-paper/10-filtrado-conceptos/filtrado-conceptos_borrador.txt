@@ -1,0 +1,814 @@
+\section{Filtrado de conceptos}
+\label{sec:filtrado}
+
+\subsection{Selección de conceptos para el filtrado}
+
+Tras el análisis individual de cada subfunción y la eliminación de las alternativas no viables, se procedió a la síntesis de soluciones mediante la combinación de las opciones que superaron el primer filtro técnico. Con el objetivo de explorar diferentes enfoques de diseño y evaluar diversos compromisos de ingeniería, tales como rigidez estructural, costo de implementación, facilidad de transporte y nivel de automatización, se estructuraron cuatro modelos conceptuales integrados. Cada modelo combina una solución válida por subfunción, constituyendo la base de alternativas sobre la cual se aplicará la matriz de evaluación y selección final. El esquema general de cada modelo se muestra en las Figuras~\ref{fig:esq-modelo-a} a~\ref{fig:esq-modelo-d}.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz de modelos conceptuales integrados para la fase de filtrado}
+    \label{tab:modelos_conceptuales_filtrado}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\bfseries\raggedright\arraybackslash}p{3.0cm}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+        \toprule
+
+        Subfunción &
+        \textbf{Modelo A} (Industrial) &
+        \textbf{Modelo B} (Portátil) &
+        \textbf{Modelo C} (Automatizado) &
+        \textbf{Modelo D} (Híbrido) \\
+
+        \midrule
+
+        1. Acoplamiento &
+        Fijación por soldadura &
+        Base magnética de alta fuerza &
+        Base magnética de alta fuerza &
+        Fijación por soldadura \\
+
+        \midrule
+
+        2. Transmisión &
+        Motorreductor monofásico &
+        Motor AC con correa dentada &
+        Servomotor con reductor planetario &
+        Motor AC con correa dentada \\
+
+        \midrule
+
+        3. Sujeción de herramienta &
+        Brida rígida con centrado de precisión y pernos axiales &
+        Asiento transversal en la barra &
+        Cabezal de arrastre con chavetas &
+        Asiento transversal en la barra \\
+
+        \midrule
+
+        4. Transporte de material &
+        Cable-manguera flexible (\textit{conduit}) &
+        Cadena portacables articulada &
+        Alimentador sobre la máquina &
+        Cable-manguera flexible (\textit{conduit}) \\
+
+        \midrule
+
+        5. Control de velocidad &
+        Variador de frecuencia (VFD) &
+        Microcontrolador con encoder &
+        PLC con HMI táctil &
+        PLC con HMI táctil \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\vspace{0.5cm}
+
+
+\subsubsection*{Modelo A: configuración industrial y de alta rigidez}
+
+\textit{Enfocado en máxima firmeza estructural y capacidad para trabajos pesados.}
+
+Esta alternativa ha sido seleccionada para entornos operacionales exigentes donde las fuerzas de corte y el torque son elevados. La combinación de componentes prioriza la robustez mecánica sobre la velocidad de montaje:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1. Acoplamiento:} \textit{Fijación temporal por soldadura.} Proporciona la máxima rigidez posible y anula por completo las vibraciones en la base.
+
+    \item \textbf{2. Transmisión:} \textit{Motorreductor eléctrico monofásico.} Entrega alto torque constante a bajas RPM con bajo mantenimiento.
+
+    \item \textbf{3. Sujeción de herramienta:} \textit{Brida rígida con centrado de precisión y pernos axiales.} Maximiza el área de apoyo perpendicular contra fuertes momentos flectores.
+
+    \item \textbf{4. Transporte de material:} \textit{Cable-manguera flexible integrado (\textit{conduit}).} Canaliza el alambre, el gas y la corriente en una sola línea robusta hasta la zona de trabajo.
+
+    \item \textbf{5. Control de velocidad:} \textit{Variador de frecuencia (VFD) de entrada monofásica.} Se alimenta de la red de 220\,V y regula la velocidad del motorreductor con arranques suaves y gran fiabilidad industrial.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[line width=0.6pt] (4.0,0.55) rectangle (5.2,1.7);
+\begin{scope}\clip (4.0,0.55) rectangle (5.2,1.7);
+\draw[line width=0.25pt] (2.85,0.55) -- (4.00,1.7);
+\draw[line width=0.25pt] (3.03,0.55) -- (4.18,1.7);
+\draw[line width=0.25pt] (3.21,0.55) -- (4.36,1.7);
+\draw[line width=0.25pt] (3.39,0.55) -- (4.54,1.7);
+\draw[line width=0.25pt] (3.57,0.55) -- (4.72,1.7);
+\draw[line width=0.25pt] (3.75,0.55) -- (4.90,1.7);
+\draw[line width=0.25pt] (3.93,0.55) -- (5.08,1.7);
+\draw[line width=0.25pt] (4.11,0.55) -- (5.26,1.7);
+\draw[line width=0.25pt] (4.29,0.55) -- (5.44,1.7);
+\draw[line width=0.25pt] (4.47,0.55) -- (5.62,1.7);
+\draw[line width=0.25pt] (4.65,0.55) -- (5.80,1.7);
+\draw[line width=0.25pt] (4.83,0.55) -- (5.98,1.7);
+\draw[line width=0.25pt] (5.01,0.55) -- (6.16,1.7);
+\draw[line width=0.25pt] (5.19,0.55) -- (6.34,1.7);
+\end{scope}
+\draw[line width=0.6pt] (4.0,-1.7) rectangle (5.2,-0.55);
+\begin{scope}\clip (4.0,-1.7) rectangle (5.2,-0.55);
+\draw[line width=0.25pt] (2.85,-1.7) -- (4.00,-0.55);
+\draw[line width=0.25pt] (3.03,-1.7) -- (4.18,-0.55);
+\draw[line width=0.25pt] (3.21,-1.7) -- (4.36,-0.55);
+\draw[line width=0.25pt] (3.39,-1.7) -- (4.54,-0.55);
+\draw[line width=0.25pt] (3.57,-1.7) -- (4.72,-0.55);
+\draw[line width=0.25pt] (3.75,-1.7) -- (4.90,-0.55);
+\draw[line width=0.25pt] (3.93,-1.7) -- (5.08,-0.55);
+\draw[line width=0.25pt] (4.11,-1.7) -- (5.26,-0.55);
+\draw[line width=0.25pt] (4.29,-1.7) -- (5.44,-0.55);
+\draw[line width=0.25pt] (4.47,-1.7) -- (5.62,-0.55);
+\draw[line width=0.25pt] (4.65,-1.7) -- (5.80,-0.55);
+\draw[line width=0.25pt] (4.83,-1.7) -- (5.98,-0.55);
+\draw[line width=0.25pt] (5.01,-1.7) -- (6.16,-0.55);
+\draw[line width=0.25pt] (5.19,-1.7) -- (6.34,-0.55);
+\end{scope}
+\draw[line width=0.6pt] (8.8,0.55) rectangle (10.0,1.7);
+\begin{scope}\clip (8.8,0.55) rectangle (10.0,1.7);
+\draw[line width=0.25pt] (7.65,0.55) -- (8.80,1.7);
+\draw[line width=0.25pt] (7.83,0.55) -- (8.98,1.7);
+\draw[line width=0.25pt] (8.01,0.55) -- (9.16,1.7);
+\draw[line width=0.25pt] (8.19,0.55) -- (9.34,1.7);
+\draw[line width=0.25pt] (8.37,0.55) -- (9.52,1.7);
+\draw[line width=0.25pt] (8.55,0.55) -- (9.70,1.7);
+\draw[line width=0.25pt] (8.73,0.55) -- (9.88,1.7);
+\draw[line width=0.25pt] (8.91,0.55) -- (10.06,1.7);
+\draw[line width=0.25pt] (9.09,0.55) -- (10.24,1.7);
+\draw[line width=0.25pt] (9.27,0.55) -- (10.42,1.7);
+\draw[line width=0.25pt] (9.45,0.55) -- (10.60,1.7);
+\draw[line width=0.25pt] (9.63,0.55) -- (10.78,1.7);
+\draw[line width=0.25pt] (9.81,0.55) -- (10.96,1.7);
+\draw[line width=0.25pt] (9.99,0.55) -- (11.14,1.7);
+\end{scope}
+\draw[line width=0.6pt] (8.8,-1.7) rectangle (10.0,-0.55);
+\begin{scope}\clip (8.8,-1.7) rectangle (10.0,-0.55);
+\draw[line width=0.25pt] (7.65,-1.7) -- (8.80,-0.55);
+\draw[line width=0.25pt] (7.83,-1.7) -- (8.98,-0.55);
+\draw[line width=0.25pt] (8.01,-1.7) -- (9.16,-0.55);
+\draw[line width=0.25pt] (8.19,-1.7) -- (9.34,-0.55);
+\draw[line width=0.25pt] (8.37,-1.7) -- (9.52,-0.55);
+\draw[line width=0.25pt] (8.55,-1.7) -- (9.70,-0.55);
+\draw[line width=0.25pt] (8.73,-1.7) -- (9.88,-0.55);
+\draw[line width=0.25pt] (8.91,-1.7) -- (10.06,-0.55);
+\draw[line width=0.25pt] (9.09,-1.7) -- (10.24,-0.55);
+\draw[line width=0.25pt] (9.27,-1.7) -- (10.42,-0.55);
+\draw[line width=0.25pt] (9.45,-1.7) -- (10.60,-0.55);
+\draw[line width=0.25pt] (9.63,-1.7) -- (10.78,-0.55);
+\draw[line width=0.25pt] (9.81,-1.7) -- (10.96,-0.55);
+\draw[line width=0.25pt] (9.99,-1.7) -- (11.14,-0.55);
+\end{scope}
+\draw[line width=0.3pt] (9.8,1.7) -- (11.0,2.3) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Oreja (alojamiento\\desgastado)};
+\draw[line width=0.7pt, fill=white] (1.6,-0.22) rectangle (11.3,0.22);
+\draw[line width=0.3pt, dash dot] (0.6,0) -- (14.2,0);
+\draw[line width=0.3pt] (6.0,-0.22) -- (6.0,-1.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Barra};
+\draw[line width=0.6pt, fill=white] (1.0,-0.4) rectangle (1.6,0.4);
+\draw[line width=0.4pt] (1.3,-0.4) -- (1.3,0.4);
+\draw[line width=0.3pt] (1.3,0.4) -- (1.9,1.2) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Colector\\rotativo};
+\draw[line width=0.6pt, fill=white] (3.0,-1.15) rectangle (3.3,1.15);
+\draw[line width=0.6pt, fill=white] (2.9,-0.4) rectangle (3.4,0.4);
+\draw[line width=0.4pt] (2.9,-0.4) -- (3.4,0.4); \draw[line width=0.4pt] (2.9,0.4) -- (3.4,-0.4);
+\draw[line width=0.5pt, fill=white] (3.3,0.95) rectangle (4.0,1.0999999999999999);
+\draw[line width=0.5pt, fill=white] (3.3,-1.1) rectangle (4.0,-0.9500000000000001);
+\fill (4.0,1.1) -- (3.82,1.1) -- (4.0,1.28) -- cycle;
+\fill (4.0,-1.1) -- (3.82,-1.1) -- (4.0,-1.28) -- cycle;
+\draw[line width=0.6pt, fill=white] (10.7,-1.15) rectangle (11.0,1.15);
+\draw[line width=0.6pt, fill=white] (10.6,-0.4) rectangle (11.1,0.4);
+\draw[line width=0.4pt] (10.6,-0.4) -- (11.1,0.4); \draw[line width=0.4pt] (10.6,0.4) -- (11.1,-0.4);
+\draw[line width=0.5pt, fill=white] (10.0,0.95) rectangle (10.7,1.0999999999999999);
+\draw[line width=0.5pt, fill=white] (10.0,-1.1) rectangle (10.7,-0.9500000000000001);
+\fill (10.0,1.1) -- (10.18,1.1) -- (10.0,1.28) -- cycle;
+\fill (10.0,-1.1) -- (10.18,-1.1) -- (10.0,-1.28) -- cycle;
+\draw[line width=0.3pt] (3.15,1.15) -- (3.15,2.3) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Soporte con\\rodamiento};
+\draw[line width=0.3pt] (4.0,-1.25) -- (4.9,-2.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Fijación por soldadura\\(cordones de punteo)};
+\draw[line width=0.6pt, fill=white] (6.5,-0.32) rectangle (6.8,0.32);
+\draw[line width=0.6pt, fill=white] (6.8,-0.6) rectangle (6.95,0.6);
+\draw[line width=0.6pt, fill=white] (6.95,-0.6) rectangle (7.1,0.6);
+\draw[line width=0.8pt] (6.72,0.45) -- (7.2,0.45);
+\draw[line width=0.8pt] (6.72,-0.45) -- (7.2,-0.45);
+\draw[line width=0.6pt, fill=white] (7.1,0.25) rectangle (7.3,0.55);
+\fill (7.3,0.55) -- (7.3,0.25) -- (7.42,0.4) -- cycle;
+\draw[line width=0.3pt] (7.02,0.6) -- (7.0,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Brida rígida con pernos\\(cuchilla o antorcha)};
+\draw[line width=0.6pt, fill=white] (11.3,-0.6) rectangle (12.2,0.6);
+\draw[line width=0.6pt, fill=white] (12.2,-0.5) rectangle (13.8,0.5);
+\draw[line width=0.3pt] (12.45,-0.5) -- (12.45,0.5);
+\draw[line width=0.3pt] (12.67,-0.5) -- (12.67,0.5);
+\draw[line width=0.3pt] (12.89,-0.5) -- (12.89,0.5);
+\draw[line width=0.3pt] (13.11,-0.5) -- (13.11,0.5);
+\draw[line width=0.3pt] (13.33,-0.5) -- (13.33,0.5);
+\draw[line width=0.3pt] (13.55,-0.5) -- (13.55,0.5);
+\draw[line width=0.3pt] (12.6,0.5) -- (12.6,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Motorreductor\\monofásico};
+\draw[line width=0.6pt, fill=white] (-0.6,-3.6) rectangle (0.9,-2.6);
+\node[font=\scriptsize, align=center] at (0.15,-3.1) {Fuente\\MIG};
+\draw[line width=1.6pt] (0.15,-2.6) .. controls (0.15,-0.8) and (0.3,0) .. (1.0,0);
+\draw[line width=0.9pt, white] (0.15,-2.6) .. controls (0.15,-0.8) and (0.3,0) .. (1.0,0);
+\draw[line width=0.3pt] (0.22,-1.6) -- (1.25,-1.65) node[anchor=west, font=\scriptsize, inner sep=1.5pt, align=center] {Cable-manguera\\(\textit{conduit})};
+\draw[line width=0.6pt, fill=white] (13.4,-3.7) rectangle (15.4,-2.5);
+\node[font=\scriptsize, align=center] at (14.4,-3.1) {Variador de\\frecuencia\\(VFD)};
+\draw[line width=0.4pt, dashed] (13.700000000000001,-2.5) |- (13.0,-1.5) -- (13.0,-0.5);
+\end{tikzpicture}}
+\caption{Esquema general del Modelo A (Industrial). Fuente: Elaboración propia.}
+\label{fig:esq-modelo-a}
+\end{figure}
+
+
+\vspace{0.4cm}
+
+
+\subsubsection*{Modelo B: configuración portátil y económica}
+
+\textit{Orientado a un montaje rápido, componentes ligeros y un costo de implementación reducido.}
+
+Diseñado para trabajos de mantenimiento en campo donde el tiempo de instalación y la portabilidad del equipo son críticos:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1. Acoplamiento:} \textit{Base magnética de alta fuerza.} Permite una fijación rápida y sin necesidad de mecanizados directos sobre la estructura.
+
+    \item \textbf{2. Transmisión:} \textit{Motor AC con correa dentada.} Ofrece un sistema ligero, económico y aísla las vibraciones del motor hacia la herramienta.
+
+    \item \textbf{3. Sujeción de herramienta:} \textit{Asiento transversal en la barra.} Permite un ajuste y recambio radial rápido con herramientas estándar.
+
+    \item \textbf{4. Transporte de material:} \textit{Cadena portacables articulada.} Guía y protege las mangueras y los cables con eslabones estándar y livianos, fáciles de conseguir.
+
+    \item \textbf{5. Control de velocidad:} \textit{Microcontrolador con encoder y sensores.} Brinda control en lazo cerrado con bajo costo de hardware.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[line width=0.6pt] (4.0,0.55) rectangle (5.2,1.7);
+\begin{scope}\clip (4.0,0.55) rectangle (5.2,1.7);
+\draw[line width=0.25pt] (2.85,0.55) -- (4.00,1.7);
+\draw[line width=0.25pt] (3.03,0.55) -- (4.18,1.7);
+\draw[line width=0.25pt] (3.21,0.55) -- (4.36,1.7);
+\draw[line width=0.25pt] (3.39,0.55) -- (4.54,1.7);
+\draw[line width=0.25pt] (3.57,0.55) -- (4.72,1.7);
+\draw[line width=0.25pt] (3.75,0.55) -- (4.90,1.7);
+\draw[line width=0.25pt] (3.93,0.55) -- (5.08,1.7);
+\draw[line width=0.25pt] (4.11,0.55) -- (5.26,1.7);
+\draw[line width=0.25pt] (4.29,0.55) -- (5.44,1.7);
+\draw[line width=0.25pt] (4.47,0.55) -- (5.62,1.7);
+\draw[line width=0.25pt] (4.65,0.55) -- (5.80,1.7);
+\draw[line width=0.25pt] (4.83,0.55) -- (5.98,1.7);
+\draw[line width=0.25pt] (5.01,0.55) -- (6.16,1.7);
+\draw[line width=0.25pt] (5.19,0.55) -- (6.34,1.7);
+\end{scope}
+\draw[line width=0.6pt] (4.0,-1.7) rectangle (5.2,-0.55);
+\begin{scope}\clip (4.0,-1.7) rectangle (5.2,-0.55);
+\draw[line width=0.25pt] (2.85,-1.7) -- (4.00,-0.55);
+\draw[line width=0.25pt] (3.03,-1.7) -- (4.18,-0.55);
+\draw[line width=0.25pt] (3.21,-1.7) -- (4.36,-0.55);
+\draw[line width=0.25pt] (3.39,-1.7) -- (4.54,-0.55);
+\draw[line width=0.25pt] (3.57,-1.7) -- (4.72,-0.55);
+\draw[line width=0.25pt] (3.75,-1.7) -- (4.90,-0.55);
+\draw[line width=0.25pt] (3.93,-1.7) -- (5.08,-0.55);
+\draw[line width=0.25pt] (4.11,-1.7) -- (5.26,-0.55);
+\draw[line width=0.25pt] (4.29,-1.7) -- (5.44,-0.55);
+\draw[line width=0.25pt] (4.47,-1.7) -- (5.62,-0.55);
+\draw[line width=0.25pt] (4.65,-1.7) -- (5.80,-0.55);
+\draw[line width=0.25pt] (4.83,-1.7) -- (5.98,-0.55);
+\draw[line width=0.25pt] (5.01,-1.7) -- (6.16,-0.55);
+\draw[line width=0.25pt] (5.19,-1.7) -- (6.34,-0.55);
+\end{scope}
+\draw[line width=0.6pt] (8.8,0.55) rectangle (10.0,1.7);
+\begin{scope}\clip (8.8,0.55) rectangle (10.0,1.7);
+\draw[line width=0.25pt] (7.65,0.55) -- (8.80,1.7);
+\draw[line width=0.25pt] (7.83,0.55) -- (8.98,1.7);
+\draw[line width=0.25pt] (8.01,0.55) -- (9.16,1.7);
+\draw[line width=0.25pt] (8.19,0.55) -- (9.34,1.7);
+\draw[line width=0.25pt] (8.37,0.55) -- (9.52,1.7);
+\draw[line width=0.25pt] (8.55,0.55) -- (9.70,1.7);
+\draw[line width=0.25pt] (8.73,0.55) -- (9.88,1.7);
+\draw[line width=0.25pt] (8.91,0.55) -- (10.06,1.7);
+\draw[line width=0.25pt] (9.09,0.55) -- (10.24,1.7);
+\draw[line width=0.25pt] (9.27,0.55) -- (10.42,1.7);
+\draw[line width=0.25pt] (9.45,0.55) -- (10.60,1.7);
+\draw[line width=0.25pt] (9.63,0.55) -- (10.78,1.7);
+\draw[line width=0.25pt] (9.81,0.55) -- (10.96,1.7);
+\draw[line width=0.25pt] (9.99,0.55) -- (11.14,1.7);
+\end{scope}
+\draw[line width=0.6pt] (8.8,-1.7) rectangle (10.0,-0.55);
+\begin{scope}\clip (8.8,-1.7) rectangle (10.0,-0.55);
+\draw[line width=0.25pt] (7.65,-1.7) -- (8.80,-0.55);
+\draw[line width=0.25pt] (7.83,-1.7) -- (8.98,-0.55);
+\draw[line width=0.25pt] (8.01,-1.7) -- (9.16,-0.55);
+\draw[line width=0.25pt] (8.19,-1.7) -- (9.34,-0.55);
+\draw[line width=0.25pt] (8.37,-1.7) -- (9.52,-0.55);
+\draw[line width=0.25pt] (8.55,-1.7) -- (9.70,-0.55);
+\draw[line width=0.25pt] (8.73,-1.7) -- (9.88,-0.55);
+\draw[line width=0.25pt] (8.91,-1.7) -- (10.06,-0.55);
+\draw[line width=0.25pt] (9.09,-1.7) -- (10.24,-0.55);
+\draw[line width=0.25pt] (9.27,-1.7) -- (10.42,-0.55);
+\draw[line width=0.25pt] (9.45,-1.7) -- (10.60,-0.55);
+\draw[line width=0.25pt] (9.63,-1.7) -- (10.78,-0.55);
+\draw[line width=0.25pt] (9.81,-1.7) -- (10.96,-0.55);
+\draw[line width=0.25pt] (9.99,-1.7) -- (11.14,-0.55);
+\end{scope}
+\draw[line width=0.3pt] (9.8,1.7) -- (11.0,2.3) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Oreja (alojamiento\\desgastado)};
+\draw[line width=0.7pt, fill=white] (1.6,-0.22) rectangle (11.3,0.22);
+\draw[line width=0.3pt, dash dot] (0.6,0) -- (14.2,0);
+\draw[line width=0.3pt] (6.0,-0.22) -- (6.0,-1.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Barra};
+\draw[line width=0.6pt, fill=white] (1.0,-0.4) rectangle (1.6,0.4);
+\draw[line width=0.4pt] (1.3,-0.4) -- (1.3,0.4);
+\draw[line width=0.3pt] (1.3,0.4) -- (1.9,1.2) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Colector\\rotativo};
+\draw[line width=0.6pt, fill=white] (3.0,-1.15) rectangle (3.3,1.15);
+\draw[line width=0.6pt, fill=white] (2.9,-0.4) rectangle (3.4,0.4);
+\draw[line width=0.4pt] (2.9,-0.4) -- (3.4,0.4); \draw[line width=0.4pt] (2.9,0.4) -- (3.4,-0.4);
+\draw[line width=0.5pt, fill=white] (3.3,0.85) rectangle (4.0,1.3);
+\node[font=\tiny] at (3.65,1.075) {N\,S};
+\draw[line width=0.5pt, fill=white] (3.3,-1.3) rectangle (4.0,-0.8500000000000001);
+\node[font=\tiny] at (3.65,-1.075) {N\,S};
+\draw[line width=0.6pt, fill=white] (10.7,-1.15) rectangle (11.0,1.15);
+\draw[line width=0.6pt, fill=white] (10.6,-0.4) rectangle (11.1,0.4);
+\draw[line width=0.4pt] (10.6,-0.4) -- (11.1,0.4); \draw[line width=0.4pt] (10.6,0.4) -- (11.1,-0.4);
+\draw[line width=0.5pt, fill=white] (10.0,0.85) rectangle (10.7,1.3);
+\node[font=\tiny] at (10.35,1.075) {N\,S};
+\draw[line width=0.5pt, fill=white] (10.0,-1.3) rectangle (10.7,-0.8500000000000001);
+\node[font=\tiny] at (10.35,-1.075) {N\,S};
+\draw[line width=0.3pt] (3.15,1.15) -- (3.15,2.3) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Soporte con\\rodamiento};
+\draw[line width=0.3pt] (3.65,-1.3) -- (4.9,-2.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Base magnética\\de alta fuerza};
+\draw[line width=0.6pt, fill=white] (6.9,-0.22) rectangle (7.1,0.5);
+\fill (6.9,0.5) -- (7.1,0.5) -- (7.0,0.62) -- cycle;
+\draw[line width=0.5pt] (6.82,-0.22) rectangle (7.18,0.22);
+\draw[line width=0.3pt] (7.0,0.62) -- (7.0,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Asiento transversal\\(cuchilla o antorcha)};
+\draw[line width=0.6pt, fill=white] (11.3,-0.55) rectangle (11.5,0.55);
+\draw[line width=0.6pt, fill=white] (11.3,-2.75) rectangle (11.5,-2.25);
+\draw[line width=0.5pt] (11.3,-0.55) -- (11.3,-2.25); \draw[line width=0.5pt] (11.5,-0.55) -- (11.5,-2.25);
+\draw[line width=0.6pt, fill=white] (11.6,-2.9) rectangle (13.0,-2.1);
+\draw[line width=0.5pt] (11.5,-2.5) -- (11.6,-2.5);
+\draw[line width=0.3pt] (11.85,-2.9) -- (11.85,-2.1);
+\draw[line width=0.3pt] (12.07,-2.9) -- (12.07,-2.1);
+\draw[line width=0.3pt] (12.29,-2.9) -- (12.29,-2.1);
+\draw[line width=0.3pt] (12.51,-2.9) -- (12.51,-2.1);
+\draw[line width=0.3pt] (12.73,-2.9) -- (12.73,-2.1);
+\draw[line width=0.3pt] (11.4,0.55) -- (12.4,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Polea y correa dentada};
+\draw[line width=0.3pt] (12.3,-2.1) -- (12.3,-1.45) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Motor AC};
+\draw[line width=0.6pt, fill=white] (-0.6,-3.6) rectangle (0.9,-2.6);
+\node[font=\scriptsize, align=center] at (0.15,-3.1) {Fuente\\MIG};
+\draw[line width=0.6pt] (0.0,-2.6) -- (0.0,-0.15) -- (1.0,-0.15); \draw[line width=0.6pt] (0.3,-2.6) -- (0.3,0.15) -- (1.0,0.15);
+\draw[line width=0.4pt] (0.0,-2.45) -- (0.3,-2.45);
+\draw[line width=0.4pt] (0.0,-2.20) -- (0.3,-2.20);
+\draw[line width=0.4pt] (0.0,-1.95) -- (0.3,-1.95);
+\draw[line width=0.4pt] (0.0,-1.70) -- (0.3,-1.70);
+\draw[line width=0.4pt] (0.0,-1.45) -- (0.3,-1.45);
+\draw[line width=0.4pt] (0.0,-1.20) -- (0.3,-1.20);
+\draw[line width=0.4pt] (0.0,-0.95) -- (0.3,-0.95);
+\draw[line width=0.4pt] (0.0,-0.70) -- (0.3,-0.70);
+\draw[line width=0.4pt] (0.0,-0.45) -- (0.3,-0.45);
+\draw[line width=0.4pt] (0.0,-0.20) -- (0.3,-0.20);
+\draw[line width=0.4pt] (0.45,-0.15) -- (0.45,0.15);
+\draw[line width=0.4pt] (0.70,-0.15) -- (0.70,0.15);
+\draw[line width=0.4pt] (0.95,-0.15) -- (0.95,0.15);
+\draw[line width=0.3pt] (0.3,-1.6) -- (0.75,-1.95) node[anchor=west, font=\scriptsize, inner sep=1.5pt, align=center] {Cadena portacables\\(manguera dentro)};
+\draw[line width=0.6pt, fill=white] (13.4,-3.7) rectangle (15.4,-2.5);
+\node[font=\scriptsize, align=center] at (14.4,-3.1) {Micro-\\controlador};
+\draw[line width=0.5pt, fill=white] (13.0,-2.7) rectangle (13.25,-2.3);
+\draw[line width=0.3pt] (13.12,-2.3) -- (13.6,-1.75) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Encoder};
+\draw[line width=0.4pt, dashed] (13.4,-2.8) -- (13.0,-2.5);
+\end{tikzpicture}}
+\caption{Esquema general del Modelo B (Portátil). Fuente: Elaboración propia.}
+\label{fig:esq-modelo-b}
+\end{figure}
+
+
+\vspace{0.4cm}
+
+
+\subsubsection*{Modelo C: configuración automatizada y de alta precisión}
+
+\textit{Diseñado para priorizar la estabilidad en el proceso, la repetibilidad y el control digital centralizado.}
+
+Esta opción combina una base de montaje rápida pero rígida con elementos de control avanzados, ideal para operaciones automatizadas:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1. Acoplamiento:} \textit{Base magnética de alta fuerza.} Garantiza posicionamiento ágil sin modificar la superficie de trabajo.
+
+    \item \textbf{2. Transmisión:} \textit{Servomotor con reductor planetario.} Mantiene la velocidad en lazo cerrado y la regula en un rango amplio, como exige un ciclo automatizado.
+
+    \item \textbf{3. Sujeción de herramienta:} \textit{Cabezal de arrastre con chavetas frontales.} Bloqueo mecánico positivo que conserva la posición de la herramienta entre ciclos repetidos.
+
+    \item \textbf{4. Transporte de material:} \textit{Alimentador de alambre sobre la máquina.} Reduce la fricción al acortar la distancia del alambre, estabilizando la soldadura.
+
+    \item \textbf{5. Control de velocidad:} \textit{PLC con interfaz HMI táctil.} Permite programar recetas de trabajo, rampas de aceleración y supervisión en tiempo real.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[line width=0.6pt] (4.0,0.55) rectangle (5.2,1.7);
+\begin{scope}\clip (4.0,0.55) rectangle (5.2,1.7);
+\draw[line width=0.25pt] (2.85,0.55) -- (4.00,1.7);
+\draw[line width=0.25pt] (3.03,0.55) -- (4.18,1.7);
+\draw[line width=0.25pt] (3.21,0.55) -- (4.36,1.7);
+\draw[line width=0.25pt] (3.39,0.55) -- (4.54,1.7);
+\draw[line width=0.25pt] (3.57,0.55) -- (4.72,1.7);
+\draw[line width=0.25pt] (3.75,0.55) -- (4.90,1.7);
+\draw[line width=0.25pt] (3.93,0.55) -- (5.08,1.7);
+\draw[line width=0.25pt] (4.11,0.55) -- (5.26,1.7);
+\draw[line width=0.25pt] (4.29,0.55) -- (5.44,1.7);
+\draw[line width=0.25pt] (4.47,0.55) -- (5.62,1.7);
+\draw[line width=0.25pt] (4.65,0.55) -- (5.80,1.7);
+\draw[line width=0.25pt] (4.83,0.55) -- (5.98,1.7);
+\draw[line width=0.25pt] (5.01,0.55) -- (6.16,1.7);
+\draw[line width=0.25pt] (5.19,0.55) -- (6.34,1.7);
+\end{scope}
+\draw[line width=0.6pt] (4.0,-1.7) rectangle (5.2,-0.55);
+\begin{scope}\clip (4.0,-1.7) rectangle (5.2,-0.55);
+\draw[line width=0.25pt] (2.85,-1.7) -- (4.00,-0.55);
+\draw[line width=0.25pt] (3.03,-1.7) -- (4.18,-0.55);
+\draw[line width=0.25pt] (3.21,-1.7) -- (4.36,-0.55);
+\draw[line width=0.25pt] (3.39,-1.7) -- (4.54,-0.55);
+\draw[line width=0.25pt] (3.57,-1.7) -- (4.72,-0.55);
+\draw[line width=0.25pt] (3.75,-1.7) -- (4.90,-0.55);
+\draw[line width=0.25pt] (3.93,-1.7) -- (5.08,-0.55);
+\draw[line width=0.25pt] (4.11,-1.7) -- (5.26,-0.55);
+\draw[line width=0.25pt] (4.29,-1.7) -- (5.44,-0.55);
+\draw[line width=0.25pt] (4.47,-1.7) -- (5.62,-0.55);
+\draw[line width=0.25pt] (4.65,-1.7) -- (5.80,-0.55);
+\draw[line width=0.25pt] (4.83,-1.7) -- (5.98,-0.55);
+\draw[line width=0.25pt] (5.01,-1.7) -- (6.16,-0.55);
+\draw[line width=0.25pt] (5.19,-1.7) -- (6.34,-0.55);
+\end{scope}
+\draw[line width=0.6pt] (8.8,0.55) rectangle (10.0,1.7);
+\begin{scope}\clip (8.8,0.55) rectangle (10.0,1.7);
+\draw[line width=0.25pt] (7.65,0.55) -- (8.80,1.7);
+\draw[line width=0.25pt] (7.83,0.55) -- (8.98,1.7);
+\draw[line width=0.25pt] (8.01,0.55) -- (9.16,1.7);
+\draw[line width=0.25pt] (8.19,0.55) -- (9.34,1.7);
+\draw[line width=0.25pt] (8.37,0.55) -- (9.52,1.7);
+\draw[line width=0.25pt] (8.55,0.55) -- (9.70,1.7);
+\draw[line width=0.25pt] (8.73,0.55) -- (9.88,1.7);
+\draw[line width=0.25pt] (8.91,0.55) -- (10.06,1.7);
+\draw[line width=0.25pt] (9.09,0.55) -- (10.24,1.7);
+\draw[line width=0.25pt] (9.27,0.55) -- (10.42,1.7);
+\draw[line width=0.25pt] (9.45,0.55) -- (10.60,1.7);
+\draw[line width=0.25pt] (9.63,0.55) -- (10.78,1.7);
+\draw[line width=0.25pt] (9.81,0.55) -- (10.96,1.7);
+\draw[line width=0.25pt] (9.99,0.55) -- (11.14,1.7);
+\end{scope}
+\draw[line width=0.6pt] (8.8,-1.7) rectangle (10.0,-0.55);
+\begin{scope}\clip (8.8,-1.7) rectangle (10.0,-0.55);
+\draw[line width=0.25pt] (7.65,-1.7) -- (8.80,-0.55);
+\draw[line width=0.25pt] (7.83,-1.7) -- (8.98,-0.55);
+\draw[line width=0.25pt] (8.01,-1.7) -- (9.16,-0.55);
+\draw[line width=0.25pt] (8.19,-1.7) -- (9.34,-0.55);
+\draw[line width=0.25pt] (8.37,-1.7) -- (9.52,-0.55);
+\draw[line width=0.25pt] (8.55,-1.7) -- (9.70,-0.55);
+\draw[line width=0.25pt] (8.73,-1.7) -- (9.88,-0.55);
+\draw[line width=0.25pt] (8.91,-1.7) -- (10.06,-0.55);
+\draw[line width=0.25pt] (9.09,-1.7) -- (10.24,-0.55);
+\draw[line width=0.25pt] (9.27,-1.7) -- (10.42,-0.55);
+\draw[line width=0.25pt] (9.45,-1.7) -- (10.60,-0.55);
+\draw[line width=0.25pt] (9.63,-1.7) -- (10.78,-0.55);
+\draw[line width=0.25pt] (9.81,-1.7) -- (10.96,-0.55);
+\draw[line width=0.25pt] (9.99,-1.7) -- (11.14,-0.55);
+\end{scope}
+\draw[line width=0.3pt] (9.8,1.7) -- (11.0,2.3) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Oreja (alojamiento\\desgastado)};
+\draw[line width=0.7pt, fill=white] (1.6,-0.22) rectangle (11.3,0.22);
+\draw[line width=0.3pt, dash dot] (0.6,0) -- (14.2,0);
+\draw[line width=0.3pt] (6.0,-0.22) -- (6.0,-1.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Barra};
+\draw[line width=0.6pt, fill=white] (1.0,-0.4) rectangle (1.6,0.4);
+\draw[line width=0.4pt] (1.3,-0.4) -- (1.3,0.4);
+\draw[line width=0.3pt] (1.3,0.4) -- (1.9,1.2) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Colector\\rotativo};
+\draw[line width=0.6pt, fill=white] (3.0,-1.15) rectangle (3.3,1.15);
+\draw[line width=0.6pt, fill=white] (2.9,-0.4) rectangle (3.4,0.4);
+\draw[line width=0.4pt] (2.9,-0.4) -- (3.4,0.4); \draw[line width=0.4pt] (2.9,0.4) -- (3.4,-0.4);
+\draw[line width=0.5pt, fill=white] (3.3,0.85) rectangle (4.0,1.3);
+\node[font=\tiny] at (3.65,1.075) {N\,S};
+\draw[line width=0.5pt, fill=white] (3.3,-1.3) rectangle (4.0,-0.8500000000000001);
+\node[font=\tiny] at (3.65,-1.075) {N\,S};
+\draw[line width=0.6pt, fill=white] (10.7,-1.15) rectangle (11.0,1.15);
+\draw[line width=0.6pt, fill=white] (10.6,-0.4) rectangle (11.1,0.4);
+\draw[line width=0.4pt] (10.6,-0.4) -- (11.1,0.4); \draw[line width=0.4pt] (10.6,0.4) -- (11.1,-0.4);
+\draw[line width=0.5pt, fill=white] (10.0,0.85) rectangle (10.7,1.3);
+\node[font=\tiny] at (10.35,1.075) {N\,S};
+\draw[line width=0.5pt, fill=white] (10.0,-1.3) rectangle (10.7,-0.8500000000000001);
+\node[font=\tiny] at (10.35,-1.075) {N\,S};
+\draw[line width=0.3pt] (3.15,1.15) -- (3.15,2.3) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Soporte con\\rodamiento};
+\draw[line width=0.3pt] (3.65,-1.3) -- (4.9,-2.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Base magnética\\de alta fuerza};
+\draw[line width=0.6pt, fill=white] (6.6,-0.45) rectangle (7.4,0.45);
+\draw[line width=0.4pt] (6.75,-0.45) -- (6.75,0.45);
+\draw[line width=0.4pt] (7.25,-0.45) -- (7.25,0.45);
+\draw[line width=0.6pt, fill=white] (6.92,0.45) rectangle (7.08,0.62);
+\fill (6.92,0.62) -- (7.08,0.62) -- (7.0,0.72) -- cycle;
+\draw[line width=0.3pt] (7.0,0.72) -- (7.0,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Cabezal de arrastre\\(cuchilla o antorcha)};
+\draw[line width=0.6pt, fill=white, rounded corners=1pt] (11.3,-0.45) rectangle (12.0,0.45);
+\draw[line width=0.6pt, fill=white] (12.0,-0.6) rectangle (13.3,0.6);
+\draw[line width=0.6pt, fill=white] (13.3,-0.35) rectangle (13.7,0.35);
+\draw[line width=0.3pt] (12.6,0.6) -- (12.6,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Servomotor con reductor\\planetario y encoder};
+\draw[line width=0.6pt, fill=white] (-0.6,-3.6) rectangle (0.9,-2.6);
+\node[font=\scriptsize, align=center] at (0.15,-3.1) {Fuente\\MIG};
+\draw[line width=0.6pt, fill=white] (-0.8,0.6) rectangle (0.6,1.7);
+\draw[line width=0.5pt] (-0.25,1.15) circle (0.38); \draw[line width=0.4pt] (-0.25,1.15) circle (0.1);
+\draw[line width=0.4pt] (0.25,1.0) circle (0.08); \draw[line width=0.4pt] (0.25,1.3) circle (0.08);
+\draw[line width=1.2pt] (0.6,1.0) .. controls (0.85,0.9) and (0.75,0.1) .. (1.0,0.1);
+\draw[line width=1.6pt] (0.15,-2.6) .. controls (0.15,-1.4) and (-0.1,-0.4) .. (-0.1,0.6);
+\draw[line width=0.9pt, white] (0.15,-2.6) .. controls (0.15,-1.4) and (-0.1,-0.4) .. (-0.1,0.6);
+\draw[line width=0.3pt] (-0.1,1.7) -- (-0.1,2.05) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Alimentador sobre la máquina};
+\draw[line width=0.3pt] (0.12,-1.6) -- (1.25,-1.65) node[anchor=west, font=\scriptsize, inner sep=1.5pt, align=center] {Gas y corriente};
+\draw[line width=0.6pt, fill=white] (13.4,-3.7) rectangle (15.4,-2.5);
+\draw[line width=0.5pt] (13.55,-3.0) rectangle (14.25,-2.62);
+\draw[line width=0.4pt] (13.65,-3.35) circle (0.07);
+\draw[line width=0.4pt] (13.9,-3.35) circle (0.07);
+\draw[line width=0.4pt] (14.15,-3.35) circle (0.07);
+\node[font=\scriptsize, align=center] at (14.85,-3.1) {PLC\\+ HMI};
+\draw[line width=0.4pt, dashed] (13.700000000000001,-2.5) |- (12.6,-1.55) -- (12.6,-0.6);
+\end{tikzpicture}}
+\caption{Esquema general del Modelo C (Automatizado). Fuente: Elaboración propia.}
+\label{fig:esq-modelo-c}
+\end{figure}
+
+
+\vspace{0.4cm}
+
+
+\subsubsection*{Modelo D: configuración híbrida versátil con control digital}
+
+\textit{Combina la máxima rigidez en la base con una transmisión que aísla vibraciones y un control digital programable.}
+
+Una alternativa de compromiso que equilibra un anclaje indeformable con una sujeción de herramienta sencilla y un control sofisticado:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1. Acoplamiento:} \textit{Fijación temporal por soldadura.} Garantiza la máxima seguridad estructural ante vibraciones intensas.
+
+    \item \textbf{2. Transmisión:} \textit{Motor AC con correa dentada.} Permite cambiar la velocidad con la relación de poleas mientras amortigua sacudidas torsionales.
+
+    \item \textbf{3. Sujeción de herramienta:} \textit{Asiento transversal en la barra.} La herramienta se aloja en un agujero transversal, se fija con un tornillo y su salida se ajusta con calibre; el mismo asiento puede recibir la cuchilla o el porta-antorcha.
+
+    \item \textbf{4. Transporte de material:} \textit{Cable-manguera flexible integrado (\textit{conduit}).} Mantiene el área de trabajo limpia y evita enganches.
+
+    \item \textbf{5. Control de velocidad:} \textit{PLC con interfaz HMI táctil.} Aporta flexibilidad total para adaptar los parámetros de trabajo a distintas geometrías.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[line width=0.6pt] (4.0,0.55) rectangle (5.2,1.7);
+\begin{scope}\clip (4.0,0.55) rectangle (5.2,1.7);
+\draw[line width=0.25pt] (2.85,0.55) -- (4.00,1.7);
+\draw[line width=0.25pt] (3.03,0.55) -- (4.18,1.7);
+\draw[line width=0.25pt] (3.21,0.55) -- (4.36,1.7);
+\draw[line width=0.25pt] (3.39,0.55) -- (4.54,1.7);
+\draw[line width=0.25pt] (3.57,0.55) -- (4.72,1.7);
+\draw[line width=0.25pt] (3.75,0.55) -- (4.90,1.7);
+\draw[line width=0.25pt] (3.93,0.55) -- (5.08,1.7);
+\draw[line width=0.25pt] (4.11,0.55) -- (5.26,1.7);
+\draw[line width=0.25pt] (4.29,0.55) -- (5.44,1.7);
+\draw[line width=0.25pt] (4.47,0.55) -- (5.62,1.7);
+\draw[line width=0.25pt] (4.65,0.55) -- (5.80,1.7);
+\draw[line width=0.25pt] (4.83,0.55) -- (5.98,1.7);
+\draw[line width=0.25pt] (5.01,0.55) -- (6.16,1.7);
+\draw[line width=0.25pt] (5.19,0.55) -- (6.34,1.7);
+\end{scope}
+\draw[line width=0.6pt] (4.0,-1.7) rectangle (5.2,-0.55);
+\begin{scope}\clip (4.0,-1.7) rectangle (5.2,-0.55);
+\draw[line width=0.25pt] (2.85,-1.7) -- (4.00,-0.55);
+\draw[line width=0.25pt] (3.03,-1.7) -- (4.18,-0.55);
+\draw[line width=0.25pt] (3.21,-1.7) -- (4.36,-0.55);
+\draw[line width=0.25pt] (3.39,-1.7) -- (4.54,-0.55);
+\draw[line width=0.25pt] (3.57,-1.7) -- (4.72,-0.55);
+\draw[line width=0.25pt] (3.75,-1.7) -- (4.90,-0.55);
+\draw[line width=0.25pt] (3.93,-1.7) -- (5.08,-0.55);
+\draw[line width=0.25pt] (4.11,-1.7) -- (5.26,-0.55);
+\draw[line width=0.25pt] (4.29,-1.7) -- (5.44,-0.55);
+\draw[line width=0.25pt] (4.47,-1.7) -- (5.62,-0.55);
+\draw[line width=0.25pt] (4.65,-1.7) -- (5.80,-0.55);
+\draw[line width=0.25pt] (4.83,-1.7) -- (5.98,-0.55);
+\draw[line width=0.25pt] (5.01,-1.7) -- (6.16,-0.55);
+\draw[line width=0.25pt] (5.19,-1.7) -- (6.34,-0.55);
+\end{scope}
+\draw[line width=0.6pt] (8.8,0.55) rectangle (10.0,1.7);
+\begin{scope}\clip (8.8,0.55) rectangle (10.0,1.7);
+\draw[line width=0.25pt] (7.65,0.55) -- (8.80,1.7);
+\draw[line width=0.25pt] (7.83,0.55) -- (8.98,1.7);
+\draw[line width=0.25pt] (8.01,0.55) -- (9.16,1.7);
+\draw[line width=0.25pt] (8.19,0.55) -- (9.34,1.7);
+\draw[line width=0.25pt] (8.37,0.55) -- (9.52,1.7);
+\draw[line width=0.25pt] (8.55,0.55) -- (9.70,1.7);
+\draw[line width=0.25pt] (8.73,0.55) -- (9.88,1.7);
+\draw[line width=0.25pt] (8.91,0.55) -- (10.06,1.7);
+\draw[line width=0.25pt] (9.09,0.55) -- (10.24,1.7);
+\draw[line width=0.25pt] (9.27,0.55) -- (10.42,1.7);
+\draw[line width=0.25pt] (9.45,0.55) -- (10.60,1.7);
+\draw[line width=0.25pt] (9.63,0.55) -- (10.78,1.7);
+\draw[line width=0.25pt] (9.81,0.55) -- (10.96,1.7);
+\draw[line width=0.25pt] (9.99,0.55) -- (11.14,1.7);
+\end{scope}
+\draw[line width=0.6pt] (8.8,-1.7) rectangle (10.0,-0.55);
+\begin{scope}\clip (8.8,-1.7) rectangle (10.0,-0.55);
+\draw[line width=0.25pt] (7.65,-1.7) -- (8.80,-0.55);
+\draw[line width=0.25pt] (7.83,-1.7) -- (8.98,-0.55);
+\draw[line width=0.25pt] (8.01,-1.7) -- (9.16,-0.55);
+\draw[line width=0.25pt] (8.19,-1.7) -- (9.34,-0.55);
+\draw[line width=0.25pt] (8.37,-1.7) -- (9.52,-0.55);
+\draw[line width=0.25pt] (8.55,-1.7) -- (9.70,-0.55);
+\draw[line width=0.25pt] (8.73,-1.7) -- (9.88,-0.55);
+\draw[line width=0.25pt] (8.91,-1.7) -- (10.06,-0.55);
+\draw[line width=0.25pt] (9.09,-1.7) -- (10.24,-0.55);
+\draw[line width=0.25pt] (9.27,-1.7) -- (10.42,-0.55);
+\draw[line width=0.25pt] (9.45,-1.7) -- (10.60,-0.55);
+\draw[line width=0.25pt] (9.63,-1.7) -- (10.78,-0.55);
+\draw[line width=0.25pt] (9.81,-1.7) -- (10.96,-0.55);
+\draw[line width=0.25pt] (9.99,-1.7) -- (11.14,-0.55);
+\end{scope}
+\draw[line width=0.3pt] (9.8,1.7) -- (11.0,2.3) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Oreja (alojamiento\\desgastado)};
+\draw[line width=0.7pt, fill=white] (1.6,-0.22) rectangle (11.3,0.22);
+\draw[line width=0.3pt, dash dot] (0.6,0) -- (14.2,0);
+\draw[line width=0.3pt] (6.0,-0.22) -- (6.0,-1.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Barra};
+\draw[line width=0.6pt, fill=white] (1.0,-0.4) rectangle (1.6,0.4);
+\draw[line width=0.4pt] (1.3,-0.4) -- (1.3,0.4);
+\draw[line width=0.3pt] (1.3,0.4) -- (1.9,1.2) node[anchor=south west, font=\scriptsize, inner sep=1.5pt, align=center] {Colector\\rotativo};
+\draw[line width=0.6pt, fill=white] (3.0,-1.15) rectangle (3.3,1.15);
+\draw[line width=0.6pt, fill=white] (2.9,-0.4) rectangle (3.4,0.4);
+\draw[line width=0.4pt] (2.9,-0.4) -- (3.4,0.4); \draw[line width=0.4pt] (2.9,0.4) -- (3.4,-0.4);
+\draw[line width=0.5pt, fill=white] (3.3,0.95) rectangle (4.0,1.0999999999999999);
+\draw[line width=0.5pt, fill=white] (3.3,-1.1) rectangle (4.0,-0.9500000000000001);
+\fill (4.0,1.1) -- (3.82,1.1) -- (4.0,1.28) -- cycle;
+\fill (4.0,-1.1) -- (3.82,-1.1) -- (4.0,-1.28) -- cycle;
+\draw[line width=0.6pt, fill=white] (10.7,-1.15) rectangle (11.0,1.15);
+\draw[line width=0.6pt, fill=white] (10.6,-0.4) rectangle (11.1,0.4);
+\draw[line width=0.4pt] (10.6,-0.4) -- (11.1,0.4); \draw[line width=0.4pt] (10.6,0.4) -- (11.1,-0.4);
+\draw[line width=0.5pt, fill=white] (10.0,0.95) rectangle (10.7,1.0999999999999999);
+\draw[line width=0.5pt, fill=white] (10.0,-1.1) rectangle (10.7,-0.9500000000000001);
+\fill (10.0,1.1) -- (10.18,1.1) -- (10.0,1.28) -- cycle;
+\fill (10.0,-1.1) -- (10.18,-1.1) -- (10.0,-1.28) -- cycle;
+\draw[line width=0.3pt] (3.15,1.15) -- (3.15,2.3) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Soporte con\\rodamiento};
+\draw[line width=0.3pt] (4.0,-1.25) -- (4.9,-2.35) node[anchor=north, font=\scriptsize, inner sep=1.5pt, align=center] {Fijación por soldadura\\(cordones de punteo)};
+\draw[line width=0.6pt, fill=white] (6.9,-0.22) rectangle (7.1,0.5);
+\fill (6.9,0.5) -- (7.1,0.5) -- (7.0,0.62) -- cycle;
+\draw[line width=0.5pt] (6.82,-0.22) rectangle (7.18,0.22);
+\draw[line width=0.3pt] (7.0,0.62) -- (7.0,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Asiento transversal\\(cuchilla o antorcha)};
+\draw[line width=0.6pt, fill=white] (11.3,-0.55) rectangle (11.5,0.55);
+\draw[line width=0.6pt, fill=white] (11.3,-2.75) rectangle (11.5,-2.25);
+\draw[line width=0.5pt] (11.3,-0.55) -- (11.3,-2.25); \draw[line width=0.5pt] (11.5,-0.55) -- (11.5,-2.25);
+\draw[line width=0.6pt, fill=white] (11.6,-2.9) rectangle (13.0,-2.1);
+\draw[line width=0.5pt] (11.5,-2.5) -- (11.6,-2.5);
+\draw[line width=0.3pt] (11.85,-2.9) -- (11.85,-2.1);
+\draw[line width=0.3pt] (12.07,-2.9) -- (12.07,-2.1);
+\draw[line width=0.3pt] (12.29,-2.9) -- (12.29,-2.1);
+\draw[line width=0.3pt] (12.51,-2.9) -- (12.51,-2.1);
+\draw[line width=0.3pt] (12.73,-2.9) -- (12.73,-2.1);
+\draw[line width=0.3pt] (11.4,0.55) -- (12.4,1.25) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Polea y correa dentada};
+\draw[line width=0.3pt] (12.3,-2.1) -- (12.3,-1.45) node[anchor=south, font=\scriptsize, inner sep=1.5pt, align=center] {Motor AC};
+\draw[line width=0.6pt, fill=white] (-0.6,-3.6) rectangle (0.9,-2.6);
+\node[font=\scriptsize, align=center] at (0.15,-3.1) {Fuente\\MIG};
+\draw[line width=1.6pt] (0.15,-2.6) .. controls (0.15,-0.8) and (0.3,0) .. (1.0,0);
+\draw[line width=0.9pt, white] (0.15,-2.6) .. controls (0.15,-0.8) and (0.3,0) .. (1.0,0);
+\draw[line width=0.3pt] (0.22,-1.6) -- (1.25,-1.65) node[anchor=west, font=\scriptsize, inner sep=1.5pt, align=center] {Cable-manguera\\(\textit{conduit})};
+\draw[line width=0.6pt, fill=white] (13.4,-3.7) rectangle (15.4,-2.5);
+\draw[line width=0.5pt] (13.55,-3.0) rectangle (14.25,-2.62);
+\draw[line width=0.4pt] (13.65,-3.35) circle (0.07);
+\draw[line width=0.4pt] (13.9,-3.35) circle (0.07);
+\draw[line width=0.4pt] (14.15,-3.35) circle (0.07);
+\node[font=\scriptsize, align=center] at (14.85,-3.1) {PLC\\+ HMI};
+\draw[line width=0.4pt, dashed] (13.4,-2.8) -- (13.0,-2.5);
+\end{tikzpicture}}
+\caption{Esquema general del Modelo D (Híbrido). Fuente: Elaboración propia.}
+\label{fig:esq-modelo-d}
+\end{figure}
+
+
+\subsection{Matriz de filtrado de conceptos}
+Se toma como referencia el Modelo D (Híbrido), por ser una configuración intermedia entre la rigidez del Modelo A y la ligereza del Modelo B. Cada concepto se compara con la referencia en cada criterio: mejor ($+$), igual ($0$) o peor ($-$). Los criterios de selección son los mismos que se ponderan en la evaluación (Tabla~\ref{tab:pesos}) y se derivan de las necesidades de la Tabla~\ref{tab:necesidades}:
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Facilidad de manejo:} tiempo de montaje y alineación, y número de operarios requeridos.
+    \item \textbf{Precisión del recargue:} uniformidad del aporte térmico y repetibilidad del diámetro final.
+    \item \textbf{Durabilidad:} resistencia de los elementos a la vibración, al calor del arco y al uso en campo.
+    \item \textbf{Facilidad de manufactura:} posibilidad de fabricar o adquirir los componentes en el mercado local.
+    \item \textbf{Portabilidad:} masa y volumen de los módulos que se trasladan hasta la máquina.
+\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Matriz de filtrado de conceptos}
+\label{tab:filtrado}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Criterios de selección} & \textbf{A (Industrial)} & \textbf{B (Portátil)} & \textbf{C (Automatizado)} & \textbf{D (Híbrido, ref.)}\\
+\midrule
+Facilidad de manejo        & 0 & $+$ & 0 & 0  \\
+Precisión del recargue     & $+$ & $-$ & $+$ & 0  \\
+Durabilidad                & $+$ & $-$ & $-$ & 0  \\
+Facilidad de manufactura   & $-$ & $+$ & $-$ & 0  \\
+Portabilidad               & $-$ & $+$ & 0 & 0  \\
+\midrule
+Suma $+$   & 2 & 3 & 1 & 0  \\
+Suma $0$   & 1 & 0 & 2 & 5  \\
+Suma $-$   & 2 & 2 & 2 & 0  \\
+Evaluación neta & 0 & $+1$ & $-1$ & 0  \\
+\midrule
+\textbf{¿Continuar?} & Combinar con D & Sí & No & Combinar con A \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+Las calificaciones se asignan frente al Modelo D. El Modelo A gana en precisión y durabilidad por la rigidez de la brida y la robustez del motorreductor, pero pierde en manufactura y portabilidad por el mecanizado de precisión de la brida y la masa del conjunto. El Modelo B gana en manejo, manufactura y portabilidad por la base magnética, la correa y el microcontrolador, pero pierde en precisión y durabilidad, porque la base puede desplazarse con la vibración y el calor y el microcontrolador es sensible al ambiente de taller. En el Modelo C, la base magnética agiliza el montaje, pero el alimentador sobre la máquina añade masa, por lo que el manejo y la portabilidad quedan iguales a la referencia; el alimentador acorta el recorrido del alambre y mejora la precisión, mientras que la base magnética y la integración del alimentador y del cabezal de arrastre penalizan la durabilidad y la manufactura.
+
+El Modelo B obtiene la mejor evaluación neta y continúa a la evaluación. El Modelo C se descarta por su balance negativo. Los modelos A y D empatan con la referencia, pero se complementan: ambos fijan la máquina por soldadura y transportan el material de soldadura con el cable-manguera; A aporta el motorreductor acoplado al extremo de la barra, como en la mandriladora de referencia, y D aporta la sujeción de la herramienta en la propia barra y el control programable. Por ello se combinan.
+
+\subsection{Recombinación de conceptos}
+Se recombinan los conceptos para reunir las características más destacadas del \textbf{Modelo A (Industrial)} y del \textbf{Modelo D (Híbrido)}, con el propósito de sintetizar una nueva configuración, el \textbf{Modelo AD}. Esta hibridación busca maximizar la firmeza mecánica en la base, una transmisión compacta en el extremo de la barra, un transporte integrado del material de soldadura y la flexibilidad del control digital. Su esquema general se muestra en la Figura~\ref{fig:esq-modelo-ad}. A continuación, se justifican los componentes seleccionados para esta nueva configuración:
+
+\begin{itemize}[leftmargin=*]
+
+    \item \textbf{1. Acoplamiento de la pieza (Fijación temporal por soldadura):} \textit{Proveniente de los Modelos Industrial e Híbrido.}
+
+    Se selecciona por ser el método que proporciona mayor rigidez estructural y resistencia frente a las vibraciones en la base. 
+
+    \item \textbf{2. Transmisión de energía (Motorreductor eléctrico monofásico):} \textit{Proveniente del Modelo Industrial.}
+
+    Se selecciona porque entrega par elevado a baja velocidad en un conjunto compacto acoplado al extremo de la barra, como la unidad motriz de la mandriladora de referencia. Con un motor sin escobillas (BLDC) y driver de entrada monofásica a 220\,V, regula la velocidad en el rango que exigen el mandrinado y el recargue. \naranja{Actualización: en el diseño de detalle este elemento se resolvió con un motor asincrónico WEG W22 100L (brida B14) y una transmisión de sinfín y corona sobre un eje hueco; confirmar si el motor es monofásico o trifásico y si lleva variador de frecuencia.} 
+
+    \item \textbf{3. Sujeción de herramienta (Asiento transversal en la barra):} \textit{Proveniente del Modelo Híbrido.}
+
+    Se selecciona porque fija la cuchilla dentro del diámetro de la barra, permite ajustar su salida con calibre y el mismo asiento sirve para montar el porta-antorcha. \verde{En el modelo CAD la barra Ø35\,mm lleva agujeros transversales de Ø10\,mm que cumplen esta función, y la herramienta (cuchara) y la antorcha son piezas separadas (15-1031 a 15-1033).} 
+
+    \item \textbf{4. Transporte de material para soldadura (Cable-manguera flexible integrado / \textit{conduit}):} \textit{Proveniente de los Modelos Industrial e Híbrido.}
+
+    Se adopta porque canaliza en una sola línea flexible el alambre, el gas y la corriente hasta el colector rotativo del extremo de la barra, que permite el giro sin torcer la manguera; su flexibilidad absorbe el avance de la barra sin elementos adicionales. \naranja{Actualización: el CAD incluye la punta de soldadura y el tubo largo de la antorcha, pero no el cable-manguera ni el colector rotativo; confirmar si se mantienen en el diseño final o se dejan como solución conceptual.} 
+
+    \item \textbf{5. Control de velocidad y alcance (PLC con interfaz HMI táctil):} \textit{Proveniente del Modelo Híbrido.}
+
+    Se selecciona por proporcionar un sistema de control programable y flexible. \naranja{Actualización: el control no está modelado en el CAD; el avance usa un motor paso a paso Leadshine. Decidir si el PLC con HMI se mantiene como parte del concepto o se presenta como trabajo futuro.}
+
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+% barra
+\draw[line width=0.6pt] (0,-0.2) rectangle (9.0,0.2);
+\draw[dash dot, line width=0.3pt] (-0.4,0) -- (9.4,0);
+% carcasa
+\draw[line width=0.8pt] (2.4,-1.9) rectangle (6.6,1.9);
+\node[font=\footnotesize] at (4.5,2.25) {Carcasa de la unidad de giro};
+% eje hueco y corona
+\draw[line width=0.6pt, fill=gray!15] (2.9,-0.75) rectangle (6.1,0.75);
+\node[font=\footnotesize, align=center] at (3.3,-1.2) {Eje hueco\\portacorona};
+\draw[line width=0.7pt, fill=white] (4.15,-1.5) rectangle (4.85,1.5);
+\node[font=\footnotesize] at (5.55,1.5) {Corona};
+% sinfin vertical
+\draw[line width=0.7pt, fill=white] (4.95,-1.7) rectangle (5.35,-0.7);
+\node[font=\footnotesize] at (6.1,-1.3) {Sinfín};
+% motor
+\draw[line width=0.8pt] (4.7,-3.6) rectangle (5.6,-1.9);
+\node[align=center, font=\footnotesize] at (7.4,-2.8) {Motor asincrónico\\WEG W22 (B14)};
+\draw[line width=0.3pt] (5.6,-2.8) -- (6.2,-2.8);
+\draw[-{Latex}, line width=0.4pt] (5.15,-1.75) -- (5.15,-1.9);
+\node[font=\footnotesize] at (1.0,0.55) {Barra};
+\node[font=\footnotesize, align=center] at (8.0,0.7) {a la\\herramienta};
+\end{tikzpicture}}
+\subcaption{Unidad de giro (corte).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+% motor paso a paso
+\draw[line width=0.8pt] (-0.2,0.0) rectangle (1.4,1.5);
+\node[align=center, font=\footnotesize] at (0.6,0.75) {Motor\\paso a paso};
+% carcasa de avance
+\draw[line width=0.8pt] (1.4,-0.3) rectangle (4.2,1.8);
+\node[align=center, font=\footnotesize] at (2.8,2.25) {Carcasa de avance};
+\draw[line width=0.6pt, fill=white] (1.6,0.55) rectangle (3.0,0.95);
+\node[font=\footnotesize] at (2.3,1.35) {Sinfín};
+\draw[line width=0.7pt, fill=white] (3.2,-0.1) rectangle (3.6,1.6);
+\node[font=\footnotesize] at (3.4,-0.65) {Corona};
+% husillo
+\draw[line width=0.5pt] (4.2,0.55) -- (9.3,0.55);
+\draw[line width=0.5pt] (4.2,0.95) -- (9.3,0.95);
+\node[font=\footnotesize, align=center] at (5.4,1.45) {Husillo\\Tr16$\times$4};
+% carro
+\draw[line width=0.7pt, fill=white] (6.9,-0.2) rectangle (7.8,1.5);
+\node[font=\footnotesize] at (7.35,-0.65) {Carro};
+% barra
+\draw[line width=0.6pt] (7.8,-1.5) rectangle (9.3,-1.1);
+\draw[line width=0.4pt] (7.35,-0.2) -- (7.35,-1.3) -- (7.8,-1.3);
+\node[font=\footnotesize] at (8.5,-1.9) {Barra};
+\draw[-{Latex}, line width=0.6pt] (8.1,2.0) -- (9.2,2.0);
+\node[font=\footnotesize] at (8.6,2.35) {avance};
+\end{tikzpicture}}
+\subcaption{Unidad de avance.}
+\end{subfigure}
+\caption{Esquema del concepto mejorado AD, resultado de combinar los Modelos A y D, representado según el diseño de detalle: (a) unidad de giro y (b) unidad de avance. Fuente: Elaboración propia.}
+\label{fig:esq-modelo-ad}
+\end{figure}
+\naranja{Sugerencia: esquema redibujado en dos imágenes (giro y avance) según el diseño final; el control (PLC con HMI), el cable-manguera y el colector rotativo del concepto no están modelados y por eso no se dibujan. Confirmar la ubicación real de los componentes con los ensambles 30-1001 y 30-1005.}
+
+\subsubsection*{Evolución del concepto en el diseño de detalle}
+\verde{El concepto AD se mantuvo en su lógica (fijación a la pieza, giro y avance independientes, herramienta intercambiable en la barra), pero el diseño de detalle precisó sus componentes: la transmisión del giro pasó a un sinfín y una corona sobre un eje hueco con motor asincrónico; el avance se resolvió con otro sinfín y corona, un husillo trapecial Tr16$\times$4 y un motor paso a paso; y la barra Ø35\,mm se centra en el alojamiento con dos conos y una araña de sujeción, sin soldar la máquina a la pieza (Sección~\ref{sec:cad}).} \naranja{Sugerencia: esta frase evita que el docente lea la diferencia entre el motorreductor del concepto y el sinfín-corona del CAD como una contradicción. También conviene unificar el proceso de soldadura (el informe dice MIG y las notas de diseño mencionan TIG).}

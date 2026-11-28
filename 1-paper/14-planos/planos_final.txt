@@ -1,0 +1,78 @@
+\section{Planos}
+\label{sec:planos}
+% BORRADOR (27-11-2026). Datos tomados de los PDF en 2-solidworks/2112nn-Mandriladora/02 Planos/01 Planos PDF.
+% Colores: rojo = por desarrollar, verde = cambiado, naranja = sugerencia.
+
+\verde{Los planos de fabricación se elaboran en SolidWorks a partir del modelo paramétrico, con una plantilla de formato y un cuadro de rotulación (carimbo) propios del equipo, que lleva el escudo de la universidad.} \naranja{Sugerencia: el cuadro de rotulación de los PDF dice «Dibujó: Claude (CadQuery)». Cambiarlo por el nombre de quien dibujó (Mauri o Julio) y de quien revisó, porque la rúbrica pide el carimbo personalizado; y si el docente exige planos hechos en el módulo de dibujo de SolidWorks, regenerar al menos la carcasa 1005 allí.} Se aplicaron las normas de la Tabla~\ref{tab:normas-planos}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Normas aplicadas en los planos. Fuente: Elaboración propia.}
+\label{tab:normas-planos}
+\begin{tabular}{@{} p{0.26\textwidth} p{0.64\textwidth} @{}}
+\toprule
+\textbf{Norma} & \textbf{Aplicación} \\
+\midrule
+ISO 5457 \cite{planos-ISO5457} & Formatos de hoja (A3 y A2) y márgenes \\
+ISO 7200 \cite{planos-ISO7200} & Campos del cuadro de rotulación \\
+ISO 128 \cite{planos-ISO128-1} & Representación de vistas, cortes y tipos de línea; método del primer diedro (ISO E) \\
+ISO 129-1 \cite{planos-ISO129-1} & Acotación \\
+ISO 286-1 \cite{busqext-ISO286-1} & Ajustes y tolerancias (por ejemplo Ø52 H7 y Ø110 H7 en la carcasa, Ø10 g6 en el husillo) \\
+ISO 2768-mK & Tolerancias generales, indicadas en el cuadro de rotulación \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cuadro de rotulación}
+El carimbo contiene el escudo de la universidad, la denominación y el número del plano, la escala, la hoja y el peso, la fecha, el responsable del dibujo (J. Sandi y J. Alba), quien revisó (Ing. D. Asturizaga), las notas generales (tolerancias de $\pm$0,10\,mm, acabado cepillado, dimensiones en milímetros) y una tabla de revisiones.
+
+\subsection{Lista de planos}
+Los planos de SolidWorks de las piezas de la unidad de giro y del avance, y de sus subensambles, se listan en la Tabla~\ref{tab:lista-planos}; cada plano se presenta a continuación en una sola página y en su tamaño original (A3 o A4).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Planos de fabricación y de ensamble elaborados en SolidWorks. Fuente: Elaboración propia.}
+\label{tab:lista-planos}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Código} & \textbf{Plano} & \textbf{Formato} & \textbf{Escala} \\
+\midrule
+211203-15-1002 R00 & Eje hueco portacorona & A3 & 1:1 \\
+211203-15-1003 R00 & Casquillo del reductor & A4 & 1:1 \\
+211203-15-1004 R00 & Tapa portarrodamiento & A3 & 1:1 \\
+211203-15-1006 R00 & Casquillo separador & A4 & 1:2 \\
+211203-15-1009 R00 & Corona & A3 & 1:2 \\
+211203-15-1010 R00 & Tornillo sinfín & A3 & 1:2 \\
+211203-15-1012 R00 & Tapa del sinfín, ciega & A4 & 1:2 \\
+211203-15-1013 R00 & Tapa del sinfín, con retén & A4 & 1:2 \\
+211203-15-1014 R00 & Sinfín de avance & A4 & 1:1 \\
+211203-15-1015 R00 & Corona de avance & A4 & 1:1 \\
+211203-15-1016 R00 & Tapa del sinfín de avance & A4 & 1:1 \\
+211203-30-1003 R00 & Subensamble del eje portacorona & A3 & 1:2 \\
+211203-30-1004 R00 & Subensamble de unión del avance & A3 & 1:2 \\
+211203-30-1005 R00 & Subensamble del avance & A3 & 1:1 \\
+211203-30-1006 R00 & Subensamble del sinfín de avance & A3 & 1:1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Análisis del equipo de los planos principales.} El eje hueco portacorona (1002) es de AISI 4140 recocido y pesa 2,26\,kg; sostiene la corona y por él pasa la barra. La tapa portarrodamiento (1004) es de acero AISI 1020 laminado en frío, pesa 1,26\,kg y retiene el rodamiento. La corona (1009) es de bronce CuSn12-C y pesa 3,66\,kg, la pieza más pesada de la transmisión; en nuestra opinión el bronce es una buena elección para trabajar con un sinfín de acero. El tornillo sinfín (1010) es de AISI 4140 recocido y pesa 1,52\,kg. El subensamble del eje portacorona (30-1003) agrupa las piezas que sostienen la corona y transmiten el giro a la barra, y el subensamble del avance (30-1005) pesa 1,04\,kg, el módulo más liviano de la máquina.
+
+\clearpage
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1002.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1003.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1004.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1006.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1009.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1010.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1012.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1013.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1014.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1015.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-15-1016.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-30-1003.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-30-1004.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-30-1005.pdf}
+\includepdf[pages=1,fitpaper=true]{14-planos/pdf/211203-30-1006.pdf}

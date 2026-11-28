@@ -1,0 +1,361 @@
+\section{Marco teórico}
+\label{sec:marco-teorico}
+% BORRADOR (27-11-2026, Claude). Código de colores:
+%   VERDE   = texto nuevo (todo este archivo es nuevo)
+%   ROJO    = alternativa que falta desarrollar
+%   NARANJA = sugerencia para Mauri y Julio
+\definecolor{verdenuevo}{RGB}{0,128,0}
+\definecolor{rojopend}{RGB}{200,0,0}
+\definecolor{naranjasug}{RGB}{230,120,0}
+\newenvironment{nuevo}{\begingroup\color{verdenuevo}}{\endgroup}
+\newcommand{\pend}[1]{{\color{rojopend}[\textbf{Alternativa por desarrollar:} #1]}}
+\newcommand{\dato}[1]{{\color{rojopend}[dato por confirmar: #1]}}
+\newcommand{\sug}[1]{{\color{naranjasug}[\textbf{Sugerencia:} #1]}}
+
+\begin{nuevo}
+Esta sección reúne los fundamentos que sustentan el diseño de detalle de las Secciones~\ref{sec:cad} y~\ref{sec:fea}: el mandrinado lineal, el recargue por soldadura, la transmisión de sinfín y corona, el husillo trapecial, los rodamientos, el análisis por elementos finitos (FEA) y el CAD paramétrico. Las ecuaciones son las de uso general en los textos de diseño de máquinas; los datos del proyecto se citan con su origen y los que aún no están definidos se indican como pendientes.
+
+\subsection{Mandrinado lineal}
+El mandrinado es un proceso de arranque de viruta que agranda y corrige un agujero ya existente con una herramienta de un solo filo montada en una barra \cite{fea-Kalpakjian2014}. En el mandrinado lineal \textit{in situ}, la barra se apoya en soportes con rodamiento alineados con el eje de los alojamientos de la máquina, de modo que varios alojamientos coaxiales se mecanizan en una sola puesta a punto \cite{busqext-MaucotoolsGuia,busqext-ClimaxBB3000}. La barra gira y avanza; la herramienta se regula en radio.
+
+La velocidad de corte $v_c$, el avance por minuto $v_f$ y el tiempo de mecanizado $t$ de una pasada son
+\begin{equation}
+v_c = \frac{\pi D n}{1000}, \qquad v_f = f\,n, \qquad t = \frac{L}{f\,n}
+\end{equation}
+con $D$ el diámetro mecanizado en mm, $n$ la velocidad de giro en rpm, $f$ el avance por revolución en mm/rev, $L$ la longitud mecanizada en mm, $v_c$ en m/min y $v_f$ en mm/min \cite{fea-Kalpakjian2014}. Las fuerzas de corte se estiman con la fuerza específica de corte, como en la Sección~\ref{sec:fea}.
+
+La rugosidad teórica máxima producida por una herramienta con radio de punta $r_\varepsilon$ es aproximadamente
+\begin{equation}
+R_t \approx \frac{f^2}{8\,r_\varepsilon}
+\end{equation}
+por lo que el acabado se logra con avances pequeños \cite{fea-Kalpakjian2014}. La precisión dimensional del alojamiento se expresa con los grados de tolerancia IT y los ajustes de la norma ISO~286-1 \cite{busqext-ISO286-1}.
+
+Dos condiciones gobiernan la exactitud del mandrinado lineal. La primera es la rigidez de la barra: una barra apoyada en dos soportes con una carga $F$ a las distancias $a$ y $b$ de ellos, y una barra en voladizo de longitud $L$, se deforman, respectivamente, con
+\begin{equation}
+\delta_{\text{apoyada}} = \frac{F\,a^2 b^2}{3\,E\,I\,L}, \qquad \delta_{\text{voladizo}} = \frac{F\,L^3}{3\,E\,I}, \qquad I = \frac{\pi d^4}{64}
+\end{equation}
+donde $E$ es el módulo de elasticidad e $I$ el momento de inercia de la sección \cite{fea-Budynas2019}. La segunda es la alineación de los soportes con el eje del alojamiento, que fija la coaxialidad del resultado; en los equipos comerciales se corrige con apoyos autoalineables y centradores \cite{busqext-US7020942,busqext-ClimaxBB3000}.
+
+La Figura~\ref{fig:barra-cargas} muestra los dos esquemas de carga de la barra; los valores numéricos del proyecto se calculan en la Sección~\ref{sec:fea}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+\draw[line width=0.7pt] (0,-0.12) rectangle (10,0.12);
+\draw[line width=0.6pt] (0,-0.12) -- (-0.35,-0.7) -- (0.35,-0.7) -- cycle;
+\draw[line width=0.6pt] (10,-0.12) -- (9.65,-0.7) -- (10.35,-0.7) -- cycle;
+\draw[line width=0.6pt, -{Latex}] (2,1.6) -- (2,0.15);
+\node at (2,1.9) {$F$};
+\draw[dashed, line width=0.5pt] (0,0) .. controls (2.5,-0.9) and (6,-0.9) .. (10,0);
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-1.2) -- (2,-1.2);
+\node at (1,-1.55) {$a$};
+\draw[line width=0.4pt, {Latex}-{Latex}] (2,-1.2) -- (10,-1.2);
+\node at (6,-1.55) {$b$};
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-2.0) -- (10,-2.0);
+\node at (5,-2.35) {$L$};
+\end{tikzpicture}}
+\subcaption{Barra apoyada en dos soportes.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+\draw[line width=0.7pt] (0,-0.12) rectangle (10,0.12);
+\draw[line width=0.8pt] (0,-1.0) -- (0,1.0);
+\foreach \y in {-0.9,-0.6,-0.3,0,0.3,0.6,0.9}{\draw[line width=0.3pt] (0,\y) -- (-0.35,\y-0.3);}
+\draw[line width=0.6pt, -{Latex}] (10,1.6) -- (10,0.15);
+\node at (10,1.9) {$F$};
+\draw[dashed, line width=0.5pt] (0,0) .. controls (4,0) and (8,-0.5) .. (10,-1.2);
+\draw[line width=0.4pt, {Latex}-{Latex}] (0,-1.9) -- (10,-1.9);
+\node at (5,-2.25) {$L$};
+\end{tikzpicture}}
+\subcaption{Barra en voladizo.}
+\end{subfigure}
+\caption{Esquemas de carga de la barra de mandrinar (sin escala): la línea de rayas indica la deformada. Fuente: Elaboración propia.}
+\label{fig:barra-cargas}
+\end{figure}
+
+\subsubsection{Aplicación a los datos del proyecto}
+Con $n=1000\,v_c/(\pi D)$, los valores de UG-100 dan $n\approx42{,}4$\,rpm para Ø150\,mm a 20\,m/min y $n\approx156{,}5$\,rpm para Ø61\,mm a 30\,m/min. En el recargue, el giro de 0,3 a 3,2\,rpm de la Sección~\ref{sec:cad} equivale, para un alojamiento de Ø100\,mm (diámetro de ejemplo), a una velocidad de soldadura de $v=\pi D n/60\approx1{,}6$ a $16{,}8$\,mm/s; el avance de 1 a 5\,mm/rev fija el paso entre cordones. Los casos de carga C1 a C3 (CASOS-DE-CARGA) usan $k_c=2500$\,N/mm$^2$, $F_r=0{,}4F_c$ y $F_a=0{,}3F_c$, valores que el propio archivo marca como \emph{por citar}.
+
+\sug{el archivo CASOS-DE-CARGA aún describe la transmisión anterior (motor de 0,75\,kW, reductor $i=10$ y correa), mientras que UG-100 adopta servo con sinfín--corona 20:1. Conviene indicar en la Sección~\ref{sec:fea} cuál transmisión respalda el par de 37,5\,N$\cdot$m. Además, citar la fuente de $k_c$ (hay propuestas de Sandvik en DATOS-TECNICOS-Y-FUENTES) y revisar $F_a=0{,}3F_c$, que esas notas señalan como posiblemente corta.}
+
+\subsection{Recargue por soldadura}
+El recargue (\textit{overlay} o \textit{hardfacing}) deposita metal de aporte sobre una superficie desgastada para restituir su geometría o mejorar su resistencia al desgaste \cite{antec-Lincoln-Hardfacing,busqext-ASM6A-2011}. En el proceso GMAW (MIG/MAG), un alambre continuo funde por el arco eléctrico y se protege con gas; su aporte continuo lo hace adecuado para mecanizar de forma automática, como en los equipos de recargue comerciales \cite{busqext-ClimaxBW3000,antec-Kou2020}. Los alambres de acero al carbono para este proceso se clasifican en la AWS~A5.18 \cite{busqext-AWSA5.18-2025}.
+
+El calor aportado por unidad de longitud del cordón es
+\begin{equation}
+HI = \frac{\eta\,V\,I}{v}
+\end{equation}
+con $\eta$ la eficiencia térmica del arco, $V$ la tensión, $I$ la corriente y $v$ la velocidad de avance de la soldadura \cite{antec-Kou2020,antec-Lancaster1986}. Un aporte térmico irregular genera espesores no uniformes del depósito y defectos de fusión, que es el problema que motiva este proyecto (Sección de Problemática).
+
+La \textit{dilución} es la fracción del cordón formada por metal base fundido, esto es, la relación entre el área de metal base fundido y el área total del cordón; condiciona la composición y la dureza de la capa depositada \cite{antec-Kou2020,busqext-ASM6A-2011}. Además, el ciclo térmico produce una zona afectada por el calor (ZAC) alrededor del depósito, cuya extensión también depende del aporte térmico \cite{antec-Kou2020}.
+
+En el recargue de un alojamiento cilíndrico, la barra gira lentamente y avanza axialmente, de modo que el cordón describe una hélice. Si $D$ es el diámetro del alojamiento, la velocidad de soldadura y la velocidad de giro se relacionan por
+\begin{equation}
+v = \frac{\pi D\,n}{60}, \qquad s \approx f
+\end{equation}
+con $v$ en mm/s y $n$ en rpm, y donde el avance por vuelta $f$ fija el paso $s$ entre cordones contiguos, que debe ser menor que el ancho del cordón para que haya solape. Esto explica por qué el recargue exige un giro mucho más lento que el mandrinado y por qué el avance axial debe sincronizarse con el giro (Sección~\ref{sec:busqueda-externa}). Después del depósito, el mandrinado elimina el exceso de material hasta la cota final.
+
+\pend{comparar GMAW con GTAW (la encuesta de la Sección de Necesidades da 5 de 8 técnicos con GTAW) para el recargue automático, con criterios de tasa de deposición, calidad del cordón y automatización; hoy el informe adopta GMAW por el alambre continuo y falta redactar esta comparación.}
+
+\subsection{Transmisión de tornillo sinfín y corona}
+Un par sinfín--corona transmite el movimiento entre ejes que se cruzan a 90$^\circ$ con una reducción alta en una sola etapa \cite{fea-Budynas2019,necesid-Mott2018}. Con $Z_1$ entradas del sinfín y $Z_2$ dientes de la corona, y con módulo axial $m$, la relación de transmisión, el avance (paso de la hélice), el ángulo de hélice y la distancia entre ejes son
+\begin{equation}
+i = \frac{Z_2}{Z_1}, \quad L = \pi\,m\,Z_1, \quad \tan\lambda = \frac{L}{\pi d_1} = \frac{m Z_1}{d_1}, \quad d_2 = m Z_2, \quad a = \frac{d_1 + d_2}{2}
+\end{equation}
+donde $d_1$ y $d_2$ son los diámetros primitivos del sinfín y de la corona \cite{necesid-Mott2018}. Con la fricción $\mu$ y el ángulo de presión normal $\phi_n$, el rendimiento es
+\begin{equation}
+\eta = \frac{\cos\phi_n - \mu\tan\lambda}{\cos\phi_n + \mu\cot\lambda}
+\end{equation}
+y el par es \textit{autobloqueante} (la corona no puede mover al sinfín) cuando el ángulo de hélice es menor que el ángulo de fricción \cite{fea-Budynas2019,necesid-Mott2018}. La fuerza tangencial sobre el sinfín $W_t=2T_1/d_1$ es, en el engrane, la fuerza axial sobre la corona, y viceversa; estas fuerzas cargan los rodamientos y el eje de la corona.
+
+\emph{Aplicación al avance.} Los datos del módulo de avance (m~2, una entrada, $Z_2=30$, factor de diámetro 10, $d_1=20$\,mm; MANUAL-AVANCE) dan $i=30$, $d_2=60$\,mm, $a=40$\,mm y $\tan\lambda = 2/20 = 0{,}1$, es decir $\lambda\approx5{,}7^\circ$. Con ese ángulo el par solo sería autobloqueante si $\mu\ge0{,}11$ (ver más abajo), condición que aún no está confirmada, por lo que no debe darse por segura para sostener la herramienta ni para justificar el volante manual. El rendimiento real depende de $\mu$, que está pendiente de confirmar con el catálogo del fabricante.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\LARGE]
+% barra
+\draw[line width=0.8pt, fill=gray!40] (0,0) rectangle (20,0.7);
+\draw[dash dot, line width=0.4pt] (-0.5,0.35) -- (20.5,0.35);
+\node[font=\Large] at (18.5,1.2) {herramienta};
+\draw[line width=0.8pt, fill=black!70] (18.2,0.7) rectangle (18.5,1.0);
+% unidad de giro (referencia)
+\draw[dashed, blue!60!black, line width=0.8pt] (9.6,-1.4) rectangle (14.4,3.2);
+\node[blue!60!black, font=\Large, anchor=west] at (9.9,-0.85) {caja principal (unidad de giro)};
+% husillo
+\draw[line width=0.8pt, fill=orange!20] (1.2,5.0) rectangle (12.2,5.5);
+% placa de empuje y rodamientos axiales
+\draw[line width=0.8pt, fill=orange!25, rounded corners=3pt] (2.9,0.7) rectangle (3.9,5.8);
+\draw[line width=0.8pt, fill=orange!70] (2.6,-0.1) rectangle (2.9,0.8);
+\draw[line width=0.8pt, fill=orange!70] (3.9,-0.1) rectangle (4.2,0.8);
+% tuerca con brida
+\draw[line width=0.8pt, fill=orange!70] (2.7,4.8) rectangle (4.1,5.7);
+% posicion final (carrera)
+\draw[dashed, orange!70!black, line width=0.7pt, rounded corners=3pt] (7.9,0.7) rectangle (8.9,5.8);
+\draw[line width=0.5pt, -{Latex}] (3.4,-1.1) -- (8.4,-1.1);
+\draw[line width=0.5pt, -{Latex}] (8.4,-1.1) -- (3.4,-1.1);
+\node[green!40!black, font=\Large\bfseries, anchor=east] at (8.6,-1.9) {carrera 150 mm (provisional)};
+% caja del avance
+\draw[line width=0.9pt, fill=gray!12] (10.0,3.6) rectangle (13.6,7.4);
+\node[font=\Large] at (11.8,7.9) {Caja del avance};
+\draw[line width=0.8pt, fill=orange!70] (11.5,4.5) rectangle (12.1,6.4);
+\node[font=\Large, anchor=west] at (14.0,6.2) {Corona};
+\draw[line width=0.4pt] (13.95,6.1) -- (12.1,5.8);
+\foreach \x in {10.5,12.9}{\draw[line width=0.8pt, fill=white] (\x-0.2,4.8) rectangle (\x+0.2,6.2); \draw[line width=0.5pt] (\x-0.2,4.8)--(\x+0.2,6.2); \draw[line width=0.5pt] (\x-0.2,6.2)--(\x+0.2,4.8);}
+\draw[line width=0.8pt, fill=white] (11.8,4.0) circle (0.25);
+% etiquetas con guias
+\node[font=\Large, align=left, anchor=east] at (1.9,6.6) {Husillo Tr16$\times$4\\(Ø16, paso 4)};
+\draw[line width=0.4pt] (1.95,6.2) -- (2.2,5.5);
+\node[font=\Large, align=left, anchor=east] at (1.7,3.4) {Tuerca Tr16$\times$4\\con brida (bronce)};
+\draw[line width=0.4pt] (1.75,3.7) -- (2.8,4.8);
+\node[font=\Large, align=left, anchor=west] at (0.0,-3.6) {Rodamientos axiales\\y collares partidos};
+\draw[line width=0.4pt] (2.3,-3.0) -- (2.9,-0.1);
+\node[font=\Large] at (4.6,7.1) {Placa de empuje};
+\draw[line width=0.4pt] (3.9,6.8) -- (3.5,5.8);
+\node[font=\Large, align=left, anchor=west] at (13.9,4.4) {Sinfín pequeño\\(Ø20, acero)};
+\draw[line width=0.4pt] (13.85,4.3) -- (12.05,4.0);
+\node[font=\Large, align=left, anchor=east] at (9.6,8.6) {Rodamientos del husillo};
+\draw[line width=0.4pt] (9.7,8.5) -- (10.5,6.4);
+% cotas
+\draw[line width=0.5pt, {Latex}-{Latex}] (14.9,0.7) -- (14.9,5.25);
+\node[green!40!black, font=\Large\bfseries, align=left, anchor=west] at (15.0,2.7) {distancia\\husillo--barra:\\por definir};
+\end{tikzpicture}}
+\caption{Disposición del módulo de avance lineal (vista lateral, sin escala exacta): el husillo, paralelo a la barra, desplaza una placa de empuje que arrastra la barra por medio de rodamientos axiales; la caja del avance contiene la corona, el sinfín y los rodamientos del husillo. Fuente: Elaboración propia.}
+\label{fig:marco-disposicion-avance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round, line join=round, font=\Large, caja/.style={draw, line width=0.8pt, rounded corners=4pt, minimum width=7.5cm, minimum height=2.0cm, align=center, text width=7cm}]
+\node[caja, fill=gray!12] (ctrl) at (0,0) {\textbf{Caja de control externa}\\driver CS-D507 (20--50 VDC),\\PLC + HMI, fuente};
+\node[caja, fill=orange!15] (mot) at (10,0) {\textbf{Motor de avance}\\(en la caja del avance)};
+\node[caja, fill=orange!15] (caja) at (10,-3.8) {\textbf{Caja del avance}\\sinfín + corona + husillo};
+\node[caja, fill=gray!25] (barra) at (10,-7.6) {\textbf{Barra}\\solo por placa y\\rodamientos axiales};
+\node[caja, fill=blue!8] (enc) at (0,-4.5) {\textbf{Encoder en la barra}\\el PLC lee las vueltas};
+\draw[line width=1.1pt, -{Latex}] (ctrl.east) ++(0,0.4) -- ([yshift=0.4cm]mot.west) node[midway, above] {pulsos};
+\draw[line width=1.1pt, {Latex}-, dashed] (ctrl.east) ++(0,-0.4) -- ([yshift=-0.4cm]mot.west) node[midway, below] {encoder};
+\draw[line width=1.1pt, -{Latex}] (mot.south) -- (caja.north) node[midway, right] {acople al sinfín};
+\draw[line width=1.1pt, -{Latex}] (caja.south) -- (barra.north) node[midway, right] {empuje por la placa};
+\draw[line width=0.9pt, dashed, -{Latex}] (enc.north) -- (ctrl.south);
+\end{tikzpicture}}
+\caption{Conexiones del avance: es independiente del giro, con motor propio; la sincronización con la rotación de la barra la hace el PLC por software. Fuente: Elaboración propia.}
+\label{fig:marco-conexiones-avance}
+\end{figure}
+
+\sug{La figura anterior reemplaza a la imagen escaneada de baja legibilidad (disposicion-avance-v1.png) por dibujos vectoriales con letra grande. Confirmar las cotas marcadas (carrera de 150\,mm provisional, distancia husillo--barra por definir) con el diseño final.}
+
+\pend{evaluar el material de la corona (bronce frente a una alternativa de menor costo) y la lubricación del par con el catálogo del fabricante; el material y el rendimiento están hoy como propuesta.}
+
+\subsubsection{Sinfín y corona: datos reales de los dos módulos}
+Las expresiones anteriores se evalúan con los datos de cada módulo (Tabla~\ref{tab:marco-sinfin}). Para el giro, $\tan\lambda = mZ_1/d_1 = 3\cdot2/30 = 0{,}2$, o sea $\lambda\approx11{,}3^\circ$ y avance $L=\pi m Z_1\approx18{,}85$\,mm; $d_2=mZ_2=120$\,mm y $a=(30+120)/2=75$\,mm, que coincide con la distancia entre ejes de UG-100. Para el avance, $\tan\lambda=2/20=0{,}1$ y $\lambda\approx5{,}7^\circ$.
+
+\begin{table}[H]
+\centering
+\caption{Datos del par sinfín--corona de cada módulo. Fuente: UG-100 y MANUAL-AVANCE; $\lambda$, $L$ y $a$ calculados.}
+\label{tab:marco-sinfin}
+\begin{tabular}{lcc}
+\hline
+ & Unidad de giro & Avance lineal \\ \hline
+Módulo $m$ (mm) & 3 & 2 \\
+Entradas $Z_1$ / dientes $Z_2$ & 2 / 40 & 1 / 30 \\
+$d_1$ / $d_2$ (mm) & 30 / 120 & 20 / 60 \\
+Relación $i$ & 20 & 30 \\
+Distancia entre ejes $a$ (mm) & 75 & 40 \\
+Ángulo de hélice $\lambda$ & $11{,}3^\circ$ & $5{,}7^\circ$ \\
+Par en la corona $T_2$ (N$\cdot$m) & 38 (76 con FS 2) & 1,39 (2,77 con FS 2) \\
+Material propuesto de la corona & bronce & bronce \\ \hline
+\end{tabular}
+\end{table}
+
+\paragraph{Fuerzas sobre el engrane.} Con $W_t = 2T_2/d_2$ sobre la corona, $W_a=W_t\tan\lambda$ (sin fricción) y $W_r=W_t\tan\phi_n$ con $\phi_n=20^\circ$, y las fuerzas del sinfín iguales y opuestas (la axial del sinfín es la tangencial de la corona) \cite{necesid-Mott2018,fea-Budynas2019}:
+\begin{itemize}
+\item \textbf{Giro:} $W_t=2(38)/0{,}120=633$\,N, $W_a\approx127$\,N, $W_r\approx231$\,N (valores de UG-100, usados para las reacciones del eje hueco).
+\item \textbf{Avance:} con $T_2=2{,}77$\,N$\cdot$m, $W_t=2(2{,}77)/0{,}060\approx92$\,N y $W_r\approx34$\,N (MANUAL-AVANCE), que cargan los rodamientos 6000-2RS del sinfín (axial $\approx92$\,N) y el husillo.
+\end{itemize}
+
+\paragraph{Rendimiento y autobloqueo: sensibilidad a $\mu$.} El coeficiente de fricción $\mu$ no está en los archivos del proyecto (depende del catálogo del fabricante, del acabado y de la lubricación). La Tabla~\ref{tab:marco-eta} no es un dato, sino la evaluación de $\eta=(\cos\phi_n-\mu\tan\lambda)/(\cos\phi_n+\mu\cot\lambda)$ para tres valores de $\mu$ \emph{ilustrativos} con $\phi_n=20^\circ$. El límite de autobloqueo es $\mu\ge\tan\lambda/\cos\phi_n$: 0,21 para el giro y 0,11 para el avance.
+
+\begin{table}[H]
+\centering
+\caption{Rendimiento $\eta$ para valores ilustrativos de $\mu$ ($\phi_n=20^\circ$). Fuente: cálculo propio con las ecuaciones del texto.}
+\label{tab:marco-eta}
+\begin{tabular}{lccc}
+\hline
+$\mu$ & 0,03 & 0,05 & 0,10 \\ \hline
+Giro ($\lambda=11{,}3^\circ$) & 0,86 & 0,78 & 0,64 \\
+Avance ($\lambda=5{,}7^\circ$) & 0,76 & 0,65 & 0,48 \\ \hline
+\end{tabular}
+\end{table}
+
+Dos consecuencias para el diseño. Primero, UG-100 exige $\eta\ge 80$\,\% para entregar 38\,N$\cdot$m con el servo de 2,39\,N$\cdot$m nominales y $i=20$ ($2{,}39\cdot20\cdot\eta\ge38$); según la tabla, eso solo se cumple con $\mu$ del orden de 0,04 o menos, un valor que debe respaldar el catálogo. Segundo, con $\lambda=11{,}3^\circ$ el par del giro \emph{no} es autobloqueante (exigiría $\mu\ge0{,}21$), de modo que la barra puede girar al revés si se libera el servo; en el avance el límite es 0,11, un valor alcanzable con $\mu$ de lubricación pobre, pero no garantizado.
+
+\sug{revisar la frase ``Un ángulo de hélice tan bajo hace probable que el par sea autobloqueante'' (avance) y la del MANUAL-AVANCE que dice que ``el sinfín es autobloqueante'': con $\lambda=5{,}7^\circ$ el autobloqueo solo ocurre si $\mu\ge0{,}11$, y en marcha con lubricación $\mu$ suele ser menor. Mientras no haya el $\mu$ del fabricante, conviene redactar ``podría ser autobloqueante'' y no basar el volante manual ni el sostén de la herramienta en esa propiedad; el husillo Tr16$\times$4 ($\lambda\approx5{,}2^\circ$) tampoco lo garantiza por sí solo.}
+
+\pend{evaluar el sinfín de mayor ángulo de hélice o de dos entradas para el avance frente al de una entrada propuesto, y un sinfín cilíndrico frente a uno globoidal (mayor contacto, más costo), comparando rendimiento, autobloqueo y facilidad de fabricación en el taller.}
+
+\subsection{Husillo trapecial}
+El tornillo de potencia convierte el giro en movimiento lineal. La rosca trapecial métrica se normaliza con perfil de 30$^\circ$ (ISO~2904, designación Tr$\,d\times P$) \cite{marco-ISO2904}; el Tr16$\times$4 tiene diámetro nominal 16\,mm y paso 4\,mm. El ángulo de avance de un husillo de una entrada y diámetro medio $d_m$ cumple
+\begin{equation}
+\tan\lambda = \frac{l}{\pi d_m}
+\end{equation}
+con $l$ el avance por vuelta, igual al paso en una sola entrada. El par necesario para empujar una carga axial $F$ con una rosca de ángulo de flanco $\alpha$ (mitad del ángulo del perfil) es
+\begin{equation}
+T = \frac{F\,d_m}{2}\,\frac{l + \pi\mu\,d_m\sec\alpha}{\pi d_m - \mu\,l\,\sec\alpha}
+\end{equation}
+a lo que se suma el par de fricción del apoyo axial de la tuerca o del rodamiento \cite{fea-Budynas2019}. El mismo texto trata la verificación de esfuerzos de la rosca y el pandeo de columna del husillo \cite{fea-Budynas2019,necesid-Mott2018}. Aquí, con diámetro medio 14\,mm y avance 4\,mm, $\tan\lambda = 4/(14\pi) \approx 0{,}091$, o $\lambda\approx5{,}2^\circ$. La velocidad lineal es $v = l\,n$, de modo que el avance de 2,5 a 21\,mm/min del diseño corresponde a un husillo de 0,63 a 5,3\,rpm.
+
+\pend{comparar el husillo trapecial con un husillo de bolas (mayor rendimiento y menor juego, a mayor costo y sin autobloqueo); hoy se adopta el trapecial por costo y por el autobloqueo del tren sinfín--corona.}
+
+\subsubsection{Verificación del husillo: esfuerzos y pandeo}
+Un husillo cargado en compresión se verifica por resistencia y por pandeo. La carga crítica de Euler de una columna de sección $I=\pi d_3^4/64$ y longitud libre $L$ es
+\begin{equation}
+P_{cr}=\frac{\pi^2 E I}{(K L)^2}
+\end{equation}
+donde $d_3$ es el diámetro de fondo de la rosca, $E$ el módulo de elasticidad y $K$ el factor de longitud efectiva según los apoyos \cite{fea-Budynas2019,necesid-Mott2018}. El factor de seguridad al pandeo es $n=P_{cr}/F$. Para el Tr16$\times$4 el diámetro de fondo es $d_3=11{,}5$\,mm, la carga axial de diseño es 1526\,N (763\,N con factor 2) y la longitud de cálculo es la carrera provisional de 150\,mm (MANUAL-AVANCE); el manual reporta factores de 38 por esfuerzos y 25 por pandeo, valores que aquí se citan tal como figuran en ese archivo, sin recalcularlos.
+
+\sug{agregar al Estudio de la Sección~\ref{sec:fea} o a la Sección~\ref{sec:cad} una línea con el cálculo completo del pandeo (el valor de $K$ y el material del husillo no figuran en los archivos) y la flexión del husillo por las fuerzas de la corona ($W_t\approx92$\,N y $W_r\approx34$\,N), que el MANUAL-AVANCE lista como pendiente con el método de Mott.}
+
+\subsection{Rodamientos}
+Un rodamiento se selecciona por su capacidad de carga dinámica $C$ y su vida nominal L$_{10}$, la que alcanza o supera el 90\,\% de un grupo de rodamientos iguales \cite{marco-ISO281}:
+\begin{equation}
+L_{10} = \left(\frac{C}{P}\right)^{p}\ \text{(millones de revoluciones)}, \qquad L_{10h} = \frac{10^6}{60\,n}\left(\frac{C}{P}\right)^{p}
+\end{equation}
+con $p=3$ para rodamientos de bolas y $p=10/3$ para los de rodillos, $n$ en rpm y $P=X F_r + Y F_a$ la carga dinámica equivalente, que combina las cargas radial $F_r$ y axial $F_a$ \cite{fea-Budynas2019,marco-ISO281}.
+
+Los rodamientos del proyecto cumplen funciones distintas. Los de \textbf{rodillos cónicos} (30205 en el sinfín, 32014 en el eje hueco de la unidad de giro) soportan carga radial y axial a la vez; se montan por pares opuestos, en X o en O, y su juego o precarga se regula con lainas bajo las tapas (Figura~\ref{fig:marco-30205}). Los \textbf{axiales de bolas} (51107 y 51110) toman solo empuje y por eso aíslan la barra giratoria de la placa de empuje fija. Los \textbf{radiales de bolas} (6000-2RS) apoyan cargas pequeñas, como las del sinfín del avance.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{marco-teorico/recursos/Corte-sinfin-30205-en-X.png}
+\caption{Montaje del sinfín con rodamientos de rodillos cónicos 30205 en X y regulación de juego con lainas (esquema). Fuente: Elaboración propia.}
+\label{fig:marco-30205}
+\end{figure}
+
+\pend{para el husillo, el diseño duda entre dos rodamientos de rodillos cónicos 30201 en X y dos de contacto angular SKF 7201 BECBP (sin modelo CAD del 30201 y sin confirmar); falta decidir y justificar con la vida L$_{10}$ para el empuje de 763\,N.}
+
+\sug{agregar una tabla con $C$, $C_0$, $P$ y $L_{10h}$ de cada rodamiento una vez confirmados los catálogos; no se incluyen cifras aquí porque no figuran todavía en los archivos del proyecto.}
+
+\subsubsection{Rodamientos: función, montaje y carga equivalente}
+\paragraph{Qué carga lleva cada uno.} La Tabla~\ref{tab:marco-rod} resume la función de cada rodamiento del proyecto con las dimensiones de la designación normalizada (diámetro interior $\times$ exterior $\times$ ancho) y las cargas ya calculadas en los archivos. Las capacidades $C$ y $C_0$ y los factores $e$, $Y$ de cada uno \emph{no están todavía en los archivos}, por lo que se dejan como pendientes.
+
+\begin{table}[H]
+\centering
+\caption{Rodamientos del proyecto y cargas conocidas. Fuente: UG-100 y MANUAL-AVANCE; $C$, $C_0$ y $Y$ por completar con el catálogo del fabricante.}
+\label{tab:marco-rod}
+\small
+\begin{tabular}{p{2.0cm}p{4.2cm}p{5.8cm}}
+\hline
+Designación & Lugar y función & Carga conocida \\ \hline
+32014 (70$\times$110$\times$25) & Eje hueco del giro, 2 en X; radial y axial & Radiales $R_A\approx335$\,N, $R_C\approx366$\,N; axial de la corona $\approx127$\,N (UG-100, método de Mott) \\
+30205 & Sinfín del giro, en X (Figura~\ref{fig:marco-30205}) & Axial del sinfín $\approx633$\,N (tangencial de la corona); radial por fuerzas $W_r$ y $W_a$ de la corona, por repartir entre apoyos \\
+51107 (A) / 51110 (B) & Placa de empuje del avance, 2 axiales de bolas & Empuje $F_f=763$\,N (1526\,N de diseño), un rodamiento por sentido \\
+7210B & Sin definir en los archivos del proyecto & --- \\ \hline
+\end{tabular}
+\end{table}
+
+Los radiales de $32014$ salen de componer los planos $x$ e $y$ de UG-100: $R_A=\sqrt{334^2+20^2}\approx335$\,N y $R_C=\sqrt{300^2+210^2}\approx366$\,N.
+
+\pend{el rodamiento 7210B se pidió en el marco teórico pero no aparece en UG-100, MANUAL-AVANCE ni en las variables del proyecto; falta definir en qué parte va (posible soporte de la barra) y con qué carga, antes de redactar su cálculo. Su designación normalizada indica contacto angular de una hilera con ángulo de $40^\circ$, que toma empuje en un solo sentido y se monta por pares.}
+
+\paragraph{Rodillos cónicos: carga axial inducida.} A diferencia de uno de bolas, un rodamiento cónico bajo carga radial genera una componente axial interna, que el rodamiento opuesto debe equilibrar; por eso no funciona solo y se monta por pares. Con el factor $Y$ del catálogo, la componente inducida es $F_{a,\text{ind}}=0{,}5\,F_r/Y$ y la carga equivalente toma la forma $P=0{,}4F_r+YF_a$ cuando $F_a/F_r>e$ \cite{marco-ISO281,fea-Budynas2019}. Para el par del eje hueco, el axial externo de 127\,N se suma al inducido de un rodamiento y se resta al del otro, y cada uno se evalúa con su $P$ y $L_{10}=(C/P)^{10/3}$. Con radiales de unos 340--370\,N y un rodamiento de $d=70$\,mm, se espera una vida nominal muy superior a la requerida; \pend{confirmar numéricamente con $C$ y $Y$ del 32014 una vez descargado el catálogo SKF/Timken (pendiente 8 de UG-100).}
+
+\paragraph{Disposición en X u O.} En una pareja en X las líneas de presión convergen hacia el interior, entre los rodamientos, y la separación efectiva de los apoyos es \emph{menor} que la distancia geométrica; en O divergen y la separación efectiva es \emph{mayor}, lo que da más rigidez frente a momentos \cite{fea-Budynas2019}. El proyecto adoptó X para el eje hueco (decisión confirmada, UG-100) y para el sinfín. Con X, la corona está entre los apoyos y el juego se ajusta con lainas bajo las tapas.
+
+\sug{explicar en una frase por qué se mantiene X pese a que O es más rígida ante momentos: la regulación de juego con lainas es más simple, y los momentos del eje hueco son pequeños ($M\approx13{,}7$\,N$\cdot$m en UG-100). Es una justificación de diseño, no un dato del catálogo.}
+
+\paragraph{Axiales de bolas.} Un rodamiento axial solo admite carga a lo largo del eje: cualquier carga radial o desalineación lo daña. Por eso la placa de empuje descansa en un par de 51107/51110, uno por sentido, y no debe cargar radialmente la barra. La vida es $L_{10}=(C/F_a)^3$ y, a las bajas velocidades del proyecto ($\approx42$--157\,rpm de la barra), conviene verificar también la capacidad estática con $C_0/F_a$, además de una carga axial mínima que evite el deslizamiento de las bolas \cite{marco-ISO281}.
+
+\paragraph{Ajuste de juego y precarga.} En un par cónico el juego axial se regula con lainas; una precarga ligera elimina el juego y aumenta la rigidez, pero eleva la fricción y la temperatura. El diseño prevé lainas de 0,05, 0,1 y 0,2\,mm (UG-100).
+
+\sug{agregar una tabla final con $C$, $C_0$, $P$, $L_{10}$ y $L_{10h}$ de cada rodamiento cuando se tengan los catálogos, y una línea que indique la vida mínima aceptada y su justificación; con los radiales de la tabla anterior la tabla se puede llenar en minutos.}
+
+\subsection{Análisis por elementos finitos}
+El método de elementos finitos divide la pieza en elementos conectados por nodos y resuelve el sistema $[K]\{u\}=\{F\}$, donde $[K]$ es la matriz de rigidez, $\{u\}$ los desplazamientos nodales y $\{F\}$ las cargas \cite{marco-Cook2002,marco-Zienkiewicz2013}. A partir de los desplazamientos se calculan las deformaciones y los esfuerzos. Para materiales dúctiles se compara la tensión equivalente de von Mises con el límite de fluencia $S_y$, y el factor de seguridad es
+\begin{equation}
+\sigma_{vm} = \sqrt{\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2}, \qquad n = \frac{S_y}{\sigma_{vm}}
+\end{equation}
+(expresión para estado plano de esfuerzos) \cite{fea-Budynas2019}. El análisis estático lineal supone material elástico lineal, pequeños desplazamientos y cargas aplicadas lentamente, lo que corresponde a las piezas de esta máquina en servicio.
+
+Tres prácticas determinan la confiabilidad de un resultado: (i) las condiciones de borde y cargas deben representar el montaje real; (ii) la malla se refina hasta que el resultado deje de cambiar (convergencia), y las concentraciones puntuales de esfuerzo en esquinas vivas, apoyos puntuales y cargas puntuales son singularidades que no convergen; y (iii) el modelo se valida contra un cálculo analítico simple \cite{marco-Cook2002}. La Sección~\ref{sec:fea} aplica este procedimiento comparando la flecha de la barra con la solución analítica de la ecuación de la viga.
+
+\sug{incluir en el Estudio 1 un breve estudio de convergencia de malla (tres tamaños de elemento) para la tensión máxima del soporte y reportar la variación porcentual; refuerza el criterio de interpretación de la rúbrica.}
+
+\subsubsection{Condiciones de borde, singularidades y frecuencias}
+Las condiciones de borde son la parte del modelo que más altera el resultado. Una sujeción fija impide todos los desplazamientos de la cara elegida y es más rígida que un apoyo real, por lo que exagera las tensiones cerca de ella; un apoyo que solo restringe algunas direcciones (cojinete o traslación en una dirección) reproduce mejor un rodamiento. Por el principio de Saint-Venant, los efectos de la forma exacta de aplicar una carga se desvanecen lejos de ella, de modo que los valores cerca de sujeciones y cargas no deben interpretarse literalmente. Entre piezas ensambladas, el contacto unido es más simple y lineal; el contacto con fricción o separación es más fiel pero más costoso \cite{marco-Cook2002}. Las cargas deben provenir de los casos de carga calculados a mano (Tabla de casos de carga de la Sección~\ref{sec:fea}).
+
+Para el criterio de fluencia en tensiones principales $\sigma_1,\sigma_2,\sigma_3$,
+\begin{equation}
+\sigma_{vM}=\sqrt{\tfrac12\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]}
+\end{equation}
+que es siempre positiva y no distingue tracción de compresión \cite{fea-Budynas2019}. El análisis de frecuencias resuelve $([K]-\omega^2[M])\{\phi\}=\{0\}$, no necesita cargas ni entrega tensiones, y sirve para comprobar que ninguna frecuencia natural coincida con las de excitación (giro de la barra y del motor) \cite{marco-Cook2002}; \dato{velocidades de excitación: tomar del diseño de la unidad de giro}.
+
+\pend{decidir si el contacto de los rodamientos con el eje y la carcasa se modela como unido o como apoyo con sujeción cilíndrica, y justificar la diferencia.}
+
+\sug{cerrar la Sección~\ref{sec:fea} con las limitaciones del estudio: material isótropo y lineal, soldadura no modelada como cordón, carga estática y contactos simplificados. Para el giro continuo de la barra, mencionar que la fatiga no se cubre con un estudio estático. Las piezas prioritarias son la carcasa 1005 y la barra Ø35 (configuración A), con el eje hueco 1002 como opcional; la barra Ø50 (B) queda como alternativa por desarrollar según el alcance.}
+
+\sug{al revisar la Sección~\ref{sec:fea}: la flecha de 22,5\,\textmu m y la tensión de 10,7\,MPa cuadran con la barra Ø35 y $E\approx205$\,GPa (el módulo no está escrito en el texto; conviene declararlo). Los 160\,\textmu m en el centro de la luz corresponden a $F\approx538$\,N (caso C1), no a los 808\,N del caso C2, que daría unos 241\,\textmu m; indicar el caso o recalcular. Además, la pieza crítica de esa sección es el soporte del lado motriz, mientras que las piezas prioritarias ahora son la carcasa 1005 y la barra Ø35: decidir cuál se conserva (alternativa por desarrollar).}
+
+\subsection{CAD paramétrico}
+En el modelado paramétrico, la geometría se define mediante croquis restringidos (cotas y relaciones geométricas) y operaciones ordenadas en un árbol de historial; al cambiar una cota, el modelo se regenera \cite{marco-Shah1995}. Un croquis completamente definido no deja grados de libertad abiertos y evita cambios inesperados.
+
+El proyecto emplea tres recursos paramétricos. Primero, las \textbf{variables globales y ecuaciones}: cada pieza tiene un archivo de variables (por ejemplo, el módulo $m$, el número de dientes o el diámetro del muñón), y las cotas se vinculan a ellas, de modo que los cambios se propagan a toda la pieza. Segundo, las \textbf{configuraciones}, que producen variantes de una misma pieza, como la barra y la placa de empuje en configuración A (Ø35) y B (Ø50). Tercero, los \textbf{ensambles con relaciones de posición}, donde el croquis maestro y la vista explosionada documentan el montaje y el movimiento. Todas las piezas siguen la codificación de planos de la clase (código de grupo, tipo, número y revisión) para mantener el control de revisiones.
+
+\pend{documentar la alternativa de tablas de diseño en Excel frente a las variables globales de SolidWorks para las configuraciones; el proyecto usa hoy las variables globales y las configuraciones en las piezas fundamentales, y falta justificar por qué se prefiere esta combinación.}
+
+\sug{para la rúbrica de \textit{manejo de configuraciones}, agregar una tabla con la lista de piezas configurables, las variables que cambian entre configuraciones y el efecto en la masa de cada una.}
+\subsubsection{Variables, codificación y relación con el FEA}
+En SolidWorks las variables globales se declaran en el administrador de ecuaciones y se exportan a un archivo de texto al que cada pieza se vincula como archivo externo; así una sola variable (por ejemplo, el diámetro de la barra) controla varias piezas, como el casquillo reductor, el eje hueco y las tapas. El proyecto usa la convención \texttt{TIPO\_ELEMENTO\_Detalle}, donde el tipo indica la magnitud (D diámetro, L longitud, B ancho, A distancia entre ejes, M módulo, Z dientes, R radio, C chaflán) y el elemento es un código de tres letras (BAR, EJH, CAS, SIN, COR, entre otros), como en \texttt{A\_SIN\_COR} y \texttt{M\_COR} de los archivos de variables del avance. Las ventajas son consistencia entre piezas, menos errores al cambiar una medida y trazabilidad.
+
+Los archivos siguen la codificación de la clase, \texttt{211203-TT-10CC Rnn nombre}, con TT = tipo (15 pieza, 30 ensamble), CC = contador y la revisión comenzando en R00; los componentes comprados no llevan código. El ciclo modelar, analizar, ajustar una variable y volver a analizar es el vínculo entre el CAD paramétrico y el FEA.
+
+\pend{comparar el archivo de variables compartido con las ecuaciones dentro de cada pieza (cuál es la fuente única y cómo se evitan duplicados), y desarrollar un ejemplo real del ciclo CAD--FEA con una variable de la carcasa 1005 cuando existan resultados.}
+
+\sug{incluir una tabla corta con 6 a 8 variables clave y su dependencia, y una figura con las configuraciones A y B de la barra lado a lado. Ojo: el hilo de FEA/CAD numeró las secciones 12 como FEA y 13 como CAD paramétrico; en el informe actual la 12 es Diseño CAD y la 13 es FEA.}
+
+\end{nuevo}

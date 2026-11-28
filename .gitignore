@@ -25,3 +25,8 @@ _to_delete/
 _respaldo_*/
 # Videos: pesan más de 100 MB y GitHub no los acepta
 *.mp4
+# Resultado CAE de 189 MB (GitHub rechaza archivos de mas de 100 MB); se regenera corriendo el estudio
+/2-solidworks/2112nn-Mandriladora/analisis cae/*.CWR
+# Registro de rendimiento de SolidWorks y copia descomprimida del zip de Julio (el zip si se sube)
+PerformanceLog.txt
+/2-solidworks/2112nn-Mandriladora/Avance_Julio/extraido/

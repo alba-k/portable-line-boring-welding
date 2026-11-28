@@ -1,0 +1,62 @@
+\section{Planos}
+\label{sec:planos}
+% BORRADOR (27-11-2026). Datos tomados de los PDF en 2-solidworks/2112nn-Mandriladora/02 Planos/01 Planos PDF.
+% Colores: rojo = por desarrollar, verde = cambiado, naranja = sugerencia.
+
+\verde{Los planos de fabricación se elaboraron a partir de los archivos de variables del modelo paramétrico, con una plantilla de formato y un cuadro de rotulación (carimbo) propios del equipo.} \naranja{Sugerencia: el cuadro de rotulación de los PDF dice «Dibujó: Claude (CadQuery)». Cambiarlo por el nombre de quien dibujó (Mauri o Julio) y de quien revisó, porque la rúbrica pide el carimbo personalizado; y si el docente exige planos hechos en el módulo de dibujo de SolidWorks, regenerar al menos la carcasa 1005 allí.} Se aplicaron las normas de la Tabla~\ref{tab:normas-planos}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Normas aplicadas en los planos. Fuente: Elaboración propia.}
+\label{tab:normas-planos}
+\begin{tabular}{@{} p{0.26\textwidth} p{0.64\textwidth} @{}}
+\toprule
+\textbf{Norma} & \textbf{Aplicación} \\
+\midrule
+ISO 5457 \cite{planos-ISO5457} & Formatos de hoja (A3 y A2) y márgenes \\
+ISO 7200 \cite{planos-ISO7200} & Campos del cuadro de rotulación \\
+ISO 128 \cite{planos-ISO128-1} & Representación de vistas, cortes y tipos de línea; método del primer diedro (ISO E) \\
+ISO 129-1 \cite{planos-ISO129-1} & Acotación \\
+ISO 286-1 \cite{busqext-ISO286-1} & Ajustes y tolerancias (por ejemplo Ø52 H7 y Ø110 H7 en la carcasa, Ø10 g6 en el husillo) \\
+ISO 2768-mK & Tolerancias generales, indicadas en el cuadro de rotulación \\
+\bottomrule
+\end{tabular}
+\end{table}
+\rojo{Las normas ISO 1101 (tolerancias geométricas) e ISO 21920-1 (rugosidad) que figuraban antes solo se citan si los planos finales las usan; hoy los planos indican rugosidad (Ra 0,8 y Ra 3,2 en el husillo) pero no tolerancias geométricas.}
+
+\subsection{Cuadro de rotulación}
+El carimbo contiene el título del proyecto y de la asignatura, el nombre y el código de la pieza, el material, la masa, la tolerancia general, la escala, el método de proyección, el formato, la fecha, quien dibujó y quien revisó, y el número de hoja. \naranja{Sugerencia: agregar el nombre de la universidad y de la carrera, que sí figuraban en este texto pero no en los PDF, y una figura con el carimbo ampliado (recorte de la esquina inferior derecha del plano del husillo).}
+
+\subsection{Lista de planos}
+\begin{table}[H]
+\centering
+\small
+\caption{Planos de fabricación elaborados. Fuente: Elaboración propia.}
+\label{tab:lista-planos}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Código} & \textbf{Pieza} & \textbf{Material} & \textbf{Formato} & \textbf{Escala} & \textbf{Masa} \\
+\midrule
+211203-15-1005 R00 & Carcasa de la unidad de giro (mitad A; la B es su espejo) & Al 6061-T6 (prop.) & A2 (4 hojas) & 1:2 & 9,06\,kg \\
+211203-15-1011 R00 & Brida del motor de avance & Al 6061-T6 (prop.) & A3 & 2:1 & 0,09\,kg \\
+211203-15-1017 R00 & Eje de la corona de avance & AISI 4140 bonif. & A3 & 2:1 & 0,17\,kg \\
+211203-15-1018 R00 & Husillo de avance & C45 (Accu, comprado) & A3 & 2:1 & 0,55\,kg \\
+211203-15-1020 R00 & Tapa del volante de avance & Al 6061-T6 (prop.) & A3 & 2:1 & 0,03\,kg \\
+211203-15-1025 R01 & Base y cuna del motor & Acero A36 (prop.) & A2 & 1:2 & 17,2\,kg \\
+\bottomrule
+\end{tabular}
+\end{table}
+\rojo{Falta el plano del ensamble general con globos y lista de materiales (211203-30-1001 u otro) y los planos de las piezas 15-1026 a 15-1033 de la barra y la herramienta; la rúbrica pide planos de piezas y de ensamble.} \naranja{Sugerencia: si no hay tiempo para todos, entregar el ensamble general y los de la barra 1026 y la araña 1029, y dejar los demás como anexo.}
+
+\newcommand{\planoimg}[2]{\begin{figure}[H]\centering\includegraphics[width=\textwidth]{14-planos/recursos/#1}\caption{#2 Fuente: Elaboración propia.}\end{figure}}
+\verde{Las figuras siguientes muestran los planos entregados (el original en PDF conserva la resolución completa).}
+
+\planoimg{plano-211203-15-1005-R00-Carcasa-unidad-de-giro.png}{Plano de la carcasa de la unidad de giro, hoja 1 de 4 (mitad A).}
+\planoimg{plano-211203-15-1018-R00-HusilloAvance-Plano.png}{Plano del husillo de avance.}
+\planoimg{plano-211203-15-1017-R00-EjeCoronaAvance-Plano.png}{Plano del eje de la corona de avance.}
+\planoimg{plano-211203-15-1011-R00-BridaMotorAvance-Plano.png}{Plano de la brida del motor de avance.}
+\planoimg{plano-211203-15-1020-R00-TapaVolanteAvance-Plano.png}{Plano de la tapa del volante de avance.}
+\planoimg{plano-211203-15-1025-R01-Base-y-cuna-del-motor.png}{Plano de la base y cuna del motor.}
+
+\rojo{Los planos 1011 y 1020 llevan valores marcados «PROPUESTA» (espesor, agujeros, largo) y «Revisó: pendiente»; confirmarlos antes de entregar.}

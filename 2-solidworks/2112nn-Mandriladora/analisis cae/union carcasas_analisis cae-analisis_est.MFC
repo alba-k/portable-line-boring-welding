@@ -1,0 +1,16 @@
+[StartTime]
+union carcasas_analisis cae-analisis_est.MFC=14s
+[SolverState]
+union carcasas_analisis cae-analisis_est.MFC=2
+[MainFrame]
+union carcasas_analisis cae-analisis_est.MFC=MCAAAAAAAAAAAAAABAAAAAAAPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPMECAAAAAHHBAAAAAELDAAAAAKECAAAAA
+[ShowMin]
+union carcasas_analisis cae-analisis_est.MFC=No
+[SolverType]
+union carcasas_analisis cae-analisis_est.MFC=Linear Analysis
+[StudyType]
+union carcasas_analisis cae-analisis_est.MFC=0
+[StudyName]
+union carcasas_analisis cae-analisis_est.MFC=analisis_est
+[Solver]
+union carcasas_analisis cae-analisis_est.MFC=Iterative

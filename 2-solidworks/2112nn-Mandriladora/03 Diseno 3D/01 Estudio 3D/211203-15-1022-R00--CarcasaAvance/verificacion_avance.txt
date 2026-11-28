@@ -1,0 +1,40 @@
+== Interferencias (volumen de la interseccion, mm3; debe ser 0) ==
+Rodamiento--7201-BJ--Timken-2                    Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+211203-15-1017-R00--EjeCoronaAvance-1            Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+211203-15-1015-R00--CoronaAvance-1               Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Chaveta-DIN6885-1                                Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Arandela-MB1-SKF-1                               Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Rodamiento--7201-BJ--Timken-1                    Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Tuerca-KM1-SKF-1                                 Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Tornillo-ISO4762-M3x10--Ruland-2                 Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+211203-15-1014-R00--SinfinAvance-2               Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Rodamiento--6000-2RS--Timken-2                   Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Rodamiento--6000-2RS--Timken-1                   Parte A=   0.015  Parte B=   0.015  Brida motor=   0.000
+Acople--MJC25-10-A--Cubo--Ruland-1               Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Acople--MJC25--Arana-JD16-25-85B-1               Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+MotorPaso--CS-M22313WP--Leadshine.step-1         Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Reten--10x22x7--Freudenberg--Goma-1              Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Reten--10x22x7--Freudenberg--Inserto-1           Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Acople--MJC25-8-A--Cubo--Ruland-1                Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Tornillo-ISO4762-M3x10--Ruland-1                 Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+211203-15-1016-R00--TapaSinfinAvance-1           Parte A=   0.207  Parte B=   0.207  Brida motor=   0.000
+Reten--10x22x7--Freudenberg--Goma-1              Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Reten--10x22x7--Freudenberg--Inserto-1           Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+211203-15-1016-R00--TapaSinfinAvance-5           Parte A=   0.000  Parte B=   0.000  Brida motor=   0.000
+Interferencias encontradas: 4
+
+== Distancias minimas carcasa/brida -> pieza movil (mm) ==
+211203-15-1014-R00--SinfinAvance-2                3.067
+211203-15-1015-R00--CoronaAvance-1                0.750
+211203-15-1017-R00--EjeCoronaAvance-1             1.768
+Rodamiento--7201-BJ--Timken-2                     0.000
+Rodamiento--6000-2RS--Timken-2                    0.000
+Tuerca-KM1-SKF-1                                  3.000
+Arandela-MB1-SKF-1                                1.500
+Acople--MJC25-10-A--Cubo--Ruland-1                6.300
+Acople--MJC25-8-A--Cubo--Ruland-1                 3.687
+Acople--MJC25--Arana-JD16-25-85B-1                6.300
+MotorPaso--CS-M22313WP--Leadshine.step-1          0.044
+211203-15-1016-R00--TapaSinfinAvance-1            0.000
+
+Volumen A/B/brida: [198287, 187651, 25819]

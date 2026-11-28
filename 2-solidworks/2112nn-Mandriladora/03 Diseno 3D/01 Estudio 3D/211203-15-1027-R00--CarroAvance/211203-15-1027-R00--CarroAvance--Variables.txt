@@ -1,0 +1,13 @@
+"D_BAR" = 35 'Configuracion: diametro de la barra (35 -> axial 51107 + collar MSP-35-F; 50 -> axial 51110 + collar MSP-50, PENDIENTE de descargar)
+"D_AXI_Int" = 35 'Axial: diametro interior (51107 = 35; 51110 = 50)
+"D_AXI_Ext" = 52 'Axial: diametro exterior (51107 = 52; 51110 = 70)
+"H_AXI" = 12 'Axial: alto (51107 = 12; 51110 = 14)
+"D_COL_Ext" = 57 'Collar: diametro exterior (MSP-35-F = 57, ancho 15; MSP-50 SUPUESTO 76 x 18)
+"T_CAR" = 30 'Espesor del carro (PROPUESTA)
+"E_HUS" = 200 'Distancia entre eje de la barra y eje del husillo (DATO de Mauri, 27-11; husillo arriba de la barra)
+"H_CAR_BajoBarra" = "D_AXI_Ext" / 2 + 10 'Medio alto del carro bajo la barra
+"D_CAR_Paso_Barra" = "D_BAR" + 1 'Paso de la barra con holgura
+"D_CAR_Aloj_Axial" = "D_AXI_Ext" + 0.4 'Alojamiento del axial (H8)
+"D_CAR_Paso_Husillo" = 20 'Paso del husillo (la tuerca va atornillada por su brida D48; patron de tornillos pendiente del dibujo del fabricante)
+"D_GUIA" = 12 'Guia anti-giro (SUPUESTA)
+"L_CARRERA" = 150 'Carrera (dato de ESPECIFICACION-MODULOS, a confirmar)

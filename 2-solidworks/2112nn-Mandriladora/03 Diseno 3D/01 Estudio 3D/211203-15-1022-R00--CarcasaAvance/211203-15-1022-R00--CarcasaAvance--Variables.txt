@@ -1,0 +1,22 @@
+"E_CAR_Pared" = 8 'Pared minima de fundicion (igual que E_MIN_FUND de la carcasa del giro 1005)
+"R_CAR_Fund" = 3 'Radio de acuerdos de fundicion (igual que R_FUND del 1005)
+"R_CAR_CavCorona" = 34.75 'Cavidad de la corona 1015 (corona R33,75): holgura radial 1,0
+"Z_CAR_CavCoronaAncho" = 17.5 'Ancho de la cavidad (corona 16): holgura axial 0,75 por cara
+"R_CAR_Tambor" = "R_CAR_CavCorona" + "E_CAR_Pared" 'Radio exterior del tambor de la corona (= 42,75)
+"D_CAR_Asiento7201" = 32 'Asiento de los 2 rodamientos 7201 del eje 1017 (con tope en el lado del reten y en el lado de la tuerca KM1)
+"D_CAR_Reten" = 28 'Zona del reten del eje 1017 y salida del husillo (reten 16x28x7 PENDIENTE)
+"D_CAR_CamaraKM1" = 28 'Camara de la arandela MB1 (D25) y la tuerca KM1 (D21,8); tope de la pista exterior del 7201
+"D_CAR_Asiento6000" = 26 'Asiento de los 2 rodamientos 6000-2RS del sinfin (incluye la espiga D26 x 2 de la tapa 1016)
+"D_CAR_PasilloSinfin" = 30 'Pasillo del sinfin (D23,9), engrana con la corona
+"D_CAR_AlojTapa" = 53 'Alojamiento de cada tapa 1016 (tapa D52)
+"D_CAR_BocaSinfin" = 56 'Boca de los rodamientos del sinfin (>= brida D52)
+"D_CAR_Camara_Acople" = 38 'Camara del acople MJC25 (cubos D25,4, arana D22,2)
+"D_CAR_Morro" = 72 'Morro cilindrico del acople
+"L_CAR_BridaMorro" = 76 'Brida cuadrada del morro (apoyo de la brida del motor 1011)
+"T_CAR_BridaMorro" = 10 'Espesor de la brida del morro
+"M_CAR_MotorCuadro" = 47.14 'Rosca M5 del motor en el morro (cuadro 47,14; broca D4,2 x 9,5), igual que el 1011
+"PCD_CAR_Tapas" = 40 'Circulo de los 4 M5 de las tapas 1016 (a 45 grados de la junta, rosca D4,2 x 10)
+"D_CAR_TornJunta" = 5.5 'Tornillos de junta M5 (7 puntos): pasante D5,5 con avellanado D9,5 en la parte A; rosca M5 x 12 en la B
+"Z_CAR_Junta" = -25 'Plano de junta en el marco del 1004 (plano medio de la corona y eje del sinfin)
+'--- Marco: GLOBAL del 211203-30-1004 R01. Parte A = z >= -25 (lado tuerca KM1), Parte B = z <= -25 (lado salida del husillo).
+'--- PROPUESTAS a confirmar: aluminio fundido (6061-T6 segun ESPECIFICACION-MODULOS), RAL 5015, retencion axial de la pista exterior del 7201 lado tuerca por escalon D28 en z=-7.

@@ -1,0 +1,5 @@
+The following messages were automatically dismissed when this file was opened
+
+File	Message	Response	
+Mirror211203-30-1007-R00--SubensambleCarcasaGiro_cargas.SLDPRT	One or more features in this part are based on other documents. If those documents have changed, they should be opened now to properly update this part.	Open any documents which have changed
+

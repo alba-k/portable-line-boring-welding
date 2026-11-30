@@ -1,14 +1,20 @@
 @echo off
-rem Compila el informe y guarda una copia numerada del PDF en versiones\
+rem Compila el informe final (Mandriladora_final.tex) y guarda una copia numerada del PDF en versiones\
 rem (Mandriladora_v01_fecha.pdf, v02, v03...). Doble clic para usar.
+rem Orden: pdflatex, bibtex, pdflatex, pdflatex.
 chcp 65001 >nul
 cd /d "%~dp0"
-pdflatex -interaction=nonstopmode Mandriladora
-bibtex Mandriladora
-pdflatex -interaction=nonstopmode Mandriladora
-pdflatex -interaction=nonstopmode Mandriladora
-if not exist Mandriladora.pdf (
-  echo No se genero el PDF. Revisa Mandriladora.log
+if not exist Mandriladora_final.tex (
+  echo No se encuentra Mandriladora_final.tex en esta carpeta.
+  pause
+  exit /b 1
+)
+pdflatex -interaction=nonstopmode Mandriladora_final
+bibtex Mandriladora_final
+pdflatex -interaction=nonstopmode Mandriladora_final
+pdflatex -interaction=nonstopmode Mandriladora_final
+if not exist Mandriladora_final.pdf (
+  echo No se genero el PDF. Revisa Mandriladora_final.log
   pause
   exit /b 1
 )
@@ -22,7 +28,7 @@ if exist "versiones\Mandriladora_v%num%_*.pdf" (
   goto buscar
 )
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd"') do set fecha=%%i
-copy /y Mandriladora.pdf "versiones\Mandriladora_v%num%_%fecha%.pdf" >nul
+copy /y Mandriladora_final.pdf "versiones\Mandriladora_v%num%_%fecha%.pdf" >nul
 echo.
 echo Guardado: versiones\Mandriladora_v%num%_%fecha%.pdf
 pause

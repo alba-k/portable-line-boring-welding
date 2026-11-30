@@ -1,0 +1,110 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción}{4}{section.1}%
+\contentsline {section}{\numberline {2}Antecedentes}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}El desgaste en la maquinaria pesada}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}El parque de maquinaria en Bolivia y en Santa Cruz}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Ovalización de los alojamientos de pasadores}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Reparación por recargue y mandrinado}{6}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Aporte térmico en el recargue manual}{7}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Problemática}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Público específico y beneficiarios}{8}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Objetivos}{8}{section.4}%
+\contentsline {section}{\numberline {5}Necesidades del cliente y especificaciones objetivo}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Necesidades del cliente}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Especificaciones objetivo}{11}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Descomposición funcional}{11}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Diagrama de caja negra}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Descomposición en subfunciones}{12}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Búsqueda externa de soluciones}{13}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Secuencia de reparación de referencia}{13}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Análisis de patentes}{14}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Equipos comerciales (\textit {benchmarking})}{15}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Trabajos académicos}{16}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Recomendaciones de técnicos de reparación}{17}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Normas aplicables por subfunción}{17}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Parámetros técnicos obtenidos}{18}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Implicaciones para el diseño}{18}{subsection.7.8}%
+\contentsline {section}{\numberline {8}Búsqueda interna de soluciones}{19}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Acoplar la pieza con la máquina}{19}{subsection.8.1}%
+\contentsline {paragraph}{S1.1 Brida de sujeción con pernos.}{19}{section*.19}%
+\contentsline {paragraph}{S1.2 Base magnética de alta fuerza.}{20}{section*.21}%
+\contentsline {paragraph}{S1.3 Pegamento epóxico estructural.}{21}{section*.23}%
+\contentsline {paragraph}{S1.4 Cadena o correa de tensado.}{21}{section*.25}%
+\contentsline {paragraph}{S1.5 Fijación temporal por soldadura.}{22}{section*.27}%
+\contentsline {paragraph}{S1.6 Mandril hidráulico expansible.}{22}{section*.29}%
+\contentsline {subsection}{\numberline {8.2}Transformación y transmisión de energía}{23}{subsection.8.2}%
+\contentsline {paragraph}{S2.1 Motor de combustión interna con cadena.}{23}{section*.31}%
+\contentsline {paragraph}{S2.2 Motorreductor eléctrico monofásico.}{24}{section*.33}%
+\contentsline {paragraph}{S2.3 Motor paso a paso con tornillo sin fin.}{25}{section*.35}%
+\contentsline {paragraph}{S2.4 Pedales accionados por el operador.}{26}{section*.37}%
+\contentsline {paragraph}{S2.5 Servomotor con reductor planetario.}{26}{section*.39}%
+\contentsline {paragraph}{S2.6 Motor AC con transmisión por correa dentada.}{27}{section*.41}%
+\contentsline {subsection}{\numberline {8.3}Sujeción de herramienta}{28}{subsection.8.3}%
+\contentsline {paragraph}{S3.1 Acoplamiento elástico de garras (tipo quijada o estrella).}{28}{section*.43}%
+\contentsline {paragraph}{S3.2 Asiento transversal en la barra con tornillo de bloqueo.}{28}{section*.45}%
+\contentsline {paragraph}{S3.3 Portabrocas convencional de tres mordazas (tipo mandril Jacobs).}{29}{section*.47}%
+\contentsline {paragraph}{S3.4 Cabezal de arrastre con asiento plano ancho y chavetas frontales.}{29}{section*.49}%
+\contentsline {paragraph}{S3.5 Brida rígida con centrado de precisión y pernos axiales.}{30}{section*.51}%
+\contentsline {paragraph}{S3.6 Portapinzas de alta rigidez (mandril hidráulico o de fresado pesado).}{30}{section*.53}%
+\contentsline {subsection}{\numberline {8.4}Transportar material para soldadura}{31}{subsection.8.4}%
+\contentsline {paragraph}{S4.1 Transporte neumático del alambre por aire comprimido.}{31}{section*.55}%
+\contentsline {paragraph}{S4.2 Cable-manguera flexible integrado (conduit).}{32}{section*.57}%
+\contentsline {paragraph}{S4.3 Alimentador de alambre sobre la máquina.}{32}{section*.59}%
+\contentsline {paragraph}{S4.4 Alimentación manual del alambre por un operario auxiliar.}{33}{section*.61}%
+\contentsline {paragraph}{S4.5 Cadena portacables articulada.}{34}{section*.63}%
+\contentsline {paragraph}{S4.6 Mangueras independientes con soporte de resorte.}{34}{section*.65}%
+\contentsline {subsection}{\numberline {8.5}Controlar velocidad y alcance}{35}{subsection.8.5}%
+\contentsline {paragraph}{S5.1 PLC con interfaz HMI táctil.}{35}{section*.67}%
+\contentsline {paragraph}{S5.2 Control por estimación visual del operador.}{35}{section*.69}%
+\contentsline {paragraph}{S5.3 Variador de frecuencia (VFD) con panel digital.}{36}{section*.71}%
+\contentsline {paragraph}{S5.4 Microcontrolador con encoder y sensores inductivos.}{36}{section*.73}%
+\contentsline {paragraph}{S5.5 Control por comandos de voz sin retroalimentación.}{37}{section*.75}%
+\contentsline {paragraph}{S5.6 Finales de carrera mecánicos y potenciómetro.}{37}{section*.77}%
+\contentsline {section}{\numberline {9}Exploración sistemática}{38}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Árbol de clasificación de conceptos}{38}{subsection.9.1}%
+\contentsline {subsubsection}{\numberline {9.1.1}Acoplar la pieza con la máquina}{38}{subsubsection.9.1.1}%
+\contentsline {subsubsection}{\numberline {9.1.2}Transformación y transmisión de energía}{39}{subsubsection.9.1.2}%
+\contentsline {subsubsection}{\numberline {9.1.3}Sujeción de herramienta}{40}{subsubsection.9.1.3}%
+\contentsline {subsubsection}{\numberline {9.1.4}Transportar material para soldadura}{40}{subsubsection.9.1.4}%
+\contentsline {subsubsection}{\numberline {9.1.5}Controlar velocidad y alcance}{41}{subsubsection.9.1.5}%
+\contentsline {subsection}{\numberline {9.2}Tabla de combinación de conceptos}{42}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Combinación general y selección de conceptos}{42}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Filtrado de conceptos}{43}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Selección de conceptos para el filtrado}{43}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Matriz de filtrado de conceptos}{48}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Recombinación de conceptos}{49}{subsection.10.3}%
+\contentsline {section}{\numberline {11}Evaluación y selección de conceptos}{50}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Ponderación de criterios a partir de las necesidades}{50}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Matriz de evaluación de conceptos}{51}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Análisis de sensibilidad}{52}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Selección del concepto final}{53}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Reflexión sobre el resultado y el proceso}{53}{subsection.11.5}%
+\contentsline {section}{\numberline {12}Marco teórico}{53}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Mandrinado lineal}{54}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Recargue por soldadura}{54}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Transmisión de sinfín y corona}{55}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Husillo trapecial}{57}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Rodamientos}{57}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Análisis por elementos finitos}{59}{subsection.12.6}%
+\contentsline {subsection}{\numberline {12.7}CAD paramétrico}{59}{subsection.12.7}%
+\contentsline {section}{\numberline {13}Diseño CAD}{59}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Arquitectura del sistema}{59}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Unidad de giro}{61}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Unidad de avance}{61}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Barra y herramienta}{63}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Materiales y apariencia}{64}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Configuraciones}{65}{subsection.13.6}%
+\contentsline {subsection}{\numberline {13.7}Verificación del avance}{65}{subsection.13.7}%
+\contentsline {subsection}{\numberline {13.8}Ensamble}{65}{subsection.13.8}%
+\contentsline {subsection}{\numberline {13.9}Masa del conjunto}{67}{subsection.13.9}%
+\contentsline {section}{\numberline {14}Análisis por elementos finitos (FEA)}{67}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Casos de carga}{68}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Verificación analítica de la barra}{68}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Estudio 1: carcasa de la unidad de giro (pieza crítica)}{69}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Estudio 2: barra de mandrinar (pieza representativa)}{73}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Verificaciones complementarias}{77}{subsection.14.5}%
+\contentsline {section}{\numberline {15}Planos}{77}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Cuadro de rotulación}{78}{subsection.15.1}%
+\contentsline {section}{\numberline {16}Conclusiones y recomendaciones}{78}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Conclusiones}{78}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Recomendaciones}{79}{subsection.16.2}%

@@ -1,5 +1,26 @@
 \section{Conclusiones y recomendaciones}
 
+\subsection{Estado de avance del proyecto}
+\verde{La Tabla~\ref{tab:estado-avance} resume qué está terminado, qué está en proceso y qué queda como trabajo futuro, según lo expuesto en las secciones anteriores.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estado de avance del proyecto. Fuente: Elaboración propia.}
+\label{tab:estado-avance}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.77\textwidth}@{}}
+\toprule
+\textbf{Estado} & \textbf{Elemento} \\
+\midrule
+Terminado & \verde{Selección del concepto AD; modelo CAD de la unidad de giro, la unidad de avance y la barra con herramienta, con materiales asignados; cálculo analítico de la barra (flecha y tensión); verificación analítica del avance; análisis estático de la carcasa y de la barra, con las limitaciones declaradas en la Sección~\ref{sec:fea}.} \\
+\addlinespace
+En proceso & \verde{Planos de fabricación y de subensamble (ocho anexos en la Sección~\ref{sec:anexo-planos}, sujetos a revisión); configuraciones del ensamble por etapa de uso (mandrinado, recargue por soldadura y pasos de montaje) y por diámetro de barra (Ø35 y Ø50\,mm).} \\
+\addlinespace
+Trabajo futuro & \verde{Diseño de la etapa de control y automatización del recargue (no diseñada por ahora); plano del ensamble final; evaluación de la barra en voladizo; cumplimiento del límite de masa por módulo; modelado de los soportes con rodamiento, el cable-manguera y el colector rotativo; prototipo impreso y estudio de movimiento del avance; repetición del análisis de la carcasa con la sujeción en los agujeros y estudio de convergencia de malla; estudios de frecuencias y de fatiga.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Conclusiones}
 \begin{enumerate}
     \item El diagnóstico del mantenimiento actual de los alojamientos de pasadores demostró que el recargue manual es la principal causa de las deficiencias técnicas: la variabilidad propia de la ejecución manual genera un aporte térmico variable, un espesor de recargue no uniforme y pérdida de repetibilidad dimensional. La encuesta aplicada a 8 técnicos soldadores y 6 operadores confirmó además su impacto operativo, ya que la totalidad de los operadores reportó paradas superiores a 24\,horas. La mayoría prefiere un equipo portátil (83,3\,\%), trabaja con diámetros de 30 a 150\,mm (75,0\,\%) y dispone de red de 220\,V (87,5\,\%), con GTAW como proceso predominante (62,5\,\%). A partir de estos resultados y del análisis de las alternativas comerciales (CLIMAX, York, Sir Meccanica y Maucotools), de las patentes y de los trabajos académicos previos, se establecieron las especificaciones objetivo del diseño: distancia entre centros de 100 a 600\,mm, rellenado continuo de hasta 60\,mm, masa de la máquina montada de hasta 35\,kg, tiempo de acople menor a 30\,min y avance paramétrico de 1 a 5\,mm/rev. Con ello se cumplió el primer objetivo específico, al fundamentar los requerimientos de diseño de la máquina.
@@ -8,7 +29,7 @@
 
     \item \verde{El concepto AD se desarrolló como prototipo virtual en SolidWorks, organizado en una unidad de giro (sinfín y corona con motor asincrónico WEG W22) y una unidad de avance (husillo Tr16$\times$4 con motor paso a paso), a las que se suman la barra portaherramientas con conos centradores, la araña de sujeción, la cuchara y la antorcha.} \verde{Se modelaron 24 piezas propias (8 de la unidad de giro, 8 de la unidad de avance y 8 de la barra y la herramienta), con material asignado en SolidWorks y configuraciones en la corona, la barra y el ensamble general. La unidad de giro tiene una masa de 36,5\,kg, de la cual 19,3\,kg son del motor, por lo que no se cumple el límite de 15\,kg por módulo ni el de 35\,kg de la máquina completa; debe resolverse transportando el motor aparte o aligerando la carcasa.} \verde{Con ello se cumplió el tercer objetivo específico en el modelado de los conjuntos que controlan el giro y el avance, pero no en el límite de masa.} \naranja{Sugerencia: si los soportes con rodamiento no se modelan, decirlo aquí como limitación.}
 
-    \item \verde{El análisis estático por elementos finitos de la carcasa de la unidad de giro, de aluminio 6061-T6 con la sujeción en la base, arrojó una tensión de von Mises máxima de 2,612\,MPa, un desplazamiento máximo de 0,001027\,mm y un factor de seguridad mínimo de unos 105. En la barra de Ø35\,mm, de AISI 4140 recocido, la tensión máxima fue de 77,7\,MPa junto a un agujero transversal, con un factor de seguridad de unos 5,3.} \naranja{Limitaciones: en la carcasa la sujeción en toda la cara superior vuelve optimista el resultado, el máximo de esfuerzo está junto a la sujeción (posible concentración numérica) y falta el tamaño de malla; en la barra el desplazamiento del estudio salió como cuerpo rígido y la flecha se toma del cálculo analítico.} \verde{En la barra, el cálculo analítico indica que el criterio que gobierna es la rigidez: con una luz de 1000\,mm la flecha a 50\,mm del soporte es de 26,8\,\textmu m (caso C1) y 40,2\,\textmu m (caso C2), cercana o mayor que la tolerancia IT7 de 35\,\textmu m, y en el centro de la luz asciende a 0,74 y 1,11\,mm, por lo que en esa zona solo se admiten pasadas de acabado.} \verde{Con ello se cumplió el cuarto objetivo específico en cuanto al factor de seguridad, y la flecha de la barra queda como una limitación de uso.}
+    \item \verde{El análisis estático por elementos finitos de la carcasa de la unidad de giro, de aluminio 6061-T6 con la sujeción en la base, arrojó una tensión de von Mises máxima de 2,612\,MPa, un desplazamiento máximo de 0,001027\,mm y un factor de seguridad mínimo de unos 105. En la barra de Ø35\,mm, de AISI 4140 recocido, la tensión máxima fue de 77,7\,MPa junto a un agujero transversal, con un factor de seguridad de unos 5,3.} \naranja{Limitaciones: en la carcasa la sujeción en toda la cara superior vuelve optimista el resultado, el máximo de esfuerzo está junto a la sujeción (posible concentración numérica) y falta el tamaño de malla; en la barra el desplazamiento del estudio salió como cuerpo rígido y la flecha se toma del cálculo analítico.} \verde{En la barra, el cálculo analítico indica que el criterio que gobierna es la rigidez: con una luz de 1000\,mm la flecha a 50\,mm del soporte es de 26,8\,\textmu m (caso C1) y 40,2\,\textmu m (caso C2), cercana o mayor que la tolerancia IT7 de 35\,\textmu m, y en el centro de la luz asciende a 0,74 y 1,11\,mm, por lo que en esa zona solo se admiten pasadas de acabado.} \verde{Con ello se cumplió el cuarto objetivo específico en cuanto al factor de seguridad, con las limitaciones de modelado indicadas (sujeción en cara, unión rígida de la junta y malla sin convergencia), y la flecha de la barra queda como una limitación de uso.}
 
     \item \verde{El mecanismo de avance se verificó a partir del paso del husillo Tr16$\times$4, que desplaza el carro 4\,mm por vuelta, y de la relación $i = 30$ de su reducción, que da unos 0,13\,mm por vuelta del motor. No se fabricó un prototipo impreso ni se midió el avance en un estudio de movimiento, por lo que el quinto objetivo se cumplió parcialmente, por verificación analítica.}
 \end{enumerate}
@@ -17,7 +38,7 @@
 \naranja{Sugerencia: las recomendaciones 2 y 3 hablan de la barra de 600 y 1000\,mm; alinearlas con el diseño final y con la masa real (la base y cuna del motor pesa 17,2\,kg y la mitad A de la carcasa 9,06\,kg según sus planos, lo que obliga a verificar el límite de 35\,kg).}
 \begin{enumerate}
     \item Validar experimentalmente la fuerza específica de corte del material depositado, ya que los casos de carga se calcularon con un valor bibliográfico.
-    \item Limitar la luz entre soportes o emplear un soporte intermedio cuando se deban dar pasadas de desbaste lejos de los soportes, porque la flecha de la barra en el centro de una luz de 600\,mm excede la tolerancia del alojamiento.
+    \item Limitar la luz entre soportes o emplear un soporte intermedio cuando se deban dar pasadas de desbaste lejos de los soportes, porque la flecha de la barra en el centro de una luz de 1000\,mm excede la tolerancia del alojamiento.
     \item Verificar la masa de la configuración con barra de 1000\,mm y, si excede los 35\,kg, reducirla con una barra tubular o un motorreductor más liviano.
     \item Ensayar el colector rotativo de corriente y gas con la fuente MIG del taller antes de fabricar el módulo de recargue, porque es el componente con menor respaldo en el mercado local.
     \item Analizar en una etapa posterior el comportamiento térmico de la barra y de los rodamientos de los soportes durante el recargue, que no forma parte del análisis estático realizado.

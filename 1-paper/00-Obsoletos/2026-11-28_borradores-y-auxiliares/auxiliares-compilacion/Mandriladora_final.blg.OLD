@@ -1,0 +1,90 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Mandriladora_final.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: IEEEtran.bst
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+Reallocating 'name_of_file' (item size: 1) to 24 items.
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+Reallocating 'name_of_file' (item size: 1) to 44 items.
+Reallocating 'name_of_file' (item size: 1) to 40 items.
+Reallocating 'name_of_file' (item size: 1) to 32 items.
+Reallocating 'name_of_file' (item size: 1) to 32 items.
+Reallocating 'name_of_file' (item size: 1) to 39 items.
+Reallocating 'name_of_file' (item size: 1) to 34 items.
+Reallocating 'name_of_file' (item size: 1) to 36 items.
+Reallocating 'name_of_file' (item size: 1) to 49 items.
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+Reallocating 'name_of_file' (item size: 1) to 22 items.
+Reallocating 'name_of_file' (item size: 1) to 44 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: 00-resumen/referencias.bib
+Database file #2: 01-introduccion/referencias.bib
+Database file #3: 02-antecedentes/referencias.bib
+Database file #4: 03-problema/referencias.bib
+Database file #5: 04-objetivos/referencias.bib
+Database file #6: 05-necesidades-especificaciones/referencias.bib
+Database file #7: 06-descomposicion-funcional/referencias.bib
+Database file #8: 07-busqueda-externa/referencias.bib
+Database file #9: 08-busqueda-interna/referencias.bib
+Database file #10: 09-exploracion-sistematica/referencias.bib
+Database file #11: 10-filtrado-conceptos/referencias.bib
+Database file #12: 11-evaluacion-seleccion/referencias.bib
+Database file #13: borrador-marco-teorico/marco-teorico/referencias.bib
+Database file #14: 12-diseno-cad/referencias.bib
+Database file #15: 13-analisis-fea/referencias.bib
+Database file #16: 14-planos/referencias.bib
+Database file #17: 15-conclusiones-recomendaciones/referencias.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 80 entries,
+            4087 wiz_defined-function locations,
+            1345 strings with 26022 characters,
+and the built_in function-call counts, 36804 in all, are:
+= -- 3239
+> -- 550
+< -- 84
++ -- 260
+- -- 118
+* -- 1563
+:= -- 6885
+add.period$ -- 152
+call.type$ -- 80
+change.case$ -- 107
+chr.to.int$ -- 171
+cite$ -- 80
+duplicate$ -- 2957
+empty$ -- 3194
+format.name$ -- 138
+if$ -- 8184
+int.to.chr$ -- 0
+int.to.str$ -- 80
+missing$ -- 652
+newline$ -- 353
+num.names$ -- 81
+pop$ -- 1484
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 2844
+stack$ -- 0
+substring$ -- 431
+swap$ -- 1950
+text.length$ -- 27
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 80
+warning$ -- 0
+while$ -- 107
+width$ -- 82
+write$ -- 863

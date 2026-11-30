@@ -126,8 +126,8 @@
 \textbf{Pieza} & \textbf{Configuraciones} & \textbf{Parámetro que varía} \\
 \midrule
 Corona (15-1009) & Predeterminado y B-DienteHelicoidal & \verde{tipo de diente: recto o helicoidal (por confirmar)} \\
-Barra portaherramientas (15-1026) & Default y confg\_50 & \verde{diámetro de la barra (por confirmar)} \\
-Ensamble general (30-1000) & Predeterminado, config\_soldadura y config\_instalacion & \verde{estado de la máquina: en soldadura o en instalación (por confirmar)} \\
+Barra portaherramientas (15-1026) & Default y confg\_50 & \verde{diámetro de la barra: Ø35\,mm (Default) y Ø50\,mm (confg\_50)} \\
+Ensamble general (30-1000) & Predeterminado, config\_soldadura y config\_instalacion & \verde{etapa de uso de la máquina: mandrinado, recargue por soldadura y pasos de montaje del sistema; el ensamble se arma además con barra de Ø35 o de Ø50\,mm} \\
 Linterna del motor de giro (15-1024) & Predeterminado (L128) & --- \\
 \bottomrule
 \end{tabular}
@@ -157,10 +157,12 @@ Linterna del motor de giro (15-1024) & Predeterminado (L128) & --- \\
 
 \begin{figure}[H]
 \centering
-\figimg{12-diseno-cad/recursos/explosionada.png}{vista explosionada de la unidad de giro}
-\caption{Vista explosionada de la unidad de giro. Fuente: Elaboración propia (SolidWorks).}
+\includegraphics[width=0.85\textwidth]{12-diseno-cad/recursos/explosionada-eje-portacorona.png}
+\caption{Vista explosionada del subensamble del eje portacorona (211203-30-1003). Fuente: Elaboración propia (SolidWorks).}
 \label{fig:explosionada}
 \end{figure}
+
+\verde{\textit{Análisis del equipo:} la explosión muestra cómo se arma el eje portacorona: el eje hueco con su chavetero, la corona de bronce, las dos tapas con sus retenes (en negro), los rodamientos de rodillos cónicos, los casquillos, los tornillos y las chavetas largas de arrastre, que transmiten el giro a la barra. En nuestra opinión el montaje por capas, con una tapa a cada lado que retiene los rodamientos, facilita el mantenimiento y el cambio de la corona, que es la pieza que más se desgasta.}
 
 \begin{figure}[H]
 \centering
@@ -193,4 +195,4 @@ Linterna del motor de giro (15-1024) & Predeterminado (L128) & --- \\
 \verde{\textit{Análisis del equipo:} en las vistas se ve que el motor se une a la carcasa mediante una linterna y un acople de mandíbulas, y que la carcasa tiene el agujero central por donde pasa la barra. En nuestra opinión la disposición en línea es sencilla de ensamblar, pero el motor sobresale de la carcasa y alarga la unidad.}
 
 \subsection{Masa del conjunto}
-\verde{Según las propiedades físicas del modelo de SolidWorks, el ensamble de la unidad de giro (211203-30-1001) tiene una masa de 36,5\,kg, de la cual el motor WEG W22 100L con su carcasa y eje aporta 19,3\,kg; la unidad de avance (30-1005) tiene 1,04\,kg, el carro de avance (30-1012) 0,59\,kg y la barra portaherramientas 14,3\,kg. La especificación exige que el módulo más pesado no supere 15\,kg y la máquina completa 35\,kg (Tabla~\ref{tab:especificaciones}). Con estos valores el motor (19,3\,kg) y la unidad de giro completa (36,5\,kg) superan los 15\,kg, de modo que esa especificación no se cumple y debe resolverse: transportar el motor aparte, aligerar la carcasa o replantear qué se considera módulo.} \naranja{La masa de 14,3\,kg de la barra corresponde al modelo abierto en el momento de la lectura y parece alta para Ø35\,$\times$\,1000\,mm de acero (unos 7,5\,kg); verificar sus dimensiones. La cuchara (15-1031) figura con 984\,kg, lo que indica un error en su geometría o material, y por eso la masa del ensamble completo (1040\,kg) no es válida.}
+\verde{Según las propiedades físicas del modelo de SolidWorks, el ensamble de la unidad de giro (211203-30-1001) tiene una masa de 36,5\,kg, de la cual el motor WEG W22 100L con su carcasa y eje aporta 19,3\,kg; la unidad de avance (30-1005) tiene 1,04\,kg, el carro de avance (30-1012) 0,59\,kg y la barra portaherramientas 14,3\,kg. La especificación exige que el módulo más pesado no supere 15\,kg y la máquina completa 35\,kg (Tabla~\ref{tab:especificaciones}). Con estos valores el motor (19,3\,kg) y la unidad de giro completa (36,5\,kg) superan los 15\,kg, de modo que esa especificación no se cumple y debe resolverse: transportar el motor aparte, aligerar la carcasa o replantear qué se considera módulo.} \verde{Limitación de los datos de masa: la masa de 14,3\,kg de la barra corresponde al modelo abierto en el momento de la lectura y es alta para una barra de Ø35\,$\times$\,1000\,mm de acero (unos 7,5\,kg), por lo que sus dimensiones deben verificarse. Además, la cuchara (15-1031) figura en el modelo con 984\,kg, lo que indica un error en su geometría o en el material asignado; por esa razón la masa del ensamble general (1040\,kg) y la del conjunto de la barra no son válidas y no se usan en este informe. Las masas de la unidad de giro, de avance y del carro sí se leyeron de piezas sin ese error.}

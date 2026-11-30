@@ -30,3 +30,8 @@ _respaldo_*/
 # Registro de rendimiento de SolidWorks y copia descomprimida del zip de Julio (el zip si se sube)
 PerformanceLog.txt
 /2-solidworks/2112nn-Mandriladora/Avance_Julio/extraido/
+# Tras renombrar 2112nn -> 211203: mismas exclusiones con la ruta nueva
+/2-solidworks/211203-Mandriladora/analisis cae/*.CWR
+/2-solidworks/211203-Mandriladora/Avance_Julio/extraido/
+# Respaldo comprimido de 1-paper (349 MB)
+*.rar

@@ -1,0 +1,515 @@
+\relax 
+\providecommand \babel@aux [2]{\global \let \babel@toc \@gobbletwo }
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\catcode `<\active 
+\catcode `>\active 
+\@nameuse{es@quoting}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{spanish}{}
+\citation{antec-Holmberg2009}
+\citation{intro-Marusich2022,intro-Camputiz2008,intro-Saenz2024}
+\citation{antec-ICEX2023}
+\citation{antec-Lincoln-Hardfacing}
+\citation{antec-Kou2020}
+\citation{intro-Ulrich2013}
+\citation{intro-Liou2008}
+\citation{antec-Holmberg2017}
+\citation{antec-Holmberg2009,antec-Maucotools2026}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introducción}{4}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Antecedentes}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}El desgaste en la maquinaria pesada}{4}{subsection.2.1}\protected@file@percent }
+\citation{antec-ITA2026}
+\citation{antec-ITA2026}
+\citation{antec-ITA2026}
+\citation{antec-SIIP2021}
+\citation{antec-Ley1391-2021,antec-DS4579-2021}
+\citation{antec-Maucotools2026}
+\citation{antec-Maucotools2026}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}El parque de maquinaria en Bolivia y en Santa Cruz}{5}{subsection.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Importaciones de maquinaria y equipos de Bolivia, 2022--2024. Fuente: Elaboración propia con datos de \cite  {antec-ITA2026}.}}{5}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:importaciones}{{1}{5}{Importaciones de maquinaria y equipos de Bolivia, 2022--2024. Fuente: Elaboración propia con datos de \cite {antec-ITA2026}}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Ovalización de los alojamientos de pasadores}{5}{subsection.2.3}\protected@file@percent }
+\citation{antec-Lincoln-Hardfacing}
+\citation{antec-Maucotools2026,busqext-US6295707}
+\citation{busqext-US6295707}
+\citation{busqext-US6295707}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Alojamiento de pasador ovalizado en un taller de mantenimiento de Santa Cruz. Fuente: Elaboración propia.}}{6}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:alojamiento-ovalado}{{2}{6}{Alojamiento de pasador ovalizado en un taller de mantenimiento de Santa Cruz. Fuente: Elaboración propia}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Reparación por recargue y mandrinado}{6}{subsection.2.4}\protected@file@percent }
+\citation{antec-SoldadurasSAM2025}
+\citation{antec-SoldadurasSAM2025}
+\citation{busqext-AWSD14.0-2024}
+\citation{intro-AWSD14.3-2019}
+\citation{antec-Kou2020}
+\citation{antec-Lancaster1986}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Máquina portátil de mandrinado y recargue por soldadura montada sobre el alojamiento. Fuente: Patente US 6\,295\,707 B1 \cite  {busqext-US6295707}.}}{7}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:equipo-portatil}{{3}{7}{Máquina portátil de mandrinado y recargue por soldadura montada sobre el alojamiento. Fuente: Patente US 6\,295\,707 B1 \cite {busqext-US6295707}}{figure.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Proceso de recargue manual de un alojamiento de pasador. Fuente: \cite  {antec-SoldadurasSAM2025}.}}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:reconstruccion-manual}{{4}{7}{Proceso de recargue manual de un alojamiento de pasador. Fuente: \cite {antec-SoldadurasSAM2025}}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Aporte térmico en el recargue manual}{7}{subsection.2.5}\protected@file@percent }
+\newlabel{eq:aporte-termico}{{1}{7}{Aporte térmico en el recargue manual}{equation.1}{}}
+\citation{antec-Kou2020}
+\citation{antec-Schijve2009}
+\citation{antec-Lancaster1986}
+\citation{antec-Kou2020}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problemática}{8}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Público específico y beneficiarios}{8}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Objetivos}{8}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Necesidades del cliente y especificaciones objetivo}{9}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Necesidades del cliente}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Respuestas de los operadores ($n=6$). En gris oscuro, las respuestas que sustentan las necesidades N1 y N2 de la Tabla~\ref {tab:necesidades}. Fuente: Elaboración propia.}}{9}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:enc-operadores}{{5}{9}{Respuestas de los operadores ($n=6$). En gris oscuro, las respuestas que sustentan las necesidades N1 y N2 de la Tabla~\ref {tab:necesidades}. Fuente: Elaboración propia}{figure.caption.10}{}}
+\citation{busqext-ClimaxBW3000,busqext-YorkMT}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Respuestas de los técnicos ($n=8$). En gris oscuro, las respuestas que cubre el rango especificado en la Tabla~\ref {tab:especificaciones}. Fuente: Elaboración propia.}}{10}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:enc-tecnicos}{{6}{10}{Respuestas de los técnicos ($n=8$). En gris oscuro, las respuestas que cubre el rango especificado en la Tabla~\ref {tab:especificaciones}. Fuente: Elaboración propia}{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Necesidades del cliente identificadas en la encuesta. Fuente: Elaboración propia.}}{10}{table.caption.12}\protected@file@percent }
+\newlabel{tab:necesidades}{{1}{10}{Necesidades del cliente identificadas en la encuesta. Fuente: Elaboración propia}{table.caption.12}{}}
+\citation{necesid-ISO11228-1}
+\citation{busqext-ClimaxBB3000}
+\citation{busqext-ClimaxBW3000,busqext-YorkMT}
+\citation{busqext-ClimaxBW3000}
+\citation{necesid-Mott2018}
+\citation{busqext-ISO286-1}
+\citation{intro-Ulrich2013}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Especificaciones objetivo}{11}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Especificaciones objetivo del diseño. Fuente: Elaboración propia.}}{11}{table.caption.13}\protected@file@percent }
+\newlabel{tab:especificaciones}{{2}{11}{Especificaciones objetivo del diseño. Fuente: Elaboración propia}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Descomposición funcional}{11}{section.6}\protected@file@percent }
+\newlabel{sec:descomposicion}{{6}{11}{Descomposición funcional}{section.6}{}}
+\citation{intro-Ulrich2013}
+\citation{intro-Ulrich2013}
+\citation{busqext-Pahl2007,intro-Ulrich2013}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Diagrama de caja negra}{12}{subsection.6.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de caja negra del sistema con sus flujos de material, energía y señal. Fuente: Elaboración propia, según la convención de \cite  {intro-Ulrich2013}.}}{12}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:caja_negra}{{7}{12}{Diagrama de caja negra del sistema con sus flujos de material, energía y señal. Fuente: Elaboración propia, según la convención de \cite {intro-Ulrich2013}}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Descomposición en subfunciones}{12}{subsection.6.2}\protected@file@percent }
+\citation{busqext-US7020942}
+\citation{busqext-MaucotoolsGuia}
+\citation{busqext-Torims2011JISP,busqext-Torims2011AMM}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Descomposición funcional del sistema. S1: acoplar la pieza con la máquina; S2: transformar y transmitir energía; S3: sujetar herramienta; S4: transportar material para soldadura; S5: controlar velocidad y alcance; P: proceso principal. Fuente: Elaboración propia.}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:descomposicion_funcional}{{8}{13}{Descomposición funcional del sistema. S1: acoplar la pieza con la máquina; S2: transformar y transmitir energía; S3: sujetar herramienta; S4: transportar material para soldadura; S5: controlar velocidad y alcance; P: proceso principal. Fuente: Elaboración propia}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Búsqueda externa de soluciones}{13}{section.7}\protected@file@percent }
+\newlabel{sec:busqueda-externa}{{7}{13}{Búsqueda externa de soluciones}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Secuencia de reparación de referencia}{13}{subsection.7.1}\protected@file@percent }
+\citation{busqext-US4932814}
+\citation{busqext-US6295707}
+\citation{busqext-US6447220}
+\citation{busqext-US7020942}
+\citation{busqext-US8304680}
+\citation{busqext-US7020942}
+\citation{busqext-US7020942}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Análisis de patentes}{14}{subsection.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Máquina portátil de mandrinado y soldadura de la patente US~7\,020\,942~B2. Fuente: \cite  {busqext-US7020942}.}}{14}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:patente-us7020942}{{9}{14}{Máquina portátil de mandrinado y soldadura de la patente US~7\,020\,942~B2. Fuente: \cite {busqext-US7020942}}{figure.caption.16}{}}
+\citation{busqext-ClimaxBB3000}
+\citation{busqext-ClimaxBB5000}
+\citation{busqext-ClimaxBB5000-120V}
+\citation{busqext-ClimaxBW3000}
+\citation{busqext-ClimaxTop10-BW3000}
+\citation{busqext-YorkMT}
+\citation{busqext-YorkMT}
+\citation{busqext-SirMeccanicaWS1Plus}
+\citation{busqext-SirMeccanicaWS,busqext-SirMeccanicaCatalogo}
+\citation{busqext-MaucotoolsLBM,busqext-MaucotoolsGuia,busqext-MaucotoolsVideo}
+\citation{busqext-ProlineTDG50,busqext-ProlineTDG50Web,busqext-ProlineTDG50POS}
+\citation{busqext-DTHTDG50Video}
+\citation{busqext-DTHTDG50Video}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Equipos comerciales (\textit  {benchmarking})}{15}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Equipos comerciales de referencia para el mandrinado y el recargue de alojamientos. Fuente: catálogos y páginas de los fabricantes.}}{15}{table.caption.17}\protected@file@percent }
+\newlabel{tab:benchmarking_comercial}{{3}{15}{Equipos comerciales de referencia para el mandrinado y el recargue de alojamientos. Fuente: catálogos y páginas de los fabricantes}{table.caption.17}{}}
+\citation{busqext-Torims2011JISP,busqext-Torims2011AMM}
+\citation{intro-Marusich2022}
+\citation{busqext-Frozza2023}
+\citation{intro-Camputiz2008}
+\citation{busqext-Rios2013}
+\citation{busqext-Fonseca2016}
+\citation{busqext-Hernandez2015}
+\citation{intro-Saenz2024}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Mandriladora en línea TDG50 montada sobre una pieza de dos orejas: un soporte en cada oreja, barra pasante y unidad motriz con husillo de avance en un extremo. Fuente: \cite  {busqext-DTHTDG50Video}.}}{16}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:tdg50}{{10}{16}{Mandriladora en línea TDG50 montada sobre una pieza de dos orejas: un soporte en cada oreja, barra pasante y unidad motriz con husillo de avance en un extremo. Fuente: \cite {busqext-DTHTDG50Video}}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Trabajos académicos}{16}{subsection.7.4}\protected@file@percent }
+\citation{busqext-HEF-LineBore}
+\citation{busqext-HEF-LineBore}
+\citation{busqext-UNE-ISO286-1}
+\citation{planos-ISO1101}
+\citation{busqext-UNE-60204-1}
+\citation{busqext-UNE-ISO13850}
+\citation{busqext-UNE-ISO14118}
+\citation{busqext-UNE-60974-1,busqext-UNE-60974-7}
+\citation{busqext-AWSA5.18-2025,busqext-AWSA5.28-2020}
+\citation{busqext-AWSD14.0-2024,busqext-AWS-D14Committee}
+\citation{busqext-NTP494,busqext-NTP7}
+\citation{busqext-UNE-ISO12100}
+\citation{busqext-DL16998}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Recomendaciones de técnicos de reparación}{17}{subsection.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Normas aplicables por subfunción}{17}{subsection.7.6}\protected@file@percent }
+\citation{busqext-Alarcon2021}
+\citation{busqext-ClimaxBB3000,busqext-ClimaxBB5000}
+\citation{busqext-ProlineTDG50Web}
+\citation{busqext-ClimaxBW3000}
+\citation{antec-Kou2020,busqext-ASM6A-2011}
+\citation{busqext-US4932814,busqext-US6295707,busqext-ClimaxBB3000}
+\citation{busqext-ClimaxBW3000,busqext-YorkMT}
+\citation{busqext-ClimaxBB3000}
+\citation{busqext-US4932814}
+\citation{busqext-DTHTDG50Video}
+\citation{busqext-ClimaxBoreWelding}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Parámetros técnicos obtenidos}{18}{subsection.7.7}\protected@file@percent }
+\newlabel{eq:velocidad-giro}{{2}{18}{Parámetros técnicos obtenidos}{equation.2}{}}
+\newlabel{eq:giro-recargue}{{3}{18}{Parámetros técnicos obtenidos}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.8}Implicaciones para el diseño}{18}{subsection.7.8}\protected@file@percent }
+\citation{busqext-ClimaxBB3000,busqext-SirMeccanicaWS1Plus,busqext-MaucotoolsGuia}
+\citation{busqext-ClimaxBB3000,busqext-SirMeccanicaWS1Plus,busqext-MaucotoolsGuia}
+\citation{intro-Ulrich2013}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Búsqueda interna de soluciones}{19}{section.8}\protected@file@percent }
+\newlabel{sec:busqueda-interna}{{8}{19}{Búsqueda interna de soluciones}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Acoplar la pieza con la máquina}{19}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{S1.1 Brida de sujeción con pernos.}{19}{section*.19}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces S1.1 Brida de sujeción con pernos: (1) oreja con alojamiento ovalizado, (2) brida, (3) pernos de fijación, (4) alojamiento del rodamiento y (5) barra de mandrinar. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{20}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:alt-s1-1}{{11}{20}{S1.1 Brida de sujeción con pernos: (1) oreja con alojamiento ovalizado, (2) brida, (3) pernos de fijación, (4) alojamiento del rodamiento y (5) barra de mandrinar. \fuentealt }{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{S1.2 Base magnética de alta fuerza.}{20}{section*.21}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces S1.2 Base magnética de alta fuerza: (1) oreja, (2) base magnética, (3) palanca de activación, (4) brazo portarrodamiento y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{20}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:alt-s1-2}{{12}{20}{S1.2 Base magnética de alta fuerza: (1) oreja, (2) base magnética, (3) palanca de activación, (4) brazo portarrodamiento y (5) barra. \fuentealt }{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {paragraph}{S1.3 Pegamento epóxico estructural.}{21}{section*.23}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces S1.3 Pegamento epóxico estructural: (1) oreja, (2) capa de adhesivo, (3) rodamiento sobre la placa de anclaje, (4) prensas de sujeción durante el curado y (5) pistola dosificadora de adhesivo. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{21}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:alt-s1-3}{{13}{21}{S1.3 Pegamento epóxico estructural: (1) oreja, (2) capa de adhesivo, (3) rodamiento sobre la placa de anclaje, (4) prensas de sujeción durante el curado y (5) pistola dosificadora de adhesivo. \fuentealt }{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{S1.4 Cadena o correa de tensado.}{21}{section*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces S1.4 Cadena o correa de tensado: (1) brazo de la retroexcavadora con su oreja, (2) soporte con asiento en V, (3) cadena de rodillos, (4) tensor de tornillo y (5) alojamiento del rodamiento. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{22}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:alt-s1-4}{{14}{22}{S1.4 Cadena o correa de tensado: (1) brazo de la retroexcavadora con su oreja, (2) soporte con asiento en V, (3) cadena de rodillos, (4) tensor de tornillo y (5) alojamiento del rodamiento. \fuentealt }{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{S1.5 Fijación temporal por soldadura.}{22}{section*.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces S1.5 Fijación temporal por soldadura: (1) oreja, (2) soporte con rodamiento de brida, (3) brazos con espárragos regulables, (4) cordones de punteado en los pies de los brazos y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{22}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:alt-s1-5}{{15}{22}{S1.5 Fijación temporal por soldadura: (1) oreja, (2) soporte con rodamiento de brida, (3) brazos con espárragos regulables, (4) cordones de punteado en los pies de los brazos y (5) barra. \fuentealt }{figure.caption.28}{}}
+\@writefile{toc}{\contentsline {paragraph}{S1.6 Mandril hidráulico expansible.}{22}{section*.29}\protected@file@percent }
+\citation{intro-Ulrich2013}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces S1.6 Mandril hidráulico expansible: (1) oreja, (2) camisa expansible segmentada, (3) cuerpo del mandril, (4) manguera hidráulica y (5) bomba manual. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{23}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:alt-s1-6}{{16}{23}{S1.6 Mandril hidráulico expansible: (1) oreja, (2) camisa expansible segmentada, (3) cuerpo del mandril, (4) manguera hidráulica y (5) bomba manual. \fuentealt }{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Transformación y transmisión de energía}{23}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{S2.1 Motor de combustión interna con cadena.}{23}{section*.31}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces S2.1 Motor de combustión interna con cadena: (1) motor de combustión, (2) depósito de combustible, (3) embrague centrífugo y piñón, (4) cadena de rodillos y (5) corona acoplada a la barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{24}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:alt-s2-1}{{17}{24}{S2.1 Motor de combustión interna con cadena: (1) motor de combustión, (2) depósito de combustible, (3) embrague centrífugo y piñón, (4) cadena de rodillos y (5) corona acoplada a la barra. \fuentealt }{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{S2.2 Motorreductor eléctrico monofásico.}{24}{section*.33}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces S2.2 Motorreductor eléctrico monofásico: (1) motor eléctrico monofásico, (2) reductor integrado, (3) acople entre el eje de salida y la barra, (4) caja de mando con interruptor y (5) cable de alimentación a 220\,V. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{25}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:alt-s2-2}{{18}{25}{S2.2 Motorreductor eléctrico monofásico: (1) motor eléctrico monofásico, (2) reductor integrado, (3) acople entre el eje de salida y la barra, (4) caja de mando con interruptor y (5) cable de alimentación a 220\,V. \fuentealt }{figure.caption.34}{}}
+\@writefile{toc}{\contentsline {paragraph}{S2.3 Motor paso a paso con tornillo sin fin.}{25}{section*.35}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces S2.3 Motor paso a paso con tornillo sin fin: (1) motor paso a paso, (2) tornillo sin fin, (3) corona, (4) barra y (5) controlador del motor. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{25}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:alt-s2-3}{{19}{25}{S2.3 Motor paso a paso con tornillo sin fin: (1) motor paso a paso, (2) tornillo sin fin, (3) corona, (4) barra y (5) controlador del motor. \fuentealt }{figure.caption.36}{}}
+\@writefile{toc}{\contentsline {paragraph}{S2.4 Pedales accionados por el operador.}{26}{section*.37}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces S2.4 Pedales accionados por el operador: (1) bastidor con asiento, (2) pedales y bielas, (3) plato y cadena, (4) piñón acoplado a la barra y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{26}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:alt-s2-4}{{20}{26}{S2.4 Pedales accionados por el operador: (1) bastidor con asiento, (2) pedales y bielas, (3) plato y cadena, (4) piñón acoplado a la barra y (5) barra. \fuentealt }{figure.caption.38}{}}
+\@writefile{toc}{\contentsline {paragraph}{S2.5 Servomotor con reductor planetario.}{26}{section*.39}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces S2.5 Servomotor con reductor planetario: (1) servomotor, (2) encoder, (3) reductor planetario, (4) barra y (5) servoaccionamiento. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{27}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:alt-s2-5}{{21}{27}{S2.5 Servomotor con reductor planetario: (1) servomotor, (2) encoder, (3) reductor planetario, (4) barra y (5) servoaccionamiento. \fuentealt }{figure.caption.40}{}}
+\@writefile{toc}{\contentsline {paragraph}{S2.6 Motor AC con transmisión por correa dentada.}{27}{section*.41}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces S2.6 Motor AC con transmisión por correa dentada: (1) motor eléctrico, (2) polea motriz, (3) correa dentada, (4) polea conducida y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{27}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:alt-s2-6}{{22}{27}{S2.6 Motor AC con transmisión por correa dentada: (1) motor eléctrico, (2) polea motriz, (3) correa dentada, (4) polea conducida y (5) barra. \fuentealt }{figure.caption.42}{}}
+\citation{busqext-ProlineTDG50}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Sujeción de herramienta}{28}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{S3.1 Acoplamiento elástico de garras (tipo quijada o estrella).}{28}{section*.43}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {23}{\ignorespaces S3.1 Acoplamiento elástico de garras (tipo quijada o estrella): (1) cubo del lado de la barra, (2) estrella de elastómero, (3) cubo del portaherramienta y (4) cuchilla. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{28}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:alt-s3-1}{{23}{28}{S3.1 Acoplamiento elástico de garras (tipo quijada o estrella): (1) cubo del lado de la barra, (2) estrella de elastómero, (3) cubo del portaherramienta y (4) cuchilla. \fuentealt }{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{S3.2 Asiento transversal en la barra con tornillo de bloqueo.}{28}{section*.45}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {24}{\ignorespaces S3.2 Asiento transversal en la barra con tornillo de bloqueo: (1) barra, (2) agujero transversal, (3) cuchilla, (4) tornillo de fijación y (5) calibre. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{29}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:alt-s3-2}{{24}{29}{S3.2 Asiento transversal en la barra con tornillo de bloqueo: (1) barra, (2) agujero transversal, (3) cuchilla, (4) tornillo de fijación y (5) calibre. \fuentealt }{figure.caption.46}{}}
+\@writefile{toc}{\contentsline {paragraph}{S3.3 Portabrocas convencional de tres mordazas (tipo mandril Jacobs).}{29}{section*.47}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces S3.3 Portabrocas convencional de tres mordazas (tipo mandril Jacobs): (1) barra, (2) cuerpo del portabrocas, (3) mordazas, (4) llave de apriete y (5) vástago de la herramienta. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{29}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:alt-s3-3}{{25}{29}{S3.3 Portabrocas convencional de tres mordazas (tipo mandril Jacobs): (1) barra, (2) cuerpo del portabrocas, (3) mordazas, (4) llave de apriete y (5) vástago de la herramienta. \fuentealt }{figure.caption.48}{}}
+\@writefile{toc}{\contentsline {paragraph}{S3.4 Cabezal de arrastre con asiento plano ancho y chavetas frontales.}{29}{section*.49}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {26}{\ignorespaces S3.4 Cabezal de arrastre con asiento plano ancho y chavetas frontales: (1) barra, (2) cabezal con cara plana, (3) chavetas frontales, (4) portaherramienta con ranuras y (5) cuchilla. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{30}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:alt-s3-4}{{26}{30}{S3.4 Cabezal de arrastre con asiento plano ancho y chavetas frontales: (1) barra, (2) cabezal con cara plana, (3) chavetas frontales, (4) portaherramienta con ranuras y (5) cuchilla. \fuentealt }{figure.caption.50}{}}
+\@writefile{toc}{\contentsline {paragraph}{S3.5 Brida rígida con centrado de precisión y pernos axiales.}{30}{section*.51}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {27}{\ignorespaces S3.5 Brida rígida con centrado de precisión y pernos axiales: (1) barra, (2) collar con brida, (3) centrador, (4) pernos axiales, (5) portacuchilla y (6) portaantorcha alternativo. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{30}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:alt-s3-5}{{27}{30}{S3.5 Brida rígida con centrado de precisión y pernos axiales: (1) barra, (2) collar con brida, (3) centrador, (4) pernos axiales, (5) portacuchilla y (6) portaantorcha alternativo. \fuentealt }{figure.caption.52}{}}
+\@writefile{toc}{\contentsline {paragraph}{S3.6 Portapinzas de alta rigidez (mandril hidráulico o de fresado pesado).}{30}{section*.53}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {28}{\ignorespaces S3.6 Portapinzas de alta rigidez (mandril hidráulico o de fresado pesado): (1) barra, (2) cuerpo del portapinzas, (3) tornillo de presurización, (4) pinza y (5) vástago de la herramienta. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{31}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:alt-s3-6}{{28}{31}{S3.6 Portapinzas de alta rigidez (mandril hidráulico o de fresado pesado): (1) barra, (2) cuerpo del portapinzas, (3) tornillo de presurización, (4) pinza y (5) vástago de la herramienta. \fuentealt }{figure.caption.54}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Transportar material para soldadura}{31}{subsection.8.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{S4.1 Transporte neumático del alambre por aire comprimido.}{31}{section*.55}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {29}{\ignorespaces S4.1 Transporte neumático del alambre por aire comprimido: (1) compresor, (2) bobina de alambre, (3) cámara de inyección, (4) tubo de conducción y (5) antorcha. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{32}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:alt-s4-1}{{29}{32}{S4.1 Transporte neumático del alambre por aire comprimido: (1) compresor, (2) bobina de alambre, (3) cámara de inyección, (4) tubo de conducción y (5) antorcha. \fuentealt }{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {paragraph}{S4.2 Cable-manguera flexible integrado (conduit).}{32}{section*.57}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {30}{\ignorespaces S4.2 Cable-manguera flexible integrado (conduit): (1) fuente de soldadura, (2) cable-manguera, (3) corte del haz con guía de alambre, manguera de gas y conductor, (4) colector rotativo y (5) antorcha. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{32}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:alt-s4-2}{{30}{32}{S4.2 Cable-manguera flexible integrado (conduit): (1) fuente de soldadura, (2) cable-manguera, (3) corte del haz con guía de alambre, manguera de gas y conductor, (4) colector rotativo y (5) antorcha. \fuentealt }{figure.caption.58}{}}
+\@writefile{toc}{\contentsline {paragraph}{S4.3 Alimentador de alambre sobre la máquina.}{32}{section*.59}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {31}{\ignorespaces S4.3 Alimentador de alambre sobre la máquina: (1) bastidor de la máquina, (2) bobina de alambre, (3) unidad de arrastre con rodillos, (4) guía corta y (5) antorcha. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{33}{figure.caption.60}\protected@file@percent }
+\newlabel{fig:alt-s4-3}{{31}{33}{S4.3 Alimentador de alambre sobre la máquina: (1) bastidor de la máquina, (2) bobina de alambre, (3) unidad de arrastre con rodillos, (4) guía corta y (5) antorcha. \fuentealt }{figure.caption.60}{}}
+\@writefile{toc}{\contentsline {paragraph}{S4.4 Alimentación manual del alambre por un operario auxiliar.}{33}{section*.61}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {32}{\ignorespaces S4.4 Alimentación manual del alambre por un operario auxiliar: (1) oreja en reparación, (2) antorcha montada en la barra, (3) varilla de aporte, (4) mano enguantada del auxiliar y (5) careta de protección. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{33}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:alt-s4-4}{{32}{33}{S4.4 Alimentación manual del alambre por un operario auxiliar: (1) oreja en reparación, (2) antorcha montada en la barra, (3) varilla de aporte, (4) mano enguantada del auxiliar y (5) careta de protección. \fuentealt }{figure.caption.62}{}}
+\@writefile{toc}{\contentsline {paragraph}{S4.5 Cadena portacables articulada.}{34}{section*.63}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {33}{\ignorespaces S4.5 Cadena portacables articulada: (1) carro de avance, (2) cadena portacables, (3) mangueras y cables en su interior, (4) soporte fijo y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{34}{figure.caption.64}\protected@file@percent }
+\newlabel{fig:alt-s4-5}{{33}{34}{S4.5 Cadena portacables articulada: (1) carro de avance, (2) cadena portacables, (3) mangueras y cables en su interior, (4) soporte fijo y (5) barra. \fuentealt }{figure.caption.64}{}}
+\@writefile{toc}{\contentsline {paragraph}{S4.6 Mangueras independientes con soporte de resorte.}{34}{section*.65}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {34}{\ignorespaces S4.6 Mangueras independientes con soporte de resorte: (1) balanceador de resorte, (2) cable del balanceador, (3) mangueras independientes, (4) abrazadera y (5) antorcha. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{34}{figure.caption.66}\protected@file@percent }
+\newlabel{fig:alt-s4-6}{{34}{34}{S4.6 Mangueras independientes con soporte de resorte: (1) balanceador de resorte, (2) cable del balanceador, (3) mangueras independientes, (4) abrazadera y (5) antorcha. \fuentealt }{figure.caption.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Controlar velocidad y alcance}{35}{subsection.8.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{S5.1 PLC con interfaz HMI táctil.}{35}{section*.67}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {35}{\ignorespaces S5.1 PLC con interfaz HMI táctil: (1) gabinete de control, (2) PLC, (3) pantalla táctil, (4) parada de emergencia y (5) cables hacia los accionamientos. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{35}{figure.caption.68}\protected@file@percent }
+\newlabel{fig:alt-s5-1}{{35}{35}{S5.1 PLC con interfaz HMI táctil: (1) gabinete de control, (2) PLC, (3) pantalla táctil, (4) parada de emergencia y (5) cables hacia los accionamientos. \fuentealt }{figure.caption.68}{}}
+\@writefile{toc}{\contentsline {paragraph}{S5.2 Control por estimación visual del operador.}{35}{section*.69}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {36}{\ignorespaces S5.2 Control por estimación visual del operador: (1) barra en rotación, (2) oreja, (3) mando manual de velocidad, (4) ojo del operador y línea de visión y (5) marca de referencia en la barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{36}{figure.caption.70}\protected@file@percent }
+\newlabel{fig:alt-s5-2}{{36}{36}{S5.2 Control por estimación visual del operador: (1) barra en rotación, (2) oreja, (3) mando manual de velocidad, (4) ojo del operador y línea de visión y (5) marca de referencia en la barra. \fuentealt }{figure.caption.70}{}}
+\@writefile{toc}{\contentsline {paragraph}{S5.3 Variador de frecuencia (VFD) con panel digital.}{36}{section*.71}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {37}{\ignorespaces S5.3 Variador de frecuencia (VFD) con panel digital: (1) variador de frecuencia, (2) panel con pantalla y perilla, (3) motor eléctrico, (4) cables de potencia y (5) alimentación de red. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{36}{figure.caption.72}\protected@file@percent }
+\newlabel{fig:alt-s5-3}{{37}{36}{S5.3 Variador de frecuencia (VFD) con panel digital: (1) variador de frecuencia, (2) panel con pantalla y perilla, (3) motor eléctrico, (4) cables de potencia y (5) alimentación de red. \fuentealt }{figure.caption.72}{}}
+\@writefile{toc}{\contentsline {paragraph}{S5.4 Microcontrolador con encoder y sensores inductivos.}{36}{section*.73}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {38}{\ignorespaces S5.4 Microcontrolador con encoder y sensores inductivos: (1) tarjeta con microcontrolador, (2) encoder rotativo, (3) sensores inductivos, (4) leva de detección en el carro y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{37}{figure.caption.74}\protected@file@percent }
+\newlabel{fig:alt-s5-4}{{38}{37}{S5.4 Microcontrolador con encoder y sensores inductivos: (1) tarjeta con microcontrolador, (2) encoder rotativo, (3) sensores inductivos, (4) leva de detección en el carro y (5) barra. \fuentealt }{figure.caption.74}{}}
+\@writefile{toc}{\contentsline {paragraph}{S5.5 Control por comandos de voz sin retroalimentación.}{37}{section*.75}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {39}{\ignorespaces S5.5 Control por comandos de voz sin retroalimentación: (1) micrófono con módulo de reconocimiento, (2) ondas sonoras, (3) líneas de ruido ambiental, (4) motor y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{37}{figure.caption.76}\protected@file@percent }
+\newlabel{fig:alt-s5-5}{{39}{37}{S5.5 Control por comandos de voz sin retroalimentación: (1) micrófono con módulo de reconocimiento, (2) ondas sonoras, (3) líneas de ruido ambiental, (4) motor y (5) barra. \fuentealt }{figure.caption.76}{}}
+\@writefile{toc}{\contentsline {paragraph}{S5.6 Finales de carrera mecánicos y potenciómetro.}{37}{section*.77}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {40}{\ignorespaces S5.6 Finales de carrera mecánicos y potenciómetro: (1) guía lineal, (2) carro con leva, (3) finales de carrera de rodillo, (4) potenciómetro con perilla y (5) barra. Fuente: Elaboración propia; ilustración generada con IA (Google Gemini).}}{38}{figure.caption.78}\protected@file@percent }
+\newlabel{fig:alt-s5-6}{{40}{38}{S5.6 Finales de carrera mecánicos y potenciómetro: (1) guía lineal, (2) carro con leva, (3) finales de carrera de rodillo, (4) potenciómetro con perilla y (5) barra. \fuentealt }{figure.caption.78}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Exploración sistemática}{38}{section.9}\protected@file@percent }
+\newlabel{sec:exploracion}{{9}{38}{Exploración sistemática}{section.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Árbol de clasificación de conceptos}{38}{subsection.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {9.1.1}Acoplar la pieza con la máquina}{38}{subsubsection.9.1.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {41}{\ignorespaces Árbol de clasificación de la subfunción «acoplar la pieza con la máquina»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}}{38}{figure.caption.79}\protected@file@percent }
+\citation{explor-OrientalBMU}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {9.1.2}Transformación y transmisión de energía}{39}{subsubsection.9.1.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {42}{\ignorespaces Árbol de clasificación de la subfunción «transformación y transmisión de energía»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}}{39}{figure.caption.80}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {9.1.3}Sujeción de herramienta}{40}{subsubsection.9.1.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {43}{\ignorespaces Árbol de clasificación de la subfunción «sujeción de herramienta»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}}{40}{figure.caption.81}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {9.1.4}Transportar material para soldadura}{40}{subsubsection.9.1.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {44}{\ignorespaces Árbol de clasificación de la subfunción «transportar material para soldadura»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}}{41}{figure.caption.82}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {9.1.5}Controlar velocidad y alcance}{41}{subsubsection.9.1.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {45}{\ignorespaces Árbol de clasificación de la subfunción «controlar velocidad y alcance»; las ramas tachadas corresponden a las alternativas descartadas. Fuente: Elaboración propia.}}{41}{figure.caption.83}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Tabla de combinación de conceptos}{42}{subsection.9.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matriz de opciones viables que pasaron la selección por subfunción}}{42}{table.caption.84}\protected@file@percent }
+\newlabel{tab:opciones_viables_traspuesta}{{4}{42}{Matriz de opciones viables que pasaron la selección por subfunción}{table.caption.84}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Combinación general y selección de conceptos}{42}{subsection.9.3}\protected@file@percent }
+\newlabel{sec:combinacion-general}{{9.3}{42}{Combinación general y selección de conceptos}{subsection.9.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {46}{\ignorespaces Tabla de combinación general de conceptos; cada trayectoria une la opción seleccionada en cada subfunción. Fuente: Elaboración propia.}}{43}{figure.caption.85}\protected@file@percent }
+\newlabel{fig:combinacion-general}{{46}{43}{Tabla de combinación general de conceptos; cada trayectoria une la opción seleccionada en cada subfunción. Fuente: Elaboración propia}{figure.caption.85}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Filtrado de conceptos}{43}{section.10}\protected@file@percent }
+\newlabel{sec:filtrado}{{10}{43}{Filtrado de conceptos}{section.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Selección de conceptos para el filtrado}{43}{subsection.10.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Matriz de modelos conceptuales integrados para la fase de filtrado}}{44}{table.caption.86}\protected@file@percent }
+\newlabel{tab:modelos_conceptuales_filtrado}{{5}{44}{Matriz de modelos conceptuales integrados para la fase de filtrado}{table.caption.86}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {47}{\ignorespaces Esquema general del Modelo A (Industrial). Fuente: Elaboración propia.}}{45}{figure.caption.88}\protected@file@percent }
+\newlabel{fig:esq-modelo-a}{{47}{45}{Esquema general del Modelo A (Industrial). Fuente: Elaboración propia}{figure.caption.88}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {48}{\ignorespaces Esquema general del Modelo B (Portátil). Fuente: Elaboración propia.}}{46}{figure.caption.90}\protected@file@percent }
+\newlabel{fig:esq-modelo-b}{{48}{46}{Esquema general del Modelo B (Portátil). Fuente: Elaboración propia}{figure.caption.90}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {49}{\ignorespaces Esquema general del Modelo C (Automatizado). Fuente: Elaboración propia.}}{47}{figure.caption.92}\protected@file@percent }
+\newlabel{fig:esq-modelo-c}{{49}{47}{Esquema general del Modelo C (Automatizado). Fuente: Elaboración propia}{figure.caption.92}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {50}{\ignorespaces Esquema general del Modelo D (Híbrido). Fuente: Elaboración propia.}}{48}{figure.caption.94}\protected@file@percent }
+\newlabel{fig:esq-modelo-d}{{50}{48}{Esquema general del Modelo D (Híbrido). Fuente: Elaboración propia}{figure.caption.94}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Matriz de filtrado de conceptos}{48}{subsection.10.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Matriz de filtrado de conceptos}}{48}{table.caption.95}\protected@file@percent }
+\newlabel{tab:filtrado}{{6}{48}{Matriz de filtrado de conceptos}{table.caption.95}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Recombinación de conceptos}{49}{subsection.10.3}\protected@file@percent }
+\citation{intro-Ulrich2013}
+\@writefile{lof}{\contentsline {figure}{\numberline {51}{\ignorespaces Esquema general del concepto mejorado AD, resultado de combinar los Modelos A y D. Fuente: Elaboración propia.}}{50}{figure.caption.96}\protected@file@percent }
+\newlabel{fig:esq-modelo-ad}{{51}{50}{Esquema general del concepto mejorado AD, resultado de combinar los Modelos A y D. Fuente: Elaboración propia}{figure.caption.96}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Evaluación y selección de conceptos}{50}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Ponderación de criterios a partir de las necesidades}{50}{subsection.11.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Derivación de los pesos de los criterios a partir de las necesidades del cliente. Fuente: Elaboración propia.}}{51}{table.caption.98}\protected@file@percent }
+\newlabel{tab:pesos}{{7}{51}{Derivación de los pesos de los criterios a partir de las necesidades del cliente. Fuente: Elaboración propia}{table.caption.98}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Matriz de evaluación de conceptos}{51}{subsection.11.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Matriz de evaluación de conceptos. Fuente: Elaboración propia.}}{51}{table.caption.99}\protected@file@percent }
+\newlabel{tab:evaluacion}{{8}{51}{Matriz de evaluación de conceptos. Fuente: Elaboración propia}{table.caption.99}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Análisis de sensibilidad}{52}{subsection.11.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {52}{\ignorespaces Sensibilidad de la selección al peso de la portabilidad. Fuente: Elaboración propia, a partir de la Tabla~\ref {tab:evaluacion}.}}{52}{figure.caption.100}\protected@file@percent }
+\newlabel{fig:sensibilidad}{{52}{52}{Sensibilidad de la selección al peso de la portabilidad. Fuente: Elaboración propia, a partir de la Tabla~\ref {tab:evaluacion}}{figure.caption.100}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.4}Selección del concepto final}{53}{subsection.11.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {53}{\ignorespaces Concepto AD seleccionado. Del Modelo A proviene el motorreductor; del Modelo D, el asiento transversal en la barra y el PLC con HMI; de ambos, la fijación por soldadura y el cable-manguera. Fuente: Elaboración propia.}}{53}{figure.caption.101}\protected@file@percent }
+\newlabel{fig:concepto-seleccionado}{{53}{53}{Concepto AD seleccionado. Del Modelo A proviene el motorreductor; del Modelo D, el asiento transversal en la barra y el PLC con HMI; de ambos, la fijación por soldadura y el cable-manguera. Fuente: Elaboración propia}{figure.caption.101}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.5}Reflexión sobre el resultado y el proceso}{53}{subsection.11.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {12}Marco teórico}{53}{section.12}\protected@file@percent }
+\newlabel{sec:marco-teorico}{{12}{53}{Marco teórico}{section.12}{}}
+\citation{fea-Kalpakjian2014}
+\citation{busqext-MaucotoolsGuia,busqext-ClimaxBB3000}
+\citation{busqext-ISO286-1}
+\citation{fea-Budynas2019}
+\citation{busqext-US7020942,busqext-ClimaxBB3000}
+\citation{antec-Lincoln-Hardfacing,busqext-ASM6A-2011}
+\citation{busqext-ClimaxBW3000,antec-Kou2020}
+\citation{antec-Kou2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.1}Mandrinado lineal}{54}{subsection.12.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {54}{\ignorespaces Esquemas de carga de la barra de mandrinar (sin escala): la línea de rayas indica la deformada. Fuente: Elaboración propia.}}{54}{figure.caption.102}\protected@file@percent }
+\newlabel{fig:barra-cargas}{{54}{54}{Esquemas de carga de la barra de mandrinar (sin escala): la línea de rayas indica la deformada. Fuente: Elaboración propia}{figure.caption.102}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.2}Recargue por soldadura}{54}{subsection.12.2}\protected@file@percent }
+\citation{fea-Budynas2019,necesid-Mott2018}
+\citation{necesid-Mott2018}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.3}Transmisión de sinfín y corona}{55}{subsection.12.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Datos del par sinfín--corona de cada módulo. Fuente: UG-100 y MANUAL-AVANCE; $\lambda $, $L$ y $a$ calculados.}}{55}{table.caption.103}\protected@file@percent }
+\newlabel{tab:marco-sinfin}{{9}{55}{Datos del par sinfín--corona de cada módulo. Fuente: UG-100 y MANUAL-AVANCE; $\lambda $, $L$ y $a$ calculados}{table.caption.103}{}}
+\citation{marco-ISO2904}
+\citation{fea-Budynas2019}
+\@writefile{lof}{\contentsline {figure}{\numberline {55}{\ignorespaces Disposición del módulo de avance lineal (vista lateral, sin escala exacta): el husillo, paralelo a la barra, desplaza una placa de empuje que arrastra la barra por medio de rodamientos axiales; la caja del avance contiene la corona, el sinfín y los rodamientos del husillo. Fuente: Elaboración propia.}}{56}{figure.caption.104}\protected@file@percent }
+\newlabel{fig:marco-disposicion-avance}{{55}{56}{Disposición del módulo de avance lineal (vista lateral, sin escala exacta): el husillo, paralelo a la barra, desplaza una placa de empuje que arrastra la barra por medio de rodamientos axiales; la caja del avance contiene la corona, el sinfín y los rodamientos del husillo. Fuente: Elaboración propia}{figure.caption.104}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {56}{\ignorespaces Conexiones del avance: es independiente del giro, con motor propio; la sincronización con la rotación de la barra la hace el PLC por software. Fuente: Elaboración propia.}}{56}{figure.caption.105}\protected@file@percent }
+\newlabel{fig:marco-conexiones-avance}{{56}{56}{Conexiones del avance: es independiente del giro, con motor propio; la sincronización con la rotación de la barra la hace el PLC por software. Fuente: Elaboración propia}{figure.caption.105}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.4}Husillo trapecial}{57}{subsection.12.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.5}Rodamientos}{57}{subsection.12.5}\protected@file@percent }
+\citation{marco-Cook2002,marco-Zienkiewicz2013}
+\@writefile{lof}{\contentsline {figure}{\numberline {57}{\ignorespaces Montaje del sinfín con rodamientos de rodillos cónicos 30205 en X y regulación de juego con lainas, corte por el eje (esquema sin escala). Cada tapa (flecha roja) empuja su copa; copa, rodillos, cono y hombro del sinfín transmiten el empuje, y con los dos lados en espejo el sinfín queda apoyado entre las dos tapas: más lainas dan menos apriete y menos lainas dan más apriete. Fuente: Elaboración propia.}}{58}{figure.caption.106}\protected@file@percent }
+\newlabel{fig:marco-30205}{{57}{58}{Montaje del sinfín con rodamientos de rodillos cónicos 30205 en X y regulación de juego con lainas, corte por el eje (esquema sin escala). Cada tapa (flecha roja) empuja su copa; copa, rodillos, cono y hombro del sinfín transmiten el empuje, y con los dos lados en espejo el sinfín queda apoyado entre las dos tapas: más lainas dan menos apriete y menos lainas dan más apriete. Fuente: Elaboración propia}{figure.caption.106}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Rodamientos del proyecto y cargas conocidas. Fuente: UG-100 y MANUAL-AVANCE; $C$, $C_0$ y $Y$ por completar con el catálogo del fabricante.}}{58}{table.caption.107}\protected@file@percent }
+\newlabel{tab:marco-rod}{{10}{58}{Rodamientos del proyecto y cargas conocidas. Fuente: UG-100 y MANUAL-AVANCE; $C$, $C_0$ y $Y$ por completar con el catálogo del fabricante}{table.caption.107}{}}
+\citation{fea-Budynas2019}
+\citation{marco-Cook2002}
+\citation{marco-Shah1995}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.6}Análisis por elementos finitos}{59}{subsection.12.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.7}CAD paramétrico}{59}{subsection.12.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13}Diseño CAD}{59}{section.13}\protected@file@percent }
+\newlabel{sec:cad}{{13}{59}{Diseño CAD}{section.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.1}Arquitectura del sistema}{59}{subsection.13.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {58}{\ignorespaces Ensamble general de la unidad de giro. Fuente: Elaboración propia (SolidWorks).}}{60}{figure.caption.108}\protected@file@percent }
+\newlabel{fig:arquitectura}{{58}{60}{Ensamble general de la unidad de giro. Fuente: Elaboración propia (SolidWorks)}{figure.caption.108}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.2}Unidad de giro}{61}{subsection.13.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Piezas de la unidad de giro. Fuente: Elaboración propia.}}{61}{table.caption.109}\protected@file@percent }
+\newlabel{tab:piezas-giro}{{11}{61}{Piezas de la unidad de giro. Fuente: Elaboración propia}{table.caption.109}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.3}Unidad de avance}{61}{subsection.13.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Piezas de la unidad de avance. Fuente: Elaboración propia.}}{62}{table.caption.110}\protected@file@percent }
+\newlabel{tab:piezas-avance}{{12}{62}{Piezas de la unidad de avance. Fuente: Elaboración propia}{table.caption.110}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {59}{\ignorespaces Ensamble de la unidad de avance. Fuente: Elaboración propia (SolidWorks).}}{62}{figure.caption.111}\protected@file@percent }
+\newlabel{fig:avance}{{59}{62}{Ensamble de la unidad de avance. Fuente: Elaboración propia (SolidWorks)}{figure.caption.111}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.4}Barra y herramienta}{63}{subsection.13.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Piezas de la barra y la herramienta. Fuente: Elaboración propia.}}{63}{table.caption.112}\protected@file@percent }
+\newlabel{tab:piezas-barra}{{13}{63}{Piezas de la barra y la herramienta. Fuente: Elaboración propia}{table.caption.112}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {60}{\ignorespaces Ensamble preliminar de la barra y la antorcha sobre una pieza de prueba (211203-30-1009). Fuente: Elaboración propia (SolidWorks).}}{64}{figure.caption.113}\protected@file@percent }
+\newlabel{fig:barra-ensamble}{{60}{64}{Ensamble preliminar de la barra y la antorcha sobre una pieza de prueba (211203-30-1009). Fuente: Elaboración propia (SolidWorks)}{figure.caption.113}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.5}Materiales y apariencia}{64}{subsection.13.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.6}Configuraciones}{65}{subsection.13.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Configuraciones definidas en el modelo. Fuente: Elaboración propia.}}{65}{table.caption.114}\protected@file@percent }
+\newlabel{tab:configuraciones}{{14}{65}{Configuraciones definidas en el modelo. Fuente: Elaboración propia}{table.caption.114}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.7}Verificación del avance}{65}{subsection.13.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Desplazamiento del carro según las vueltas del husillo. Fuente: Elaboración propia, a partir del paso del husillo.}}{65}{table.caption.115}\protected@file@percent }
+\newlabel{tab:verif-avance}{{15}{65}{Desplazamiento del carro según las vueltas del husillo. Fuente: Elaboración propia, a partir del paso del husillo}{table.caption.115}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.8}Ensamble}{65}{subsection.13.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {61}{\ignorespaces Vista explosionada del subensamble del eje portacorona (211203-30-1003). Fuente: Elaboración propia (SolidWorks).}}{66}{figure.caption.116}\protected@file@percent }
+\newlabel{fig:explosionada}{{61}{66}{Vista explosionada del subensamble del eje portacorona (211203-30-1003). Fuente: Elaboración propia (SolidWorks)}{figure.caption.116}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {62}{\ignorespaces Ensamble de la unidad de giro en cuatro vistas. Fuente: Elaboración propia (SolidWorks).}}{67}{figure.caption.117}\protected@file@percent }
+\newlabel{fig:posiciones}{{62}{67}{Ensamble de la unidad de giro en cuatro vistas. Fuente: Elaboración propia (SolidWorks)}{figure.caption.117}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.9}Masa del conjunto}{67}{subsection.13.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14}Análisis por elementos finitos (FEA)}{67}{section.14}\protected@file@percent }
+\newlabel{sec:fea}{{14}{67}{Análisis por elementos finitos (FEA)}{section.14}{}}
+\citation{fea-Kalpakjian2014}
+\citation{fea-Budynas2019}
+\citation{busqext-ISO286-1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Casos de carga}{68}{subsection.14.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Casos de carga de mandrinado. Fuente: Elaboración propia.}}{68}{table.caption.118}\protected@file@percent }
+\newlabel{tab:casos-carga}{{16}{68}{Casos de carga de mandrinado. Fuente: Elaboración propia}{table.caption.118}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}Verificación analítica de la barra}{68}{subsection.14.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.3}Estudio 1: carcasa de la unidad de giro (pieza crítica)}{69}{subsection.14.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {63}{\ignorespaces Tensión de von Mises en la carcasa de la unidad de giro. Fuente: Elaboración propia (SolidWorks Simulation).}}{70}{figure.caption.119}\protected@file@percent }
+\newlabel{fig:fea1-vm}{{63}{70}{Tensión de von Mises en la carcasa de la unidad de giro. Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.119}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {64}{\ignorespaces Desplazamiento resultante en la carcasa de la unidad de giro. Fuente: Elaboración propia.}}{71}{figure.caption.120}\protected@file@percent }
+\newlabel{fig:fea1-u}{{64}{71}{Desplazamiento resultante en la carcasa de la unidad de giro. Fuente: Elaboración propia}{figure.caption.120}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {65}{\ignorespaces Deformación unitaria equivalente en la carcasa de la unidad de giro (segunda corrida). Fuente: Elaboración propia (SolidWorks Simulation).}}{72}{figure.caption.121}\protected@file@percent }
+\newlabel{fig:fea1-strain}{{65}{72}{Deformación unitaria equivalente en la carcasa de la unidad de giro (segunda corrida). Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.121}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {66}{\ignorespaces Malla de la carcasa de la unidad de giro con las cargas y la sujeción. Fuente: Elaboración propia (SolidWorks Simulation).}}{73}{figure.caption.122}\protected@file@percent }
+\newlabel{fig:fea1-malla}{{66}{73}{Malla de la carcasa de la unidad de giro con las cargas y la sujeción. Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.122}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.4}Estudio 2: barra de mandrinar (pieza representativa)}{73}{subsection.14.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {67}{\ignorespaces Tensión de von Mises en la barra de mandrinar. Fuente: Elaboración propia (SolidWorks Simulation).}}{74}{figure.caption.123}\protected@file@percent }
+\newlabel{fig:fea2-vm}{{67}{74}{Tensión de von Mises en la barra de mandrinar. Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.123}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {68}{\ignorespaces Desplazamiento resultante de la barra; la escala muestra un movimiento de cuerpo rígido, no la flecha (no se cita). Fuente: Elaboración propia (SolidWorks Simulation).}}{75}{figure.caption.124}\protected@file@percent }
+\newlabel{fig:fea2-u}{{68}{75}{Desplazamiento resultante de la barra; la escala muestra un movimiento de cuerpo rígido, no la flecha (no se cita). Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.124}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {69}{\ignorespaces Deformación unitaria equivalente en la barra. Fuente: Elaboración propia (SolidWorks Simulation).}}{76}{figure.caption.125}\protected@file@percent }
+\newlabel{fig:fea2-strain}{{69}{76}{Deformación unitaria equivalente en la barra. Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.125}{}}
+\citation{planos-ISO5457}
+\citation{planos-ISO7200}
+\citation{planos-ISO128-1}
+\citation{planos-ISO129-1}
+\citation{busqext-ISO286-1}
+\@writefile{lof}{\contentsline {figure}{\numberline {70}{\ignorespaces Malla de la barra con cargas y sujeciones. Fuente: Elaboración propia (SolidWorks Simulation).}}{77}{figure.caption.126}\protected@file@percent }
+\newlabel{fig:fea2-malla}{{70}{77}{Malla de la barra con cargas y sujeciones. Fuente: Elaboración propia (SolidWorks Simulation)}{figure.caption.126}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Flecha analítica de la barra ($L = 1000$\,mm, $d = 35$\,mm). Fuente: Elaboración propia.}}{77}{table.caption.127}\protected@file@percent }
+\newlabel{tab:fea-validacion}{{17}{77}{Flecha analítica de la barra ($L = 1000$\,mm, $d = 35$\,mm). Fuente: Elaboración propia}{table.caption.127}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.5}Verificaciones complementarias}{77}{subsection.14.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15}Planos}{77}{section.15}\protected@file@percent }
+\newlabel{sec:planos}{{15}{77}{Planos}{section.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Normas aplicadas en los planos. Fuente: Elaboración propia.}}{78}{table.caption.128}\protected@file@percent }
+\newlabel{tab:normas-planos}{{18}{78}{Normas aplicadas en los planos. Fuente: Elaboración propia}{table.caption.128}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.1}Cuadro de rotulación}{78}{subsection.15.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16}Conclusiones y recomendaciones}{78}{section.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {16.1}Conclusiones}{78}{subsection.16.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {16.2}Recomendaciones}{79}{subsection.16.2}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{00-resumen/referencias,01-introduccion/referencias,02-antecedentes/referencias,03-problema/referencias,04-objetivos/referencias,05-necesidades-especificaciones/referencias,06-descomposicion-funcional/referencias,07-busqueda-externa/referencias,08-busqueda-interna/referencias,09-exploracion-sistematica/referencias,10-filtrado-conceptos/referencias,11-evaluacion-seleccion/referencias,borrador-marco-teorico/marco-teorico/referencias,12-diseno-cad/referencias,13-analisis-fea/referencias,14-planos/referencias,15-conclusiones-recomendaciones/referencias}
+\bibcite{antec-Holmberg2009}{1}
+\bibcite{intro-Marusich2022}{2}
+\bibcite{intro-Camputiz2008}{3}
+\bibcite{intro-Saenz2024}{4}
+\bibcite{antec-ICEX2023}{5}
+\bibcite{antec-Lincoln-Hardfacing}{6}
+\bibcite{antec-Kou2020}{7}
+\bibcite{intro-Ulrich2013}{8}
+\bibcite{intro-Liou2008}{9}
+\bibcite{antec-Holmberg2017}{10}
+\bibcite{antec-Maucotools2026}{11}
+\bibcite{antec-ITA2026}{12}
+\bibcite{antec-SIIP2021}{13}
+\bibcite{antec-Ley1391-2021}{14}
+\bibcite{antec-DS4579-2021}{15}
+\bibcite{busqext-US6295707}{16}
+\bibcite{antec-SoldadurasSAM2025}{17}
+\bibcite{busqext-AWSD14.0-2024}{18}
+\bibcite{intro-AWSD14.3-2019}{19}
+\bibcite{antec-Lancaster1986}{20}
+\bibcite{antec-Schijve2009}{21}
+\bibcite{busqext-ClimaxBW3000}{22}
+\bibcite{busqext-YorkMT}{23}
+\bibcite{necesid-ISO11228-1}{24}
+\bibcite{busqext-ClimaxBB3000}{25}
+\bibcite{necesid-Mott2018}{26}
+\bibcite{busqext-ISO286-1}{27}
+\bibcite{busqext-Pahl2007}{28}
+\bibcite{busqext-US7020942}{29}
+\bibcite{busqext-MaucotoolsGuia}{30}
+\bibcite{busqext-Torims2011JISP}{31}
+\bibcite{busqext-Torims2011AMM}{32}
+\bibcite{busqext-US4932814}{33}
+\bibcite{busqext-US6447220}{34}
+\bibcite{busqext-US8304680}{35}
+\bibcite{busqext-ClimaxBB5000}{36}
+\bibcite{busqext-ClimaxBB5000-120V}{37}
+\bibcite{busqext-ClimaxTop10-BW3000}{38}
+\bibcite{busqext-SirMeccanicaWS1Plus}{39}
+\bibcite{busqext-SirMeccanicaWS}{40}
+\bibcite{busqext-SirMeccanicaCatalogo}{41}
+\bibcite{busqext-MaucotoolsLBM}{42}
+\bibcite{busqext-MaucotoolsVideo}{43}
+\bibcite{busqext-ProlineTDG50}{44}
+\bibcite{busqext-ProlineTDG50Web}{45}
+\bibcite{busqext-ProlineTDG50POS}{46}
+\bibcite{busqext-DTHTDG50Video}{47}
+\bibcite{busqext-Frozza2023}{48}
+\bibcite{busqext-Rios2013}{49}
+\bibcite{busqext-Fonseca2016}{50}
+\bibcite{busqext-Hernandez2015}{51}
+\bibcite{busqext-HEF-LineBore}{52}
+\bibcite{busqext-UNE-ISO286-1}{53}
+\bibcite{planos-ISO1101}{54}
+\bibcite{busqext-UNE-60204-1}{55}
+\bibcite{busqext-UNE-ISO13850}{56}
+\bibcite{busqext-UNE-ISO14118}{57}
+\bibcite{busqext-UNE-60974-1}{58}
+\bibcite{busqext-UNE-60974-7}{59}
+\bibcite{busqext-AWSA5.18-2025}{60}
+\bibcite{busqext-AWSA5.28-2020}{61}
+\bibcite{busqext-AWS-D14Committee}{62}
+\bibcite{busqext-NTP494}{63}
+\bibcite{busqext-NTP7}{64}
+\bibcite{busqext-UNE-ISO12100}{65}
+\bibcite{busqext-DL16998}{66}
+\bibcite{busqext-Alarcon2021}{67}
+\bibcite{busqext-ASM6A-2011}{68}
+\bibcite{busqext-ClimaxBoreWelding}{69}
+\bibcite{explor-OrientalBMU}{70}
+\bibcite{fea-Kalpakjian2014}{71}
+\bibcite{fea-Budynas2019}{72}
+\bibcite{marco-ISO2904}{73}
+\bibcite{marco-Cook2002}{74}
+\bibcite{marco-Zienkiewicz2013}{75}
+\bibcite{marco-Shah1995}{76}
+\bibcite{planos-ISO5457}{77}
+\bibcite{planos-ISO7200}{78}
+\bibcite{planos-ISO128-1}{79}
+\bibcite{planos-ISO129-1}{80}
+\gdef \@abspage@last{87}

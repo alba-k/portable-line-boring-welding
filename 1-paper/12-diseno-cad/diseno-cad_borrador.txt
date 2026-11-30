@@ -227,10 +227,12 @@ Linterna del motor de giro (15-1024) & Predeterminado (L128) & --- \\
 
 \begin{figure}[H]
 \centering
-\figimg{12-diseno-cad/recursos/explosionada.png}{vista explosionada de la unidad de giro}
-\caption{Vista explosionada de la unidad de giro. Fuente: Elaboración propia (SolidWorks).}
+\includegraphics[width=0.85\textwidth]{12-diseno-cad/recursos/explosionada-eje-portacorona.png}
+\caption{Vista explosionada del subensamble del eje portacorona (211203-30-1003). Fuente: Elaboración propia (SolidWorks).}
 \label{fig:explosionada}
 \end{figure}
+
+\verde{\textit{Análisis del equipo:} la explosión muestra cómo se arma el eje portacorona: el eje hueco con su chavetero, la corona de bronce, las dos tapas con sus retenes (en negro), los rodamientos de rodillos cónicos, los casquillos, los tornillos y las chavetas largas de arrastre, que transmiten el giro a la barra. En nuestra opinión el montaje por capas, con una tapa a cada lado que retiene los rodamientos, facilita el mantenimiento y el cambio de la corona, que es la pieza que más se desgasta.}
 
 \begin{figure}[H]
 \centering
